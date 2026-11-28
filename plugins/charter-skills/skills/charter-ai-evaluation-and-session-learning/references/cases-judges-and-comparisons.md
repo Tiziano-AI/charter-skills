@@ -16,7 +16,11 @@ difficulty. Neither kind transfers automatically to another model or runtime.
 When a prompt or pipeline is iterated against the same cases, those cases
 become part of the design: every change was chosen because it fixed them.
 Keep some hard cases unseen until the decision, and read a result on the cases
-used for tuning as an optimistic one.
+used for tuning as an optimistic one. Blindness is an access property, not
+prompt wording: when claiming a blind evaluation, keep expected answers out of
+the answering path — including retrieval, tools, and shared worker context —
+and compare only after outputs are fixed. Treat exposed cases as development
+evidence without letting them taint a separately protected set.
 
 ## Validating an LLM judge
 

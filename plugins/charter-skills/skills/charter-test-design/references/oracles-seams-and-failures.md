@@ -123,13 +123,22 @@ keeps the cases apart by itself, and losing the other goes unnoticed. Break
 each part by itself, and give a part whose break no test notices a case in
 which it alone changes the outcome. Parts that move together in every input the
 code will actually receive act as one, and breaking one of them needs no test;
-fixtures that happen to move them together do not show that.
+fixtures that happen to move them together do not show that. When verifying a
+regression test fails before the fix, restore only the old rule behind the
+current interface so the test reaches and fails at the deciding assertion rather
+than dying earlier on an import or signature error. For recognition or grading
+rules sharing input text, draw boundary cases from competing rules reading the
+same input, the forms real inputs supply, and the formatting idioms real outputs
+produce.
 
 ## Determinism and claim limits
 
 Fixing random seeds and controlling clocks can make a regression reproducible.
 It does not show that the selected seed represents the input distribution.
-Property-based generation can explore a larger domain, while shrinking helps
+Vary hash seeds (`PYTHONHASHSEED`) when a deterministic product verdict must
+stay stable across runs, not only to hunt flaky tests. When source spelling or
+Unicode normalization is part of the promise, inspect the stored bytes or code
+points directly rather than only a parsed representation. Property-based generation can explore a larger domain, while shrinking helps
 explain a failure; its generators and assumptions still define what it can see.
 
 For a nondeterministic dependency, test deterministic surrounding contracts

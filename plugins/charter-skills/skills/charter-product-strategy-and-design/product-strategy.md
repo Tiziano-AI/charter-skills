@@ -55,7 +55,11 @@ If only the positioning sentence changes, the operational choice remains
 unresolved. A familiar playbook is right when these facts favor it;
 distinctive wording, or a belief no rival shares, is not required. Within a
 settled strategy, test the proposed change against its logic and do not
-invent a new thesis.
+invent a new thesis. When shaping product strategy or positioning, evaluate the
+intended product's value and differentiation assuming it works as designed —
+naming unbuilt dependencies once as build priorities rather than turning
+strategy into a bug list. Keep readiness audits frank about current gaps and
+never present unbuilt direction as shipped availability.
 
 Connect the channel to the service model and economics. Low-priced self-serve
 software cannot casually promise bespoke onboarding. Enterprise trust may

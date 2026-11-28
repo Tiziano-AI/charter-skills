@@ -4,7 +4,7 @@ description: 'Learn from agent sessions: why a correction kept recurring or a re
   worked. Evaluate models, prompts and agents from actual outputs to decide what to
   adopt or repair. Not a transcript recap, live status check or prompt rewrite.'
 metadata:
-  content_version: charter-ai-evaluation-and-session-learning@2026.11.20.0
+  content_version: charter-ai-evaluation-and-session-learning@2026.11.28.0
 ---
 # Charter · AI Evaluation & Agent Session Learning
 

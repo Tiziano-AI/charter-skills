@@ -4,7 +4,7 @@ description: Ship a release to the consumer that should run it, or find why a co
   change has no effect. Trace the selected build or effective setting in the actual
   app, service, command or request. Diagnosing selection does not require a deploy.
 metadata:
-  content_version: charter-release-and-configuration-diagnosis@2026.11.20.0
+  content_version: charter-release-and-configuration-diagnosis@2026.11.28.0
 ---
 # Charter · Release Engineering & Configuration Diagnosis
 

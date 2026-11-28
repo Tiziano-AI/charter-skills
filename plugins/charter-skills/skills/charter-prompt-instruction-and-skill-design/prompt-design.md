@@ -33,7 +33,9 @@ because it runs past that count. Hard checks hold only what the output's use
 requires: its structure, such as fields, types and the number of items, and any
 limit the destination itself enforces, which code around the model measures,
 handling a breach as that destination requires, rather than trusting the
-model's count. A token cap controls cost and can cut output mid-structure, so
+model's count. When stating or checking a real byte or character limit, measure
+the delivered text in code in the stated units and name what the count covers
+(encoding, headings, separators, and trailing newlines). A token cap controls cost and can cut output mid-structure, so
 set it above what valid output needs. Examples teach
 strongly and get copied, so vary
 their incidental features and keep constant only what should be copied.

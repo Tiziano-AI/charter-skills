@@ -40,7 +40,11 @@ These states predict different interventions. An unavailable local model may
 need startup, not a new adapter; an unsupported modality needs another path or
 a narrower promise, not retry. Unknown is an evidence gap, not a failure or
 automatic prohibition. Source inspection or a bounded admitted probe can settle
-it where consequences permit. Catalog presence alone does not settle it. If
+it where consequences permit. Read bundled or local provider documentation
+before proposing a paid probe, keeping documented contracts distinct from
+observed runtime behavior. Preliminary auxiliary endpoints (such as token-count
+calls) can still transmit content or incur cost, so distinguish them from
+inference calls when bounding admission or call budgets. Catalog presence alone does not settle it. If
 two exposed paths would be advertised alike but behave differently, compare
 them with the [worked support patterns](references/lane-example-patterns.md).
 

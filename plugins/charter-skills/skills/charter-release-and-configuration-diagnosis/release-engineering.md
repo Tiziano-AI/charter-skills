@@ -98,7 +98,11 @@ traffic, not a ceremonial soak time.
 Infrastructure health detects process and dependency failures; a
 representative consumer action detects whether the changed capability survived
 selection, configuration and data. Run that action as soon as it is reachable,
-and read intermediate states when they explain a mismatch.
+and read intermediate states when they explain a mismatch. When writing a
+post-deploy receipt into watched source files would re-trigger the build or
+release pipeline, keep tracked source at merge-time truth and record the
+receipt against the existing release through an authorized PR comment or
+external record.
 
 ## Depth
 

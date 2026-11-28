@@ -110,7 +110,10 @@ plausible unsteered answer beside the decision it displaces, the facts that
 favor another choice, and the condition under which the familiar answer is
 right. A list of forbidden forms does not teach that choice: a banned form
 tends to give way to the next most likely one, and a brief that asks for it
-must still get it. Treat an inferred default as a hypothesis; describe one as
+must still get it. Naming a single escape from a habitual default, or demanding
+novelty against the prior output, creates the next rigid template just as
+quickly; keep alternatives on equal footing with the default when it fits and
+judge by the receiver's reading. Treat an inferred default as a hypothesis; describe one as
 observed only when a run supports it, and keep the model and date with that
 evidence. Examples and assets teach patterns nobody intended as well as the
 method: when they share a palette, a layout or a voice, that look can become

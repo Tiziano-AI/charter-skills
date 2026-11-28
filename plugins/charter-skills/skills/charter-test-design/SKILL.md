@@ -4,7 +4,7 @@ description: 'Software tests: adding tests, fixing a flaky one, or finding why a
   passes or fails; choose expected values, boundaries and mocks that catch the real
   bug, and drop tests that protect nothing.'
 metadata:
-  content_version: charter-test-design@2026.11.20.0
+  content_version: charter-test-design@2026.11.28.0
 ---
 # Charter · Software Test Design
 

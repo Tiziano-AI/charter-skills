@@ -95,7 +95,11 @@ Describe one proposed path using the actual primitive, the residual custom work
 and the disposition of what it replaces. A responsibility that is "handled
 upstream" needs a named behavior at that owner; one that remains needs a reason.
 Carry forward the product capability, including useful failure recovery, rather
-than treating reduced scope as architectural economy.
+than treating reduced scope as architectural economy. When upgrading an upstream
+dependency that local code subclasses, wraps, or pre-processes, diff upstream
+for new base methods colliding with local helpers, double transformations where
+upstream adopted a local pre-pass, and local bypasses that route around an
+improved upstream reader.
 
 When the remaining uncertainty is small and testable, a contained integration
 can settle it. When it concerns a contractual limit or unavailable capability,

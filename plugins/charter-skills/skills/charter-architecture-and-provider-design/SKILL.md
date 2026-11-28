@@ -5,7 +5,7 @@ description: Simplify an architecture with native or upstream primitives, or des
   can go without losing capability. Not a local bug fix, account setup or service
   restart.
 metadata:
-  content_version: charter-architecture-and-provider-design@2026.11.20.0
+  content_version: charter-architecture-and-provider-design@2026.11.28.0
 ---
 # Charter · Architecture & Provider Design
 

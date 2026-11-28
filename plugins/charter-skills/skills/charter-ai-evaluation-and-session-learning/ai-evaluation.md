@@ -79,7 +79,11 @@ does not create an estimate of the traffic mix.
 Report strata separately, per language, document type or task class; an
 unexplained weighted average can hide the class that regressed. Compare
 against a named floor, such as the incumbent, a simpler baseline or another
-system that already does the job. The question is often whether the candidate
+system that already does the job. When tuning an application on top of a shared
+platform, confirm that the underlying platform build is itself accepted before
+attributing downstream misses to the app. Before spending a fixed paid
+evaluation allowance, rehearse unpaid local capture and request assembly first
+so setup faults fail at zero cost. The question is often whether the candidate
 is no worse on the classes that matter while costing less, not whether it wins
 on average.
 
@@ -90,7 +94,11 @@ truth, a forbidden effect that did or did not happen. Use the expert where
 judgment is the point. An LLM judge can extend the expert only after it agrees
 with the expert's labels on a sample containing both passes and failures,
 measured on each class; agreement on passes says nothing about catching
-failures.
+failures. Challenge any cheap stand-in measure on cases chosen to disagree
+before relying on it, and record the underlying task fact beside any ruling
+identifier in expected-verdict tables so grader limits are not mistaken for
+ground truth. Include a blank or changed-input control when it distinguishes
+real perception from memorized or clue-driven passes.
 
 LLM judges have known biases: position (the preference changes with candidates'
 placement), verbosity (the longer answer wins) and self-preference (a model

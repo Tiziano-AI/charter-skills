@@ -5,7 +5,7 @@ description: Report status or readiness across agent sessions or tasks this runt
   pause, handoff or restart. A status question does not authorize messaging sessions;
   preparing to stop does not restart, resume or move them.
 metadata:
-  content_version: charter-session-status-coordination-and-wind-down@2026.11.20.0
+  content_version: charter-session-status-coordination-and-wind-down@2026.11.28.0
 ---
 # Charter · Agent Session Status, Coordination & Wind-Down
 

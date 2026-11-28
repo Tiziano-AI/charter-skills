@@ -35,6 +35,12 @@ can contend for the same deployment or product contract, while two sessions in
 one directory may touch nothing in common. If you cannot name the shared object
 or the consequence, find that out before steering either session.
 
+Separate checkouts can also contend for one shared physical resource (RAM, CPU,
+or GPU) even when they share no files or database. Bind queued work to its
+intended revision and inputs, confirm withdrawal before mutating shared inputs
+underneath a queued run, and recheck required guards when the run actually
+starts.
+
 A semantic collision is the one a clean merge can hide. First identify the
 contested meaning and the task, evidence or settled decision that governs it.
 Conflicting research conclusions, copy or product decisions may be resolved

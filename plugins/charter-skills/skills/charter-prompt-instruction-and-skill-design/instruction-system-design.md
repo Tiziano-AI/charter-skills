@@ -114,7 +114,10 @@ the teaching.
 
 Judge a proposed line by what it adds and by what it does when obeyed
 literally. More questions help an ambiguous decision and burden a clear one;
-more checks reveal defects or displace the requested work. A redesign can
+more checks reveal defects or displace the requested work. When authoring a
+review gate, keep reviews advisory to the owning agent and tie blockers to
+verified material harm within the product's actual boundaries rather than
+turning a reviewer heading into a mechanical veto. A redesign can
 change every heading and word as long as the useful obligations survive,
 whether consolidated, moved or freed of duplicates. [Admission and
 feedback](references/rule-admission-removal-and-feedback.md) covers when to
