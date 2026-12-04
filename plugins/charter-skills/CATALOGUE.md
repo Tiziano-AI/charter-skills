@@ -50,7 +50,7 @@ Work Discovery's [seven guides](skills/charter-work-discovery/references/catalog
 
 ### [macOS Cleanup](skills/charter-macos-cleanup/SKILL.md)
 
-`charter-macos-cleanup` — Mac disk cleanup: remove rebuildable caches, dependencies and build outputs without breaking active or source-linked consumers; reclaim already-free container storage. Not duplicates, models, histories, installed tools or data retirement.
+`charter-macos-cleanup` — Mac disk cleanup and housekeeping: reclaim space from package and build caches, superseded unused dev container images, orphaned temp scratch, and idle rebuildable build outputs without breaking active or lazy consumers. Not duplicates, models, histories, volumes, installed tools, or data retirement.
 
 ### [Product Strategy & Design](skills/charter-product-strategy-and-design/SKILL.md)
 

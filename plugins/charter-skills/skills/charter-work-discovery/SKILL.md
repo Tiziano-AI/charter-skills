@@ -4,7 +4,7 @@ description: 'Clarify a need the person cannot yet put into a request: use a con
   episode, evidence or contrasting examples to discover the intended result and carry
   it through. A clear request needs no interview.'
 metadata:
-  content_version: charter-work-discovery@2026.11.27.0
+  content_version: charter-work-discovery@2026.12.04.0
 ---
 # Charter · Work Discovery
 

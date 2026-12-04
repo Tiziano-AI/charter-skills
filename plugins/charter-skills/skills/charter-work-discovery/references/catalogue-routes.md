@@ -175,8 +175,9 @@ larger project:
   interpretation has broken down, with recoverable moves and provenance.
 - `charter-document-fidelity` preserves a document's required structure,
   layout, calculations and editability through authoring and conversion.
-- `charter-macos-cleanup` removes qualified rebuildable Mac storage without
-  treating valuable data, installed tools or model collections as caches.
+- `charter-macos-cleanup` reclaims Mac disk space from caches, unused local dev
+  container images, orphaned temp scratch and idle build outputs without
+  touching valuable data, installed tools, volumes or model collections.
 - `charter-adaptive-communication` helps express established meaning for its
   receiver, purpose and medium. In a skills-only installation it is selectable
   guidance, not always-on behavior or a substitute for subject expertise.

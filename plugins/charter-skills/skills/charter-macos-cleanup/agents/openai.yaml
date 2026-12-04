@@ -1,8 +1,10 @@
 interface:
   display_name: Charter · macOS Cleanup
-  short_description: Remove rebuildable Mac material without breaking its consumers
-  default_prompt: Use $charter-skills:charter-macos-cleanup to qualify and remove
-    rebuildable caches, dependencies and outputs in the authorized scope, preserve
-    active and retained material, and report actual recovery with reconstruction recipes.
+  short_description: Reclaim Mac disk space safely across caches, unused dev images,
+    dead scratch, and idle builds
+  default_prompt: Use $charter-skills:charter-macos-cleanup to measure real Mac disk
+    space, qualify and remove safe reclaimable caches, unused dev images, dead temp
+    scratch, and idle build outputs without breaking active or lazy consumers, and
+    report actual recovery.
 policy:
   allow_implicit_invocation: true

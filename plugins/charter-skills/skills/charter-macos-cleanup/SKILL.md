@@ -1,131 +1,127 @@
 ---
 name: charter-macos-cleanup
-description: 'Mac disk cleanup: remove rebuildable caches, dependencies and build
-  outputs without breaking active or source-linked consumers; reclaim already-free
-  container storage. Not duplicates, models, histories, installed tools or data retirement.'
+description: 'Mac disk cleanup and housekeeping: reclaim space from package and build
+  caches, superseded unused dev container images, orphaned temp scratch, and idle
+  rebuildable build outputs without breaking active or lazy consumers. Not duplicates,
+  models, histories, volumes, installed tools, or data retirement.'
 metadata:
-  content_version: charter-macos-cleanup@2026.11.20.0
+  content_version: charter-macos-cleanup@2026.12.04.0
 ---
 # Charter · macOS Cleanup
 
-Reclaim disk space from redownloadable caches or rebuildable development
-outputs. If a prior removal or prune lost its receipt, inspect the original
-operation with `status`; do not resubmit. For new work distinguish exact
-filesystem removal, native pruning (the owner selects entries under its policy)
-and reclaim of already-free container blocks. These are different effects.
+Reclaim real Mac disk space safely instead of clearing trivial caches and
+handing back a list of bloat. **Delete only when cleanup was actually
+requested** — if the user only asked what is using disk space, inspect and
+report without removing anything. Measure physical free space first, find where
+the gigabytes actually sit, verify live safety on each target, clean everything
+you can qualify as safe and rebuildable, and report real before/after recovery
+alongside only the remaining space holders that need an owner decision.
 
-Keep source code, Git/worktrees, installed apps/tools/runtimes, models, agent
-histories, correspondence, databases, recovery material and retained test or
-release evidence. Duplicates need a survivor and recovery decision; installed
-tools have their own retirement route. Cache cleanup does not retire images,
-containers, volumes, virtual machines or environments.
+## Start from real space and top consumers
 
-## Establish what can actually be discarded
+1. **Read physical APFS free space first:** check `df -k /System/Volumes/Data`,
+   `tmutil listlocalsnapshots /`, and `tmutil status`. Do not trust `du` alone
+   — APFS clones, hard links, and snapshots decouple directory size from
+   reclaimable blocks.
+2. **Locate the largest actual consumers:** reuse an existing workstation
+   storage inventory when available instead of rescanning the whole home, then
+   inspect high-yield native areas (running container engines, package caches,
+   `$TMPDIR`, `/private/tmp`, Xcode/simulator caches, and large idle project
+   build folders). Spend effort where the gigabytes are rather than clearing
+   megabytes while tens of gigabytes sit unchecked.
 
-Start from the requested families, their actual owners and existing bounded
-inventory. A name like `DerivedData` says nothing about an accepted baseline
-inside it. A lockfile identifies inputs but does not prove local or editable
-dependencies can be rebuilt. Before selecting anything, establish:
+Route memory/thermal pressure to `charter-system-and-mac-diagnosis`, and
+duplicate collections or file organization to `charter-archive-reorganization`.
 
-- **Reconstruction:** the retained inputs, required toolchain and exact
-  rebuild or redownload route. Split mixed trees; keep authored files and
-  retained evidence.
-- **Retention:** the owner's intent for these exact objects, within the
-  cleanup requested. A guide does not widen that scope.
-- **Consumers:** inspect the whole owner for active writers and relevant
-  installed metadata for lazy consumers: an idle launcher can still depend
-  on the checkout. An empty unrelated metadata root proves nothing. Never
-  execute inspected hooks to resolve ambiguity. A busy, changed, unreadable
-  or insufficiently covered candidate is a local skip, not grounds to kill
-  work or force a lock.
+## Qualify what to clean vs. keep
 
-Before choosing inspection roots, read [candidate qualification](references/storage-and-recovery.md#qualify-the-candidates-and-their-consumers):
-it distinguishes exact outputs from whole project and consumer boundaries,
-provenance records from runtime links, and payloads from retained locks.
-Use a saved scan rather than repeatedly traversing the home. Keep incomplete
-coverage visible; an omitted path was not checked.
+Judge every candidate on live evidence — never repeat an earlier session's skip
+without re-verifying it, and never delete blindly on size, age, or unreferenced
+status alone. Open [owner routes](references/owner-routes.md) for exact native
+commands, local-builder checks, and gotchas, and
+[safety and measurement](references/safety-and-measurement.md) for consumer
+checks, shell/APFS traps, and safe removal rules. Check unfamiliar engine flags
+with `--help`; if an operation is unsupported, record it as a finding rather
+than guessing a raw fallback.
 
-If the pressure is on unified memory or thermals rather than disk, give the
-symptom to `charter-system-and-mac-diagnosis`; nothing has qualified for
-removal. When the problem is finding material the owner intends to keep,
-`charter-archive-reorganization` starts with retrieval and provenance.
+### Clean directly once qualified
 
-## Use the packaged helper
+Within a Mac cleanup request, verify active writers, lazy consumers, and
+rebuildability, then act directly on:
 
-Resolve `scripts/macos_cleanup.py` from this SKILL.md. Run
-`python3 -I <absolute-script-path>` with an existing interpreter outside the
-candidates. The standard-library helper checks interpreter support, writes no
-bytecode and installs nothing. Read command help for syntax; other results
-are JSON only on stdout. There is no force or raw-command fallback.
+- **Package and tool caches via native owner commands** (never raw deletion
+  inside opaque managed stores like npm, pnpm, or uv): `npm cache clean --force`
+  (cleans `_cacache`, preserves `~/.npm/_npx` and installed tools),
+  `pnpm store prune`, `uv cache prune` (after confirming no active `uv` process
+  and no `UV_LINK_MODE=symlink` or unrebuildable centralized env), Homebrew
+  downloads (after `brew cleanup -n` so needed Cellar kegs stay intact),
+  BuildKit / Docker / Apple Container unused build cache on verified local
+  running daemons only, online `container clean <running-id>` block trim,
+  `go clean -cache -modcache`, `pip`/`yarn`/`bun`/`conda` caches, exact
+  Cargo/Gradle cache subpaths, and rebuildable tool caches (`__pycache__`,
+  `.pytest_cache`, `.mypy_cache`, `.ruff_cache`, unused Xcode `DerivedData`).
+- **Superseded, unused local dev container images:** inspect all containers
+  (`container ls -a`, `docker ps -a`) and images first. Keep every image
+  backing a running or stopped container, any pinned image, and any image whose
+  build source is gone (`docker commit`/`docker load` or missing build context).
+  Remove verified unused superseded base tags and superseded local dev builds
+  (keeping the newest tag per local repo when its build context exists) by
+  explicit reference — never via blind prunes that sweep stopped containers,
+  volumes, or uninspected images.
+- **Orphaned temporary and test scratch (`$TMPDIR`, `/private/tmp`):** group by
+  prefix and owner, check newest `ctime` across each tree (not just `mtime`,
+  which archives preserve), and check `lsof` and running processes. Remove
+  directories owned by your user with positive evidence of a finished test
+  runner, headless browser, or ephemeral sandbox, `ctime >24h`, and zero open
+  handles. Be extra conservative in `/private/tmp`; skip recent (`<24h`),
+  open-handle, root/other-user, or unknown-owner entries.
+- **Idle project build outputs and dependencies:** `.build`, `target`, `dist`,
+  `.next`, `node_modules`, and `.venv` in inactive repos only when: (1) the
+  matching manifest sits beside it and in Git repos `git ls-files <dir>` is
+  empty and `git check-ignore` matches, (2) no active process/writer in the
+  repo, (3) no lazy consumer points into it (editable install, global shim,
+  LaunchAgent, kernelspec, shell/IDE config), and (4) a lockfile (or captured
+  freeze output) plus toolchain can rebuild it and no authored files or
+  retained test evidence live inside. Record the rebuild command.
 
-Store scan, selection, plan and operation files in an existing private working
-directory outside the cleanup targets. Paths must be absolute and canonical;
-on macOS `/tmp` is a symlink, so use its real `/private/tmp` destination when
-working with disposable fixtures. Output files are create-new, mode 0600.
+### Keep untouched without separate target-specific authority
 
-```text
-python3 -I <script> inspect --root <repository-parent> --include-caches --output <scan.json>
-python3 -I <script> inspect --scan <scan.json> --candidate <candidate-id>
-python3 -I <script> plan --scan <scan.json> --selection <selection.json> --output <plan.json>
-python3 -I <script> clean --plan <plan.json> --confirm-digest <digest> --operation <operation.json>
-python3 -I <script> status --operation <operation.json>
-```
+- Active working directories or scratch with live processes, sessions, or open
+  handles (skip rather than killing work or forcing locks).
+- Source code, Git repositories, all Git worktrees (active or idle), running
+  and stopped containers (and their backing images), container volumes, virtual
+  machines, user documents, correspondence, databases, agent session histories
+  and runtime DBs, downloaded model weights, installed apps/tools/runtimes
+  (including `~/.npm/_npx` and Cellar kegs), retained test/release evidence,
+  and recovery material.
+- Local Time Machine snapshots unless explicitly authorized in the current
+  request or covered by the user's standing disk-pressure rule (never touch
+  external backups or an active backup's snapshot).
+- Duplicates and unknown-owner files.
 
-Read [the scan and selection contract](references/storage-and-recovery.md#read-the-scan-and-bind-the-selection)
-before preparing a plan. A page is not a scan; inspect the remaining pages
-through the saved cursor. Sizes in `inspect` results and raw snapshots occupy
-different fields. Use the candidate's template to record the exact IDs, why
-they qualify, the reconstruction route, evidence paths and consumer roots.
-Review exact paths, exclusions, qualifications and any dynamic native scope
-against the commission. A confirmed digest binds helper bytes, preimages and
-evidence; it never grants authority. Changed inputs need fresh inspection
-and planning, not an edited digest.
+Contrast nearby cases instead of applying blanket bans:
+- `~/.npm/_cacache` is redownloadable cache; `~/.npm/_npx` holds installed
+  executables. Clean `_cacache` via `npm cache clean --force`; keep `_npx`.
+- Active project scratch with running processes stays untouched; a 5-day-old
+  tool-owned browser/test dir in `$TMPDIR` (`ctime >24h`, zero open handles) is
+  dead scratch to remove.
+- A container image backing a running/stopped container or lacking source
+  stays untouched; superseded `localhost/*` builds from a live repo referencing
+  zero containers are clutter to remove.
 
-For a native store read [owner routes](references/owner-routes.md) **before
-selection**: uv prune can remove environments, and pnpm reaches three
-destinations even when a target names one store. Do not remove native stores
-through a filesystem plan. Unsupported operations remain findings for their
-family; never downgrade a tool, edit a plan or guess a raw command.
+## Execute safely and report honest recovery
 
-## Preserve environments, act on payloads
-
-Before qualifying a virtual environment, read the [payload rules](references/storage-and-recovery.md#python-environment-payloads).
-Select distributions, their metadata and recorded entry points together,
-keeping the root, interpreter, activation skeleton, bootstrap distributions
-and persistent locks. The environment requires synchronization before use:
-record the recipe rather than immediately refilling it. Whole-environment
-retirement is not a fallback for failed qualification.
-
-## Interpret effects and recover
-
-Read [storage and recovery](references/storage-and-recovery.md) before executing
-or recovering a batch. Filesystem removal requires a successful disposable test
-of the running macOS kernel's guarded unlink behavior. It does not downgrade to
-ordinary recursive deletion on an unsupported system. Open regular files are
-protected at unlink; directory handles and future lazy consumers are not.
-Preimage checking and unlink are separate syscalls, so do not claim an atomic
-transaction or safety against a hostile concurrent writer.
-
-Keep the operation report. On interruption or an uncertain native result, run
-`status`, without a path if necessary to discover shared retained claims.
-Changing the operation filename or invoking another materialized package copy
-does not bypass custody. `execution_unresolved` means further effects may still
-occur: never replay. Unknown byte attribution after established completion does
-not keep the resource blocked. Status can persist an owner's completion
-readback; it never submits cleanup again.
-
-For a separately requested container reclaim, [qualify the owner's actual
-mount scope](references/owner-routes.md#reclaim-and-uncertain-execution);
-Apple Container trim is not file cleanup and OrbStack observation is not a
-compaction command.
-
-Account for the entire request with `request_coverage`; a
-`result_scope: selected_plan` result covers only selected objects. Distinguish
-removed, retained, skipped, unsupported, partial and unresolved families;
-give reasons and recipes to resume use. A refusal is not retention, and
-finished status or zero open claims does not prove success.
-
-Keep logical size, inode-deduplicated allocation, owner-reported cache bytes and
-host free-space changes distinct. APFS clones, snapshots and concurrent work
-prevent exact attribution from a simple delta. Do not claim host recovery from
-a guest trim acknowledgement alone.
+- **Remove cleanly:** resolve canonical paths, never target `/`, `$HOME`,
+  `/tmp`, `$TMPDIR`, or a workspace root, never follow symlinks or pass
+  trailing slashes on symlinks, never escalate with `sudo`, and re-check open
+  handles before removal. Unlink directly (safe Python removal or guarded
+  `/bin/rm`), not Trash (which keeps APFS blocks allocated until emptied).
+- **Separate measurement layers:** report physical APFS free space before and
+  after (`df -k /System/Volumes/Data`) and snapshot count. Keep logical `du`,
+  inode-deduplicated allocation, engine prune bytes, and APFS free-space delta
+  distinct — never sum them or claim exclusive host attribution during
+  concurrent work.
+- **Report concisely:** state before/after physical free space, what was
+  cleaned (with rebuild commands for removed project outputs/dependencies),
+  anything skipped and why, and only the remaining large space holders that
+  genuinely need an owner decision.

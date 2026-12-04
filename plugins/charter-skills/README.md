@@ -7,7 +7,7 @@ in Codex and Claude Code. Charter is an opinionated, Mac-first library: call
 on the expertise a task needs while keeping your agent's native model,
 permissions and settings.
 
-**Version 1.0.0-rc.31**
+**Version 1.0.0-rc.32**
 
 > **Release candidate.**
 
@@ -102,22 +102,16 @@ and [plugin commands](https://code.claude.com/docs/en/plugins/cli-reference).
 
 ## What gets installed
 
-The library contains on-demand guidance, linked examples and a macOS Cleanup
-helper. Adaptive Communication is **selectable**, not always-on. It does not
-install Charter's standing or personal instructions, runtime adapters, custom
-roles, Forge or deployment engine. There is no MCP server, install hook,
-account setup, scheduled job or automatic cleanup.
+The library contains on-demand guidance, linked examples, and small utility
+scripts for specific skills. Adaptive Communication is **selectable**, not
+always-on. It does not install Charter's standing or personal instructions,
+runtime adapters, custom roles, Forge or deployment engine. There is no MCP
+server, install hook, account setup, scheduled job or automatic cleanup.
 
 Skills do not supply the tools or accounts your work needs: research access
 for current facts, image tools, Xcode for native Apple development, or a 3D
 editor and renderer. If a prerequisite is missing, the agent should say what
 is missing rather than claim the work is complete.
-
-The macOS Cleanup helper uses Python 3.11+ and its standard library. It checks
-the interpreter, guarded-removal support and any relevant native owner/version
-before admitting an operation. Inspection is not permission to delete. Keep
-its plans, operation reports and recovery state until the work is settled;
-uninstalling the plugin does not settle an interrupted operation.
 
 ### Privacy
 
@@ -159,13 +153,11 @@ codex plugin remove charter-skills@tiziano-ai
 claude plugin uninstall charter-skills@tiziano-ai --scope user --keep-data
 ```
 
-Keep separately stored cleanup reports and recovery state regardless of the
-host's plugin-data option. Removal does not undo completed work, remove tools
-you installed separately or delete your artifacts. After disabling or removing
-the plugin, start a fresh conversation: an open conversation may retain
-instructions it already loaded. Do not remove the whole
-**tiziano-ai** marketplace just to remove Charter Skills: it distributes
-other plugins too.
+Removal does not undo completed work, remove tools you installed separately or
+delete your artifacts. After disabling or removing the plugin, start a fresh
+conversation: an open conversation may retain instructions it already loaded.
+Do not remove the whole **tiziano-ai** marketplace just to remove Charter
+Skills: it distributes other plugins too.
 
 ## If a skill does not appear or help
 
