@@ -166,8 +166,9 @@ steering away from all of them only arrives at the next one.
 - Small habits: a tracked capital label above every heading; 01, 02, 03 on
   things that are not a sequence; strings joined by middle dots or slashes; a
   monospace face on small labels to look technical; an arrow after every link
-  and button; emoji or stock icons standing in for images; every section
-  fading and rising into view.
+  and button; a thick coloured strip down one edge of a card, callout or node;
+  emoji or stock icons standing in for images; every section fading and rising
+  into view.
 
 Each has its case: the page run suits a product whose visitors really need a
 claim, its proof and a price; four tiles suit a console whose four numbers are

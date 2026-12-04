@@ -5,7 +5,7 @@ description: Design a website, web app or native Apple interface, or fix mislead
   screens, accessible input, responsive layout, Apple windows and commands, and terminal-only
   status. Reporting a stuck operation is not recovering it.
 metadata:
-  content_version: charter-web-apple-and-status-interfaces@2026.11.20.0
+  content_version: charter-web-apple-and-status-interfaces@2026.12.04.0
 ---
 # Charter · Web, Apple & Status Interfaces
 
