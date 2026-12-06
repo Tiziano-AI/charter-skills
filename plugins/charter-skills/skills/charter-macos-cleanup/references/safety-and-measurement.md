@@ -90,6 +90,33 @@ delete without separate owner decision) common high-volume Mac stores:
 (`~/Library/Caches/ms-playwright`), container volumes, and agent session
 histories or runtime databases.
 
+**Versioned runtimes, toolchains, and shared dependencies** (for example
+downloaded browser runtimes in `~/Library/Caches/ms-playwright`, language
+runtimes, SDKs, or older Cellar kegs):
+
+- **Verify real consumer pins before calling an older version spare:** a newer
+  running instance and zero open handles on the older copy do not prove no
+  installed client still requires it (for example, Playwright clients can pin
+  different browser revisions in the same shared store; inspect what registered
+  or installed consumers actually require, and prefer native stale-version
+  cleanup once pins are cleared).
+- **Converge instead of hoarding parallel versions:** when an older version is
+  still pinned, do not treat keeping duplicate older copies as the default
+  steady state:
+  - *Abandoned, scratch, or unused consumer:* recommend retiring the stale
+    consumer first, then reclaiming the old runtime.
+  - *Live consumer on an outdated version:* recommend upgrading and converging
+    the consumer onto the current shared version (or routing that upgrade to
+    its owner) so the older copy can be removed.
+  - *Genuine compatibility constraint* (a repository or tool that truly cannot
+    upgrade yet): the only justified reason to keep an older version beside the
+    current one — document it explicitly as an exception.
+- **Keep the cleanup safety boundary intact:** a disk-cleanup pass still does
+  not silently delete a version out from under a live consumer, remove
+  installed tools, or rewrite another repository's lockfiles without authority.
+  Name the exact pinning consumer and recommend retiring or upgrading it rather
+  than silently breaking it or silently preserving bloat.
+
 App or project data under `~/Library/Application Support/` or `~/.local/state/`
 often belongs to a repository in the workspace: search workspace repositories
 and docs for the path to locate its owner and retirement plan, checking
