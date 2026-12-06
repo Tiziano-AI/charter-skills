@@ -90,6 +90,13 @@ delete without separate owner decision) common high-volume Mac stores:
 (`~/Library/Caches/ms-playwright`), container volumes, and agent session
 histories or runtime databases.
 
+App or project data under `~/Library/Application Support/` or `~/.local/state/`
+often belongs to a repository in the workspace: search workspace repositories
+and docs for the path to locate its owner and retirement plan, checking
+directory listings plus docs or owner confirmation rather than opening live
+databases (which can create `-wal`/`-shm` sidecars). Treat identity material
+(device registrations, keys, only copies) as unrecoverable.
+
 ## Reporting outcomes
 
 Keep the final report focused on what changed and what still matters:

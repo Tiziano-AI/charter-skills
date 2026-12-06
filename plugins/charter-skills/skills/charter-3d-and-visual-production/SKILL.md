@@ -5,7 +5,7 @@ description: Build or repair a 3D model or scene, produce an image or texture, o
   cost, crops, transparent assets, and playback. Not engine setup, gameplay rules,
   or designing the interface around the art.
 metadata:
-  content_version: charter-3d-and-visual-production@2026.11.20.0
+  content_version: charter-3d-and-visual-production@2026.12.06.0
 ---
 # Charter · 3D Art & Visual Production
 

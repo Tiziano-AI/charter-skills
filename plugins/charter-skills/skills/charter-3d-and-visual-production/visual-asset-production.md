@@ -178,6 +178,14 @@ image of an object whose form is the news can float on a plinth. They are
 defaults rather than faults, and the question is whether this brief chose the
 one in front of you.
 
+Unstated place and unstated writing are open choices too: some generators fill
+them with signage in a guessed local language and with made-up names, dates, or
+schedules, which a viewer can read as fact. Where place or wording matters, say
+where the scene is, and either quote the only short lettering the picture
+should carry or describe the surfaces as they should appear — plain shutters, a
+bare wall, an unmarked awning — leaving exclusion controls to add a no-text
+constraint where supported.
+
 Whoever writes the direction has defaults too: adjectives where decisions
 belong, quality words such as "highly detailed" or "stunning" that decide
 nothing, and a careful description of the subject that leaves viewpoint,

@@ -5,7 +5,7 @@ description: 'Mac disk cleanup and housekeeping: reclaim space from package and 
   rebuildable build outputs without breaking active or lazy consumers. Not duplicates,
   models, histories, volumes, installed tools, or data retirement.'
 metadata:
-  content_version: charter-macos-cleanup@2026.12.04.0
+  content_version: charter-macos-cleanup@2026.12.06.0
 ---
 # Charter · macOS Cleanup
 
@@ -124,4 +124,9 @@ Contrast nearby cases instead of applying blanket bans:
 - **Report concisely:** state before/after physical free space, what was
   cleaned (with rebuild commands for removed project outputs/dependencies),
   anything skipped and why, and only the remaining large space holders that
-  genuinely need an owner decision.
+  genuinely need an owner decision. Suggest removing app or project data,
+  archives, or backups only after the owning project's docs or owner confirm
+  what they hold, when they can be deleted, and what removal would lose —
+  names, age, and zero open handles do not show that (app data is open only
+  while its app runs); otherwise report the holder and route retirement to its
+  owner.
