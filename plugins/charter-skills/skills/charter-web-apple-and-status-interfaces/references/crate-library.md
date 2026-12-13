@@ -55,14 +55,18 @@ column.
 
 ![Increase Contrast in dark appearance](../assets/crate-library/renders/library-increase-contrast-dark.png)
 
-VoiceOver reads each cell as a label and a value rather than a symbol name:
-"Key match, one step up the wheel"; "Pitch, speed up 1.6%", with "at double
-time" or "at half time" where that applies; "Waveform" with its intro, breakdown and
-outro times, and "Previewing at" the playhead's position while a preview runs.
+The [source](../assets/crate-library/Sources/LibraryView.swift) supplies
+accessibility labels and values for the marks: “Key match” with “One step
+up the wheel”, for example, and “Pitch” with “Speed up 1.6%”, adding “at
+double time” or “at half time” when applicable. “Waveform” has the intro,
+breakdown and outro times, with the playhead position during preview.
+The exercise did not check how VoiceOver navigates or speaks these cells.
 
 ## The keyboard path
 
-Focus starts in the table, and the whole job can be done from there:
+The app requests initial focus in the table. These are the intended bindings;
+the [exercise](#what-was-observed-and-what-was-not) used menu commands, not
+keystrokes:
 
 - the arrow keys move through the tracks;
 - Return loads the selected track to the deck, as do a double-click and
@@ -118,9 +122,9 @@ deck's waveform carries the cue point in the accent.
 ![Late Night with the Title column narrowed to 150 points](../assets/crate-library/renders/library-narrow-title.png)
 
 With the Title column narrowed, Latin, Japanese and Cyrillic titles keep their
-start and their mix name, losing the middle; the full title is in a tooltip,
-in VoiceOver's reading and, for the loaded track, wrapped on two lines in the
-deck. Artist names lose their end, with the full name in a tooltip. An Arabic
+start and their mix name, losing the middle. The cell passes the full title
+to `Text` and its tooltip; the deck wraps the loaded title on two lines.
+Artist names lose their end, with the full name in a tooltip. An Arabic
 title that fits is set right to left in its cell.
 
 Two things read less well than they should. A mixed-direction title such as

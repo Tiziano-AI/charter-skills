@@ -5,7 +5,7 @@ description: Choose whom a product should serve, design how its inputs become us
   the market bet, substantive work or user journey is open, not for routine implementation
   of a settled design.
 metadata:
-  content_version: charter-product-strategy-and-design@2026.11.28.0
+  content_version: charter-product-strategy-and-design@2026.12.12.0
 ---
 # Charter · Product Strategy & Design
 
@@ -62,14 +62,14 @@ The same audio player in a transcription service should resume at the
 unfinished passage. If the design would suit both unchanged, read
 [where product character comes from](references/character-sources.md)
 before choosing what to emphasize. Keep familiar controls where both jobs
-actually match.
-For onboarding, engagement or an assistant, compare the
-[usual designs and when they fit](references/default-kits.md) before adding
-a tour, reminder or chat box. Show the actual handoff or recovery when it
-decides whether the result is usable.
+actually match. Show the actual handoff or recovery when it decides whether
+the result is usable.
 
 Choose the next observation from the difficulty:
 
+- If a familiar pattern is under consideration but its fit is unclear, use
+  the [worked contrasts](references/default-kits.md) to identify what the
+  pattern would help this person do.
 - When people drop out, [investigate the journey](references/audit-workflow.md)
   to tell “couldn't complete it” from “completed it elsewhere.” When they
   succeed once but have little reason to return, [examine what they keep](references/product-desire-lenses.md);

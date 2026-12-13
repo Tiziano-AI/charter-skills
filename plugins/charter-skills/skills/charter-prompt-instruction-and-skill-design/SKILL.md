@@ -5,7 +5,7 @@ description: Write, adapt or compare prompts for a model call or agent role; cre
   guidance after a model or harness upgrade. Missing source facts need retrieval,
   not stronger wording.
 metadata:
-  content_version: charter-prompt-instruction-and-skill-design@2026.11.28.0
+  content_version: charter-prompt-instruction-and-skill-design@2026.12.12.0
 ---
 # Charter · Prompt, Instruction & Skill Design
 
@@ -17,7 +17,7 @@ For a new prompt, start with a real input, its intended use and the output the c
 
 Read [Prompt design](prompt-design.md) before a substantive rewrite, model adaptation or candidate choice. Preserve the reason for an unusual exception. On a new model, an unchanged prompt on the same inputs makes a useful baseline. Read competing texts **in full**: a later exception can reverse an apparent advantage. Choose on the provision that matters in use; say what case would favor the runner-up.
 
-When authorship or presentation could tip a close comparison, use the [blinded review procedure](references/review-contract.md) before sending candidates to reviewers. Its [packet builder](scripts/build_blind_packet.py) keeps the label mapping private. Give each fresh context one order, the complete finalists and the same question, without another verdict. A preference that flips is unresolved, not a tie. Blinding hides labels, not a familiar style or a judge's own instructions. If the choice matters, compare the actual outputs on the target model without labels. A judgment from reading prompts predicts behavior; it does not demonstrate it.
+When authorship or presentation could tip a close comparison, use the [blinded review procedure](references/review-contract.md) before sending candidates to reviewers. Its [packet builder](scripts/build_blind_packet.py) prepares the comparison. A judgment from reading prompts predicts behavior; if a wrong call would be costly, compare the actual outputs on the target model without labels.
 
 ## Repair the instruction that reached the decision
 

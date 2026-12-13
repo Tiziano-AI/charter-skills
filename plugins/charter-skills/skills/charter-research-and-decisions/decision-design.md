@@ -36,6 +36,15 @@ When either happens, the
 maps the kinds of disagreement, separates the parties' permissions and finds
 the smallest question that still needs an answer.
 
+Two editors pick the same briefing, one because it's short, the other because
+the decision comes first. For today, that settles it. Before setting a
+precedent, find the nearest plausible choice where the reasons part: a slightly
+longer brief that opens with the decision or a shorter one that buries it.
+That contrast exposes two policies, not what made the original work. To learn
+what helps readers act correctly, vary length and placement separately and
+observe what readers do. If the editors value different things, show the owner
+what each policy gives up; a trial can't choose their priorities.
+
 ## Feasibility and value answer different questions
 
 A constraint removes an option from consideration; a preference changes its

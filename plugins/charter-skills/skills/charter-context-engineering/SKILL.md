@@ -4,7 +4,7 @@ description: 'Design or repair retrieval and context assembly for LLM answers: t
   missing evidence, exceptions and conversation history through parsing, lookup, ranking
   and the actual request. Not a prompt rewrite or recovery of a running session.'
 metadata:
-  content_version: charter-context-engineering@2026.11.20.0
+  content_version: charter-context-engineering@2026.12.12.0
 ---
 # Charter · LLM Context Engineering
 

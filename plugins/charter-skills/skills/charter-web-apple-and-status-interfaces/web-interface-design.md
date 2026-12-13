@@ -15,9 +15,10 @@ orderly page can fail to express its subject, just as a striking interface can
 fail if Back loses the draft, a response saves the wrong object or a control
 has no keyboard behavior.
 
-Size the work to the request. A defect in one transition, such as a stale
-search result or a draft lost on Back, is repaired at that seam, and the fix is
-the answer. A new screen inside an established design system starts from its
+For a defect in history, forms, focus or async state, go directly to
+[browser interaction](references/web-interface-design-workflow.md). Repair
+the transition and exercise the route, without reopening the visual direction.
+A new screen inside an established design system starts from its
 components and observed visual relationships; shared token names alone do not
 establish a coherent system. A new product, or an interface whose look fails
 its subject, needs a deliberate visual direction. While that direction is
@@ -77,18 +78,10 @@ not silently erase it. A selection that spans hidden pages needs visible scope
 before a bulk action. A background job needs somewhere to return to after the
 starting page disappears.
 
-Responses belong to a query, object and operation, not to whichever view happens
-to be mounted. If an older search arrives last, it must not replace the newer
-result. If object A saves after navigation to B, B must not acquire a false
-"saved" label. Tag each request with the query, object and version it asked
-for, and drop a response that no longer matches the current one. Aborting
-obsolete fetches saves work; only that check keeps an old result off the screen.
-
-Optimism trades earlier feedback for reconciliation responsibility. It suits
-recoverable changes with likely success, such as a local preference. A payment
-or publication often needs server confirmation before it is represented as
-settled. Rollback must not overwrite unrelated later edits, and client abort
-does not establish that a remote effect stopped.
+A response belongs to a particular request, not to whichever view is
+mounted. Ignore an obsolete search result in that view, but keep a write's
+receipt with the edit it settles. See [state ownership and concurrency](references/web-interface-design-workflow.md#state-ownership-and-concurrency)
+for late saves, rollback and uncertain outcomes.
 
 Empty, filtered out, not loaded, denied, stale and failed invite different
 actions. Preserve useful content while refreshing and correct input when a
@@ -132,68 +125,28 @@ set the grid, the type or the colour is the strong one. A working tool has such
 a world too (a rota, a mixing desk's channel strip, a lab's sample sheet), and
 its character usually lives in how its own data is drawn, not in decoration.
 
-When a brief names a product and a category but no world, settle that first:
-who uses it, where, at what moment, and which words they use for what they do.
-Say what you assumed. Where the person, a brand or an existing design system
-has already set the look, that is the direction: keep it, including when it is
-one of the familiar looks below, and spend the judgment on composition and
-craft inside it.
+When a brief names a product and a category but no world, settle who uses it,
+where, at what moment, and in which words they describe the work. Make any
+consequential assumption clear. Where a person, brand or existing design
+system has set the look, keep it and spend judgment on composition and craft
+inside it.
 
-Every designer and every model has a first answer that arrives whatever the
-subject. It is usually competent, which is why it is hard to see. An element
-is a default when it would have come out the same for an unrelated subject of
-the same kind: picture that other page for a moment, and what the two share
-that neither brief asked for was not chosen. Keep such an element where it is
-also the best answer here, for a reason found in this subject; otherwise the
-decision is still open. The commonest first answers at present are below, so
-that they can be recognized; they shift with the model and the year, and
-steering away from all of them only arrives at the next one.
-
-- Whole looks: a warm cream ground with a high-contrast serif display and a
-  terracotta, burgundy or forest-green accent; a near-black ground with one
-  acid or neon accent and monospace labels; white or dark with a blue-to-violet
-  gradient, glowing blurs and translucent cards; a broadsheet of hairline rules
-  and small capitals; heavy condensed capitals set tight on a flat, saturated
-  ground, the usual answer when a page is asked to be bold.
-- The presentational page: a headline of two or three clipped sentences with
-  the last one in italic or a second colour, a small label above it and two
-  buttons below, filling one half of the first view while the other half holds
-  a flat drawing of the subject's best-known object or a floating product
-  card; then identical icon cards, a band of big numbers, a row of logos,
-  quote cards and a closing call to action.
-- The application screen: a rail of icons, four number tiles, and everything
-  else in cards of one radius and one soft shadow, with status pills.
-- Small habits: a tracked capital label above every heading; 01, 02, 03 on
-  things that are not a sequence; strings joined by middle dots or slashes; a
-  monospace face on small labels to look technical; an arrow after every link
-  and button; a thick coloured strip down one edge of a card, callout or node;
-  emoji or stock icons standing in for images; every section fading and rising
-  into view.
-
-Each has its case: the page run suits a product whose visitors really need a
-claim, its proof and a price; four tiles suit a console whose four numbers are
-what people check first; one accent on near-black suits a tool used in a dark
-room. Outside its case, a familiar answer arrived and was not chosen.
-
-Structure is information, which is how to tell a habit from a use. Each device
-makes a claim about its content: a card, that it is a self-contained object; a
-number, that order, rank or identity matters; a small label above a heading,
-that the heading needs a category; a rule, that a boundary falls here; an
-arrow, that something lies that way, a destination or a section about to open;
-a monospace face, that the string is read character by character. Use each
-where its claim is true of the content, and the page's structure starts to
-describe the subject instead of dressing it.
+Picture an unrelated subject of the same kind. What would have come out the
+same? Keep shared conventions where they serve both. A card says the object
+stands on its own; a number suggests order, rank or identity; a rule says a
+boundary falls here. When the claim doesn't fit the content, look again at
+the subject before reaching for another style. For familiar treatments and
+the cases that justify them, see [visual character](references/visual-character.md#when-a-familiar-treatment-fits).
 
 When the direction is open, state it before building, as decisions concrete
 enough to be wrong: the ground and the few colours as values, each with its
 job; the typefaces and their roles; the layout idea in one sentence; and the
 one thing a visitor would describe afterwards. “Clean, modern and friendly” is
-not yet a direction, because it fits every page. Put each decision to the
-question above and replace the ones that fail. An open look is settled with the
-person before anything expensive is built on it: show the different
-compositions as generated takes or rendered first views.
-Where they have left the choice to you, or nobody can be asked, commit to one
-direction and say which and why in a line or two alongside the work.
+not yet a direction, because it fits every page. Try the subject swap on
+those decisions. If the person is choosing the look, show the different
+compositions as generated takes or rendered first views before building on
+the choice. When the direction is yours to choose, commit to one and say
+which and why in a line or two alongside the work.
 
 Spend the identity where it counts. One element usually carries it at full
 strength (a title set as an image, a drawing, a field of colour, the way the
@@ -376,11 +329,6 @@ main-thread work, hydration, rendering or media. Another spinner cannot repair
 blocked input. Virtualization can solve collection scale while impairing
 find-in-page and traversal; debouncing can reduce search churn while making an
 action's delivery ambiguous. Optimize the actual cost and preserve the job.
-
-Open [browser design and implementation](references/web-interface-design-workflow.md) when the work
-turns on history and push versus replace, form semantics, dialogs and focus
-order, draft merging, uncertain writes and compensation, disabled versus hidden
-controls, narrow-screen tables, or which rendered checks can expose the defect.
 
 For browser games, `charter-game-design` supplies the specialist decisions
 about mechanics and control feel. Browser semantics, focus, accessible input

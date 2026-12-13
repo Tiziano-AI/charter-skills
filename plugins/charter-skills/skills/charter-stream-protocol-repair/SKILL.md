@@ -5,7 +5,7 @@ description: Repair streaming protocols when event semantics corrupt outcomes; f
   competing terminal signals at the responsible seam. Ordinary command waiting and
   recovery of one durable job are separate work.
 metadata:
-  content_version: charter-stream-protocol-repair@2026.11.20.0
+  content_version: charter-stream-protocol-repair@2026.12.12.0
 ---
 # Charter · Stream Protocol Repair
 
@@ -128,10 +128,14 @@ transition. A parser fix addresses split records; it cannot fix two writers
 committing conflicting terminal states. A state-machine fix resolves that race;
 it cannot reconstruct an event a provider never retained.
 
-The useful feedback is the sequence at the consumer boundary, including retained
-output and final state. Contrast a split valid record with a malformed complete
-one, a duplicate with a new event, cancellation before commit with cancellation
-after it, or a reconnect replay with a genuine gap as the defect requires.
-Give `charter-test-design` the sequence that reproduced the defect and the
-observable result the old consumer got wrong. Repairing one branch does not establish the others. Report what became
-terminal, what output or effects survived and what can safely happen next.
+Check the sequence, retained output and final state at the consumer. For a
+missing final EventSource event, feed the recorded bytes to the decoder
+with and without the dispatching blank line. A direct contrast like that
+needs no separate test design.
+
+Use `charter-test-design` when the challenge is how to force a race or tell
+two outcomes apart. Can you place cancellation on either side of commit?
+Can the check distinguish one replayed event from two new deltas with
+identical text? Give it the affected sequence and the observable result the
+old consumer got wrong. Report what became terminal, what output or effects
+survived and what can safely happen next, for the branches actually checked.

@@ -17,7 +17,7 @@ const dialog = document.querySelector('#comparison-dialog');
 const selected = new Set();
 let savedIds = [];
 let visible = [];
-let storageError = '';
+let storageFailure = null;
 const defaults = { people: 12, budget: 180, access: true, projector: true, matches: false, sort: 'fit' };
 let requirements;
 const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -165,18 +165,32 @@ function renderRows() {
   updateScrollHint();
 }
 function sameSelection() { return savedIds.length === selected.size && savedIds.every(id => selected.has(id)); }
+function saveStatus(hasSelection, unchanged) {
+  if (storageFailure) {
+    // The failed operation stays the same; the available remedy can change.
+    let reason = 'The last save failed.';
+    if (storageFailure === 'read') reason = "Couldn't read the saved shortlist. Saving is off to protect it.";
+    if (storageFailure === 'clear' && !hasSelection) reason = "Couldn't save the empty shortlist.";
+    return hasSelection ? `${reason} Download your current selection to keep a copy.` : reason;
+  }
+  if (!unchanged) return 'Selection has unsaved changes.';
+  return hasSelection ? 'Saved in this browser. Changes to requirements do not change the shortlist.' : 'Shortlist stays in this browser when saved.';
+}
 function renderSelection(message) {
+  const hasSelection = selected.size > 0;
+  const unchanged = sameSelection();
   const hiddenCount = [...selected].filter(id => !visible.some(room => room.id === id)).length;
   $('#selection-count').textContent = selected.size ? `${selected.size} ${selected.size === 1 ? 'room' : 'rooms'} selected` : 'No rooms selected';
-  $('.selection-bar').classList.toggle('has-selection', selected.size > 0);
+  $('.selection-bar').classList.toggle('has-selection', hasSelection);
   $('#selection-scope').textContent = selected.size ? (hiddenCount ? `${hiddenCount} outside the current filters, included in compare and save.` : 'All selected rooms are shown above.') : 'Select a room to start your shortlist.';
-  for (const id of ['compare', 'save', 'download', 'clear']) $(`#${id}`).disabled = selected.size === 0;
+  for (const id of ['compare', 'download', 'clear']) $(`#${id}`).disabled = !hasSelection;
   // Empty selection may overwrite a saved shortlist, but only via Save.
-  $('#save').disabled = sameSelection();
-  $('#save').textContent = selected.size === 0 && savedIds.length ? 'Save empty shortlist' : 'Save shortlist locally';
-  $('#save-status').textContent = message || storageError || (sameSelection() && savedIds.length ? 'Saved in this browser. Changes to requirements do not change the shortlist.' : selected.size || savedIds.length ? 'Selection has unsaved changes.' : 'Shortlist stays in this browser when saved.');
-  $('#saved-note').hidden = savedIds.length === 0 || sameSelection();
-  $('#saved-note').textContent = savedIds.length ? `Saved shortlist still contains ${savedIds.map(id => byId.get(id).name).join(', ')} until you save this selection.` : '';
+  $('#save').disabled = unchanged || storageFailure === 'read';
+  $('#save').textContent = !hasSelection && savedIds.length ? 'Save empty shortlist' : 'Save shortlist locally';
+  $('#save-status').textContent = message || saveStatus(hasSelection, unchanged);
+  const showSaved = savedIds.length > 0 && !unchanged && storageFailure !== 'read';
+  $('#saved-note').hidden = !showSaved;
+  $('#saved-note').textContent = showSaved ? `Saved shortlist still contains ${savedIds.map(id => byId.get(id).name).join(', ')} until you save this selection.` : '';
 }
 $('#room-rows').addEventListener('change', event => {
   const id = event.target.dataset.id;
@@ -197,14 +211,17 @@ sort.addEventListener('change', () => { requirements.sort = sort.value; writeURL
 window.addEventListener('popstate', () => { readURL(); renderRows(); });
 $('#clear').addEventListener('click', () => { selected.clear(); renderRows(); $('#result-heading').tabIndex = -1; $('#result-heading').focus(); });
 $('#save').addEventListener('click', () => {
+  const next = [...selected];
   try {
-    localStorage.setItem(storageKey, JSON.stringify([...selected]));
-    savedIds = [...selected]; storageError = '';
-    renderSelection(selected.size ? 'Shortlist saved in this browser.' : 'Saved shortlist cleared.');
+    localStorage.setItem(storageKey, JSON.stringify(next));
   } catch {
-    storageError = 'Browser storage is unavailable. Your selection is still here; download it before leaving.';
+    storageFailure = next.length ? 'save' : 'clear';
     renderSelection();
+    return;
   }
+  savedIds = next;
+  storageFailure = null;
+  renderSelection(next.length ? 'Shortlist saved in this browser.' : 'Saved shortlist cleared.');
 });
 $('#download').addEventListener('click', () => {
   const file = new Blob([JSON.stringify({ study: 'Fieldwork fictional rooms', rooms: [...selected].map(id => byId.get(id)), requirements }, null, 2)], { type: 'application/json' });
@@ -226,21 +243,26 @@ $('#compare').addEventListener('click', () => {
 });
 $('#close-dialog').addEventListener('click', () => dialog.close());
 function readSaved(raw) {
-  const stored = JSON.parse(raw || '[]');
+  const stored = JSON.parse(raw ?? '[]');
   if (!Array.isArray(stored)) throw new Error('Invalid shortlist');
   return [...new Set(stored.filter(id => byId.has(id)))];
 }
 window.addEventListener('storage', event => {
   if (event.key !== storageKey && event.key !== null) return;
   try {
-    savedIds = readSaved(event.newValue); storageError = '';
-    renderSelection('The saved shortlist changed in another tab. Your current selection is unchanged.');
-  } catch { storageError = 'The saved shortlist in another tab could not be read. Download your current selection to keep it.'; renderSelection(); }
+    savedIds = readSaved(event.newValue);
+  } catch {
+    storageFailure = 'read';
+    renderSelection();
+    return;
+  }
+  storageFailure = null;
+  renderSelection('The saved shortlist changed in another tab. Your current selection is unchanged.');
 });
 try {
   savedIds = readSaved(localStorage.getItem(storageKey));
   savedIds.forEach(id => selected.add(id));
-} catch { storageError = 'The saved shortlist could not be read. New selections remain usable; save again or download them.'; }
+} catch { storageFailure = 'read'; }
 readURL(); renderRows(); $('#workbench').hidden = false;
 const tableRegion = $('.results > .table-region');
 function updateScrollHint() {

@@ -1,9 +1,11 @@
 # Identity in a native app
 
-Open this when the look of a new app or screen is open, when an app feels
-interchangeable with others in its category, or when deciding how far a custom
-view may depart from system components. Type, color, density and copy figures
-are in [native craft](native-craft.md).
+An app can draw its subject in a way no other app would and still behave
+exactly as people expect. For an instrument that needs its own behavior, go
+straight to [building the interaction](#building-the-custom-moment-so-it-stays-native).
+For a new direction or a screen that feels interchangeable, start with the
+work. [Native craft](native-craft.md) gives the platform conventions for
+type, color, density and words.
 
 ## Where identity lives
 
@@ -132,7 +134,7 @@ can be a considered choice in the right work.
 | Hard-coded colors in one appearance | Semantic colors; an accent with dark and High Contrast variants | Color inside the content itself, such as a drawing, artwork, a game scene or a color-critical representation |
 | Touch-sized rows, capsule buttons, one window and Settings as a tab on the Mac | Compact rows, regular controls, a full menu bar, a Settings window, several windows | A kiosk or other touch-operated work can justify larger controls; one bounded operation can suit one window. Use the platform's Settings convention independently of those choices |
 | An all-caps label over every title and middle-dot meta lines | The navigation title, a subtitle, a real column or row structure | A label the field itself prints in capitals, such as a departure board's column heads; a short overline that distinguishes content kind; concise related metadata that does not need column-by-column comparison |
-| Self-drawn chrome: a floating pill tab bar, a custom Back button, a "Good morning" hero header | The system tab bar, toolbar and navigation title | A game, a camera, an instrument, where the control is the subject; elsewhere, a useful subject-specific interaction or presentation that preserves familiar action and navigation behavior |
+| Self-drawn chrome: a floating pill tab bar, custom Back button or hand-built segmented control | The system navigation, toolbar and controls with their learned behavior | A camera, game or instrument can need controls for manipulating its subject. Keep familiar actions recognizable; restyling Back doesn't improve the instrument. |
 | Glass or a gradient wash over content; glass on glass | Quiet content with glass on the elevated controls above it | Floating controls that need separation, such as over photos, video or maps; a gradient encoding a continuous value or atmosphere integral to the content |
 | A tint picked from the system list, or a purple gradient | An accent from the subject | Wherever color only means action, as in a utility whose subject has no color; the system accent then reads as plain "action" |
 | Everything as a `Form` of rows and toggles | A representation of the content: a waveform, a map, a canvas | Preferences and bounded configuration |
@@ -177,6 +179,14 @@ A custom drawing and a custom control need different support. Preserve
 behavior already supplied by a standard control; add what the custom
 interaction requires, using APIs available in the selected SDK.
 
+For the tide planner, suppose dragging along the curve selects an hour.
+Make the selected hour the source of the marker, stream arrow and spoken
+value. Dragging picks the nearest hour. When the scrubber has focus, arrow
+keys and VoiceOver's increment and decrement move one hour at a time through
+the same range. Stop at the endpoints and let focus move on. A chart that
+only illustrates the day needs an accessible account of the data, not a
+focus stop pretending the chart can be adjusted.
+
 - **Placement.** Put subject-specific drawing in content, under system bars
   and toolbars. Keep navigation and action scope recognizable when a custom
   interaction reaches into a toolbar or control.
@@ -210,5 +220,9 @@ interaction requires, using APIs available in the selected SDK.
   supported RTL languages; preserve artwork and real-world direction where
   mirroring would change their meaning.
 
-When a custom view needs more of this than its identity is worth, a system
-component with a well-chosen type treatment is the better answer.
+Try reaching the instrument from a neighboring field, making the same
+adjustment without a drag and returning to edit text. Check that the value
+heard matches the one drawn, and that the keys stop adjusting it when focus
+moves on. When a standard slider can handle the interaction, let it drive
+the drawing instead of rebuilding its behavior. For grouping floating
+controls over the drawing, see [material composition](liquid-glass-composition.md).

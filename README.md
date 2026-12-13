@@ -3,13 +3,17 @@
 # Charter Skills
 
 Specialist skills for product, design, engineering, research and creative work
-in Codex and Claude Code. Charter is an opinionated, Mac-first library: call
+in the Codex and Claude Code CLIs. Charter is an opinionated, Mac-first library: call
 on the expertise a task needs while keeping your agent's native model,
 permissions and settings.
 
-**Version 1.0.0-rc.35**
+**Version 1.0.0-rc.36**
 
 > **Release candidate.**
+
+This release is for **Codex CLI** and **Claude Code CLI** on macOS. The
+Codex desktop app and Claude desktop (including local Code mode) are
+**unverified** for this release.
 
 ## Choose a starting point
 
@@ -32,16 +36,11 @@ guides suggest combinations, not mandatory stages.
 ## Install
 
 Install **Charter Skills** from the shared
-[Tiziano AI marketplace](https://github.com/Tiziano-AI/plugins). The commands
-below register that marketplace and install this library, not the other
-plugins it lists.
-
-These setup commands run in Terminal; afterward, you can work in your Mac
-desktop app or CLI. You need Git and the CLI for the host you use. Installing
-the desktop app does not necessarily install its Terminal command.
+[Tiziano AI marketplace](https://github.com/Tiziano-AI/plugins). If you
+already have Charter Skills, follow the [update instructions](#update-disable-or-remove).
 
 Open Terminal from Applications → Utilities. Check `git --version` and either
-`codex --version` or `claude --version`, depending on the app you use. If the
+`codex --version` or `claude --version`, depending on the CLI you use. If the
 matching command is missing, follow the official
 [Codex CLI setup](https://developers.openai.com/codex/cli) or
 [Claude Code setup](https://code.claude.com/docs/en/setup) first. You do not
@@ -49,21 +48,21 @@ need both CLIs, a Charter account or Charter's deployment engine. Public
 repository access needs no private token. Follow your organization's
 installation and plugin policies.
 
-### Codex: macOS app and CLI
+### Codex CLI
 
-In Terminal:
+Keep work outside the plugin cache: Codex can [replace it at startup](#update-disable-or-remove).
+If **tiziano-ai** is already registered, skip the first command.
 
 ```bash
 codex plugin marketplace add Tiziano-AI/plugins
 codex plugin add charter-skills@tiziano-ai
-codex plugin list --marketplace tiziano-ai
+codex plugin list --marketplace tiziano-ai --json
 ```
 
-Use your normal Codex configuration. A CLI launched with another `CODEX_HOME`
-installs there instead. In the macOS app's Plugins screen, choose
-**tiziano-ai** and confirm **Charter Skills** is installed and enabled.
-Start a fresh conversation. If the app has not refreshed the marketplace,
-save your work before restarting it.
+Check that `charter-skills` is enabled and shows **1.0.0-rc.36**. An existing
+marketplace can still point to an older version. If it does, follow the
+[update instructions](#update-disable-or-remove) before starting a fresh
+conversation. Use the same `CODEX_HOME` for installation and use.
 
 In a project, type `$charter-skills:charter-work-discovery`, select the
 installed skill from the picker, and add your request. For example:
@@ -74,9 +73,9 @@ installed skill from the picker, and add your request. For example:
 See the [native Codex plugin commands](https://learn.chatgpt.com/docs/developer-commands#codex-plugin)
 for current host support.
 
-### Claude: desktop local Code mode and Claude Code CLI
+### Claude Code CLI
 
-In Terminal:
+If **tiziano-ai** is already registered, skip the first command.
 
 ```bash
 claude plugin marketplace add Tiziano-AI/plugins
@@ -84,21 +83,16 @@ claude plugin install charter-skills@tiziano-ai --scope user
 claude plugin list
 ```
 
-Desktop **local Code** sessions and the CLI share plugin configuration. In
-desktop Code, choose **Local** and select your project. Next to the prompt,
-open **+ → Add plugins**, or **+ → Plugins → Manage plugins**, depending on
-your app version. This guide covers local Code, not Chat, Cowork or remote
-sessions.
-
-Start a fresh session, or run `/reload-plugins`. Invoke:
+Check that `charter-skills@tiziano-ai` is enabled and shows **1.0.0-rc.36**.
+If you see an older version, [update it](#update-disable-or-remove).
+Start a fresh session and invoke the skill:
 
 ```text
 /charter-skills:charter-work-discovery Help me work out what to do with this idea.
 ```
 
 Keep the full namespace; other specialists follow the same pattern. See
-[Claude's desktop plugin guide](https://code.claude.com/docs/en/desktop#install-plugins)
-and [plugin commands](https://code.claude.com/docs/en/plugins/cli-reference).
+[Claude Code plugin commands](https://code.claude.com/docs/en/plugins/cli-reference).
 
 ## What gets installed
 
@@ -126,22 +120,44 @@ Some formerly separate skills now share an entry in the [catalogue](plugins/char
 If you saved an explicit invocation, select the current skill and keep the
 request that describes the work. Retired names are not aliases.
 
-Release versions are immutable. Refresh the shared marketplace and update
-only this plugin, then start a fresh conversation:
+Release versions are immutable. Use the same host and configuration as for
+installation.
+
+**Codex upgrades the marketplace, not just Charter Skills.** When the
+catalog changes, Codex can reinstall every configured **tiziano-ai**
+plugin, even at the same version. This can happen at startup. Neither
+disabling a plugin nor skipping a manual upgrade protects its cached files.
+Check what's installed first:
 
 ```bash
-# Codex
-codex plugin marketplace upgrade tiziano-ai
-codex plugin add charter-skills@tiziano-ai
-codex plugin list --marketplace tiziano-ai
-
-# Claude Code
-claude plugin marketplace update tiziano-ai
-claude plugin update charter-skills@tiziano-ai --scope user
+codex plugin list --marketplace tiziano-ai --json
 ```
 
-For Codex, use the app's plugin enable/disable control. The CLI's global
-`--disable` flag controls features, not a named plugin. For Claude Code, use
+If you already have the intended release, skip the upgrade. Run it only
+if you can allow every configured plugin in this marketplace to be reinstalled:
+
+```bash
+codex plugin marketplace upgrade tiziano-ai
+codex plugin list --marketplace tiziano-ai --json
+```
+
+Check for errors and review each plugin's version and enabled state. If
+Charter Skills still needs installing, run
+`codex plugin add charter-skills@tiziano-ai` against the refreshed catalog.
+
+**Claude Code:** refresh the marketplace and update Charter Skills in its
+installation scope (here, user):
+
+```bash
+claude plugin marketplace update tiziano-ai
+claude plugin update charter-skills@tiziano-ai --scope user
+claude plugin list
+```
+
+After updating, check the installed version and start a fresh conversation.
+
+In Codex CLI, `--disable` controls features, not a named plugin. To stop
+using just Charter Skills, remove it as shown below. In Claude Code, use
 `claude plugin disable charter-skills@tiziano-ai --scope user` or the
 matching `enable` action; reload plugins or open a fresh session afterward.
 
@@ -162,10 +178,10 @@ Skills: it distributes other plugins too.
 ## If a skill does not appear or help
 
 Check the native plugin list, selected origin and installed version in the
-app/configuration you actually use. Refresh the marketplace and reopen the
-session after updating. Source changes do not update an installed cached
-package. Resolve duplicates through the native plugin manager, not by deleting
-skill directories or editing caches.
+CLI configuration you actually use. Source changes do not update a cached
+package. If it's out of date, follow the [update instructions](#update-disable-or-remove).
+Resolve duplicates through the native plugin manager, not by deleting skill
+directories or editing caches.
 
 If public Git access fails, check the exact repository URL and your network
 or organization's Git policy. Do not place credentials in a repository URL.

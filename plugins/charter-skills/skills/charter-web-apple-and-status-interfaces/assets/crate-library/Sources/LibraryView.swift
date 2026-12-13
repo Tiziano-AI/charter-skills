@@ -236,7 +236,7 @@ struct TrackTable: View {
 
 /// Titles are long and the mix name comes last, so they lose their middle,
 /// keeping both the name and "(Extended Mix)" in view. The full title is in
-/// the tooltip, in the deck once loaded, and read in full by VoiceOver.
+/// the tooltip and in the deck once loaded.
 struct TitleCell: View {
     let track: Track
 

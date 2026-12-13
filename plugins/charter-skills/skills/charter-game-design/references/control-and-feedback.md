@@ -71,13 +71,18 @@ Keep the symmetric arc when its predictable flight is the desired
 constraint. For snappy arcade landings, increasing gravity after the apex
 shortens the descent. A tap can produce a lower jump by increasing gravity
 once the button is released while rising, or by holding launch speed only
-while the button stays down. Halving gravity near the apex while the button
-is held lengthens hang time for placing a landing without raising the jump,
-and a cap on fall speed keeps long drops readable. These change the
-trajectory, so tune short and held jumps against the same route and measure
-the resulting apex in the actual simulation; the simple formula no longer
-describes a piecewise arc or guarantees its sampled height under a discrete
-integrator.
+while the button stays down. A cap on fall speed can keep long drops readable.
+
+For more time to place a landing without raising the peak, reduce gravity
+only on the way down. If the character is still rising at speed `u`, the
+remaining rise at constant gravity `g` is `u² / (2g)`. Halving gravity for
+the rest of that ascent doubles the **remaining rise**, not the whole jump.
+In the example above, halving gravity when the upward speed falls to
+`3.75 units/s` adds 0.1 seconds to the ascent but also raises the peak
+from 3 to 3.1875 units. Retune the ascent if you want that extra time at
+the original height. Try short and held jumps on the same route and measure
+the peak and landing in the actual simulation: a discrete step can straddle
+the change in gravity.
 
 For scale, *Celeste*'s released player code, at 320×180 pixels with
 8-pixel tiles, launches at 105 px/s and holds that speed for up to 0.2 s

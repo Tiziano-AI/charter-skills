@@ -1,4 +1,4 @@
-"""Build the invented SALÓN RECREATIVO frontage: one directed render, one default.
+"""Build the invented SALÓN RECREATIVO frontage at dusk and in a staged showroom.
 
 blender --background --factory-startup --python-exit-code 1 --python this_file -- --output /new/directory --renders
 The destination must be absent or empty. --renders writes directed.jpg,
@@ -506,8 +506,8 @@ def default_variant(mat, cache):
 
 def default_scene(model, preview):
     """Same meshes and curves, linked; every material at roughness 0.5, signs unlit."""
-    scene = bpy.data.scenes.new("Default — factory camera, studio light")
-    collection = bpy.data.collections.new("FRONTAGE MODEL — default materials (linked geometry)")
+    scene = bpy.data.scenes.new("Showroom — factory angle, studio light")
+    collection = bpy.data.collections.new("FRONTAGE MODEL — showroom materials (linked geometry)")
     scene.collection.children.link(collection)
     cache = {}
     for obj in model.objects:
@@ -597,15 +597,15 @@ def sheet(folder, directed_cam, default_cam):
             "Values: dark, cool street and upper floors; warm light pooled at the signs",
             "Materials: wet paving, glossy mosaic, galvanised shutter, worn paint, each its own roughness",
         ]),
-        ("default", "Default: the same model as Blender sets it up", [
+        ("default", "Showroom: a staged view for inspection", [
             f"Camera: Blender's factory angle, pulled back along it to fit: {fh:.0f} m up, {fd:.0f} m away",
             f"Field of view: 50 mm lens, {ffov:.0f}° across",
             "Light: one broad warm key and a cool fill; signs unlit",
-            "Values: the whole frontage at one even middle value",
+            "Values: open shadows, details visible across the frontage",
             "Materials: every surface at roughness 0.5",
         ]),
     ]
-    scene = bpy.data.scenes.new("Sheet — directed beside default")
+    scene = bpy.data.scenes.new("Sheet — street beside showroom")
     render_settings(scene, preview=False)
     scene.cycles.samples = 32
     scene.cycles.use_denoising = False
@@ -642,7 +642,7 @@ def sheet(folder, directed_cam, default_cam):
         scene.collection.objects.link(obj)
         obj.location = (x / 100, -y / 100, 0)
 
-    label("One invented frontage, set up twice: what the default leaves out", margin, 100, 30)
+    label("One invented frontage, two purposes", margin, 100, 30)
     for column, (stem, title, lines) in enumerate(cells):
         left = margin + column * (tile_w + gap)
         image = bpy.data.images.load(str(folder / f"{stem}.png"), check_existing=False)
@@ -663,8 +663,8 @@ def sheet(folder, directed_cam, default_cam):
         scene.collection.objects.link(bpy.data.objects.new(stem, mesh))
         label(title, left, top + tile_h + 28, 24)
         label("\n".join(lines), left, top + tile_h + 72, 20)
-    label("When the default is right: for inspecting or cataloguing this model, where every part "
-          "should be visible at one even value.", margin, top + tile_h + 266, 22)
+    label("The showroom reveals the construction. The view from the street shows which signs "
+          "still work.", margin, top + tile_h + 266, 22)
     scene.render.filepath = str(folder / "directed-and-default.png")
     bpy.ops.render.render(write_still=True, scene=scene.name)
 

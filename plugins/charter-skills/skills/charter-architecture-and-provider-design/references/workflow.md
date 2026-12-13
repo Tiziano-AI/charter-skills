@@ -22,25 +22,12 @@ Then answer:
 
 One well-understood lane often resolves the product decision.
 
-## Support states predict different actions
+## Which promise does each route keep?
 
-Use states that imply behavior:
-
-| State | Meaning | Product behavior |
-| --- | --- | --- |
-| `native` | capability is implemented directly on the lane | expose normally |
-| `adapted` | an adapter preserves the promise with known transformations | expose and document material differences |
-| `degraded` | only a narrower capability is available | narrow the promise or offer a choice |
-| `unsupported` | the lane cannot perform the capability | deny before execution |
-| `unavailable` | support exists but the lane cannot run now | show recovery or eligible fallback |
-| `unknown` | current behavior is not established | investigate or run an admitted bounded probe; do not advertise unobserved support |
-
-A provider may be native for one capability and unsupported for another. Keep capability identity in
-every decision.
-
-Fallback is not a support state. It is a path decision taken when the requested lane is
-unavailable, unsupported or degraded, and it runs on another lane that has its own state; its
-semantic and timing boundaries are below.
+Apply the [support states](../provider-support-design.md#separate-selection-from-capability)
+to each capability separately. Fallback selects another lane with its own
+support state. Running a job there tells you nothing about whether the
+original lane could have done it.
 
 Classification depends on the promise. An adapter that validates a completed
 JSON object can provide structured results without providing incremental

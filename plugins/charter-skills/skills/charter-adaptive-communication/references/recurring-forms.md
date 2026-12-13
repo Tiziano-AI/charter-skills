@@ -17,6 +17,9 @@ are still missing” gives this update its own content and ends at the boundary.
 A long report with distinct findings needs navigation. A short comparison may
 need a table because each reader wants to locate the same attribute. Keep that
 structure when it serves a real reading task; fewer headings are not the goal.
+Number steps whose order matters. Let a paragraph carry a connected thought
+rather than scattering it among empty template sections. If the last line
+only repeats what the first two have just said, try ending without it.
 
 ## Importance in place of the thing that matters
 
@@ -24,7 +27,10 @@ structure when it serves a real reading task; fewer headings are not the goal.
 judgment; “On Thursdays, the archive now stays open until 20:00” gives the reader
 the change. Repeated claims of significance, abstract benefits and tails such
 as “highlighting its importance” can occupy the place where an explanation
-belongs. Replacing one fashionable verb with another leaves that gap intact.
+belongs. Try moving a sentence to an unrelated draft. If “It's worth noting”
+or “an important step forward” fits just as well there, keep the fact and
+cut the filler. Replacing one fashionable verb with another leaves the gap
+intact.
 
 An argument can need a statement of significance, and “importantly” can mark a
 real difference in weight. Give the reason or fact it points to. A participial
@@ -52,6 +58,9 @@ give unrelated points the same theatrical weight. The reader keeps meeting a
 new climax rather than following a thought. Let the strongest finding or image
 carry the emphasis, and let the other sentences connect and develop it.
 
+When a contrast feels forced, say what happened on its own. “The index now
+includes pen names” needs no rejected alternative. “It finds pen names, not
+unnamed authors” helps if someone mistook it for an attribution tool.
 Use a contrast when X is a misconception the reader actually holds, parallel
 phrasing for genuinely parallel ideas, and repetition when its return changes
 the experience. A speech may build through several such returns. A working

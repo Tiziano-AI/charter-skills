@@ -5,7 +5,7 @@ description: 'Design CLIs, MCP servers and plugins or extensions that agents cal
   disable or uninstall, so callers act without reading source. Operating an existing
   tool follows its guide.'
 metadata:
-  content_version: charter-agent-tool-design@2026.11.25.0
+  content_version: charter-agent-tool-design@2026.12.12.0
 ---
 # Charter · Agent Tool Design
 
@@ -19,20 +19,25 @@ not a protocol problem. For operating an existing tool, use its own guide.
 
 ## One core, several surfaces
 
-A CLI suits shell callers, an MCP server can expose tools to hosts without a
-shell, and a plugin is a unit of installation and removal. Add a surface only
-for a caller the existing one cannot serve. Share domain operations, target
-resolution, authentication and configuration; native names need not be
-identical but should lead to the same recognizable product. Before choosing
-spellings or exposing endpoints, read [the command model](references/command-model.md).
+A CLI works in pipes and scripts. An MCP host can list tools and confirm
+calls without a shell. A plugin can package either with hooks or skills.
+Add a surface only for callers the existing one cannot serve.
+
+Share operations, target resolution, authentication and configuration.
+Given the same profile and inputs, `invoice void` and `void_invoice` should
+resolve the same account. Use callers' nouns and consistent verbs; distinguish
+voiding an invoice from canceling a subscription. Keep the product
+recognizable across repository, package, plugin, executable, tool names
+and configuration prefixes even where spellings must differ.
 
 ## Separate three contracts
 
 **Capability:** expose the actual lifecycle transition. `invoice void` can
 reject a change that a generic `update` hides; CRUD is right when the
 resource has no stronger lifecycle. Give callers one operation per meaningful
-transition, not an endpoint tree they must sequence. For choosing its nouns,
-verbs and cross-object spellings, use [command grammar](references/command-model.md).
+transition, not an endpoint tree they must sequence. For shell callers, use
+[command grammar](references/command-model.md) before choosing command paths,
+arguments and flags.
 
 **Exposure:** registration, listing, discovery after permission and actual
 callability are different. A tool's name, description and schema must tell
@@ -65,8 +70,8 @@ even when the happy path looks clean.
 
 A result holds what the caller needs to continue: data for a bounded read, with
 its scope and whether it is complete; an operation identity and state for
-accepted asynchronous work; the surviving effect and the next step still allowed after
-a partial failure. A command that uploads and then attaches a file returns the
+accepted asynchronous work; the surviving effect and the next step still
+allowed after a partial failure. An upload followed by attachment returns the
 upload's identity if attaching fails, so recovery attaches instead of uploading
 twice. Give large reads a default limit and a continuation cursor, so a capped
 result never reads as a complete search. An empty search is successful data;
@@ -78,18 +83,12 @@ collapse into one retryable failure, and each error names what the caller can
 change: the accepted values, the missing flag, the command that waits until the
 resource is ready. An MCP server reports execution failures inside the tool
 result with `isError: true`, where the model can read them and correct its
-call; protocol errors are for unknown tools and malformed requests. After a
-timeout that may have produced an effect, return the operation identity and a
-status path rather than inviting a blind retry; reconciling the unknown outcome
-is `charter-workflow-recovery`'s job.
+call; protocol errors are for unknown tools and malformed requests. When a
+timeout can leave an effect, let callers look up the operation by a key they
+already hold. An ID available only in the lost reply cannot prevent a blind
+retry. Reconciling an unknown outcome is `charter-workflow-recovery`'s job.
 
-## Non-interactive calls and safe effects
-
-A machine-mode call must finish without prompting or invoking a pager.
-Return a structured choice error if a needed flag or target is missing;
-stdout carries only the promised value or stream, diagnostics go to stderr.
-Use [the command model](references/command-model.md#non-interactive-use)
-for the interaction and output contract.
+## Safe effects
 
 Preview and apply separate selection from effects when the target set is
 computed, large or hard to reverse. A preview is worth having only if it shows
@@ -115,7 +114,8 @@ separates package-owned files, accepted jobs, user data and external state.
 
 ## Depth
 
-- [CLI command model](references/command-model.md) for help, exit codes or streams.
+- [Non-interactive CLI use](references/command-model.md#non-interactive-use)
+  for prompts, pagers, machine output, streams and exit codes.
 - [Configuration and diagnostics](references/auth-config-json-doctor.md) for
   profiles, credentials, `doctor` and actionable errors.
 - [Mutations](references/write-safety-raw.md) for preview, timeouts,

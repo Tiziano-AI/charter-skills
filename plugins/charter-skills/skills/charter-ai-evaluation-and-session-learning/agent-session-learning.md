@@ -85,6 +85,29 @@ person, such as reconnecting requirements or checking that a correction reached
 the artifact. What worked can be know-how worth keeping: an example, template,
 retrieval route or tool use.
 
+## Borrow a move from a success
+
+Suppose a choir left the first line of a song to the audience. The hall
+burst into song. Was it the silence, or did everyone at the reunion know
+how to come in? The same pause before a less familiar song might
+help tell those stories apart. When the work allows, try removing just
+the feature you think did it.
+
+If someone wants to borrow the move, show them how. At a first rehearsal,
+sing the opening and leave the familiar refrain to them. With newcomers
+who don't know the refrain either, lead it once. That's a suggestion,
+not evidence it travels. To find out, look at what happens on different
+work. Does a whole class join in when a storyteller leaves a repeated line
+to them? Whether someone can use the move unaided is a further question.
+Save it for a fresh occasion; give them the example they came for.
+
+Keep unexplained excellence as an example, a promising explanation as a
+move to try. A technique that travels can earn a place in a skill, a tool
+or a worked example. Reserve standing guidance for what changes choices
+across many kinds of work. Sometimes the thing to keep is access to the
+collaborator who can do it. Another model may follow the explanation and
+still be unable to produce the result.
+
 ## Match each verdict to its evidence
 
 Guidance was adequate for a miss only if the specific point that would have

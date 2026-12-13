@@ -1,10 +1,16 @@
 # Blinded review of prompt candidates
 
-A blinded review controls a named bias: attachment to one's own draft,
-an author's reputation, or a model's preference for text it wrote. Use it when
-one of those could decide a close choice. Every reviewer receives the same
-complete candidates and governing question, and sees no other review, emerging
-ranking or expected winner.
+For a close choice, give each reviewer the same complete candidates and
+governing question without authors, other verdicts, emerging rankings or
+an expected winner. Compare drafts of similar length or flag the difference:
+a preference for detail can look like a preference for the longer prompt's
+instructions. Keep the actual candidates intact.
+
+When the person has made a reviewer from a different model family available,
+use it to reduce preference for the author's own text. Opaque labels cannot
+hide a recognizable style or remove the instructions a judge works under.
+When these controls aren't available, give the text-based assessment with
+its limits, including whether you wrote a candidate.
 
 ## Packet helper
 
@@ -54,23 +60,22 @@ byte identity matters.
 
 Give each packet to a separate fresh reviewer context, or to the same judge in
 two fresh contexts. Neither context sees the other packet or its verdict.
+Rereading the reverse order in the same context does not test position in
+isolation. Two fresh contexts on the same model still share its biases.
 Keep the mapping from every reviewer. It records the labels, private ids and
 metadata, candidate hashes, packet hashes and orders, and the seed.
 
 ## Integrating the reviews
 
 Read the two orders together. Agreement supports a preference that survived
-this order check, not its correctness. A flip leaves the preference unresolved:
-the candidates may be close, the criterion unclear, or the judge sensitive to
-position or ordinary sampling variation. Inspect the reasons against the
-governing question; when the choice still matters, a direct trial or expert
+this order check, not its correctness. A flip leaves the preference unresolved.
+It doesn't establish a tie: the candidates may be close, the criterion
+unclear, or the judge sensitive to position or ordinary sampling variation.
+Inspect the reasons against the governing question. A direct trial or expert
 judgment may settle more than additional verdicts. Integrate the substance of
 disagreement, such as a different assumption or failure mode, instead of
 tallying first places. A review that did not finish contributes no verdict.
 
-Opaque labels hide identity, not authorship that the text's style reveals,
-and they do not make a reviewer independent of the instructions it already
-runs under. A reviewer from a different model family than the author controls
-self-preference better than a label does. Several personas in one context are
-one review. Record any contamination, such as a reviewer that saw another
-review, where it changes how much independence can be claimed.
+Several personas in one context are one review. Record any contamination,
+such as a reviewer that saw another review, where it changes how much
+independence can be claimed.

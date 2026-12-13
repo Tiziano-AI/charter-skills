@@ -214,12 +214,15 @@ spilling into the neighbouring cells.
 [data and behavior](../assets/working-compositions/comparison.js) are original.
 The dataset deliberately includes a long room name, an unknown access value,
 an unknown projector value, price gaps and capacity gaps. Saving is a real
-local-storage write, not an animated pretend server operation. A failed write
-keeps the selection and offers its JSON download. Another tab changing the
-saved shortlist changes the saved baseline without replacing the current
-selection. The browser Back button restores applied requirements and sort;
-unsaved selection belongs to this page, while the last saved shortlist
-survives reload. There is no availability, booking or network service.
+local-storage write, not an animated pretend server operation. **Clear selection**
+changes the working list; only **Save empty shortlist** clears the saved one.
+A failed write leaves both lists intact. **Download shortlist** offers a
+JSON copy only while rooms are selected. If the stored list can't be read,
+saving is disabled to protect it. Another tab changing the saved shortlist
+updates the saved baseline without replacing the current selection. Back
+restores applied requirements and sort. Unsaved selection belongs to this
+page; the last saved shortlist survives reload. There is no availability,
+booking or network service.
 
 ## What is shared, and what is not
 

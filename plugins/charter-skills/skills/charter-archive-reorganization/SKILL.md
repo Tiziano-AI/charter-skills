@@ -4,7 +4,7 @@ description: 'Reorganize file collections so people can find and interpret what 
   keep: choose names and structure, preserve bundles, versions and provenance, and
   plan recoverable moves. Not duplicate removal or disk reclamation.'
 metadata:
-  content_version: charter-archive-reorganization@2026.11.20.0
+  content_version: charter-archive-reorganization@2026.12.12.0
 ---
 # Charter · Archive Reorganization
 

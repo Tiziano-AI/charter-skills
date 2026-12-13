@@ -11,12 +11,11 @@ ownership and missing joins visible. Add another path when it could change the
 verdict—for example a background worker with a different persistence model—not
 merely because another top-level folder exists.
 
-When you are catching up on a repository you knew, start from what changed:
-the log since the last commit you knew (`git log --oneline <commit>..HEAD`, or
-`--since` a date), which branches landed and which are still open, and which
-contract documents, schemas and entrypoints moved
-(`git diff --stat <commit>..HEAD -- <paths>`). Then re-trace the product paths
-those changes touch. A path whose code and dependencies did not change can
+When you are catching up on a repository you knew, start from what changed
+since the last commit you knew. Which contract documents, schemas and
+entrypoints moved? Use `git diff --stat <commit>..HEAD -- <paths>` to find
+the changes in scope. Then retrace the product paths those changes touch.
+A path whose code and dependencies did not change can
 retain the earlier source assessment; changed configuration, data or runtime
 conditions can still invalidate a claim about its observed behavior.
 
@@ -83,27 +82,39 @@ the evidence points in different directions.
 
 ## Git when it changes the verdict
 
-Use ancestry and the actual change on each side to tell integrated, divergent
-and parked work apart. A branch label does not establish relevance; a
-remote-tracking ref shows what this clone last saw of the server; and a
-squash-merged or rebased branch is not an ancestor of its target, so ancestry
-alone calls it diverged. When branch state changes the verdict, run the
-local-only helper, which never fetches or changes the repository. Resolve its
-path from the directory containing the loaded `SKILL.md`, not the repository
-being assessed or the shell's working directory. Substitute that observed
-package path below:
+If the question is what this version does, inspect the relevant code at that
+revision. If it's whether a particular commit reached a destination, check
+ancestry there. A remote-tracking ref is only this clone's last observation.
+Even an ancestor's work may have been reverted.
+
+Use patch comparison when integration is disputed: a squash, rebase or
+cherry-pick can carry a change without its commit identity. The optional
+helper compares one **target, candidate** pair in local history. Use the
+script beside the loaded skill, not code from the repository under review:
 
 ```bash
 bash "/absolute/path/to/loaded/charter-codebase-analysis-and-change/scripts/git_snapshot.sh" --repo /absolute/path/to/repo --compare main --compare candidate
 ```
 
-For each pair it reports what each side changed since the merge base and
-whether one side's changes are already in the other, including by squash,
-rebase or cherry-pick. Two cases still misread: a squash whose conflicts
-were resolved by hand reads as diverged, and a squash or cherry-pick that the
-target later reverted reads as integrated, because the evidence is the patch
-in history rather than the current tree. The target's `git log` for those
-files settles both.
+Pass the worktree root and unambiguous local names or full commit IDs. It
+resolves them once, doesn't fetch, and needs local history and temporary
+space for a private index. Read the reported commit IDs, not a moving branch
+label. A failed read leaves the corresponding comparison unknown.
+
+For divergent tips with one merge base, read the results separately:
+
+- **History.** Counts of unmatched and matched candidate patches omit merges.
+  Inspect merge resolutions separately. A target commit matching the net
+  patch suggests a squash. Matching ignores whitespace and survives a later
+  revert; a hand-resolved conflict can prevent a match.
+- **Trees.** Equal tip trees mean identical committed content, not identical
+  history. A passing reverse-patch check means Git could back the change out
+  of the target tree with limited context, not that it came from this branch.
+  A failed check can mean the surrounding code changed.
+
+Where the distinction matters, trace later edits and test the behavior on
+the intended target. Neither a patch match nor a reverse check establishes
+that the target still does the job.
 
 Return what the product can do, where the gap that matters is owned, and the
 first useful work. Stop reading when another file would not change the owner

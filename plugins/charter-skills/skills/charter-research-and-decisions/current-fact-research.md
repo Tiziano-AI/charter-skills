@@ -12,6 +12,13 @@ answer total cost after usage charges and taxes. Check the question's premise
 as well: "which plan includes the export API?" assumes the API exists and is
 sold by plan, and when the premise is false, saying so is the answer.
 
+“Can we use it now?” may depend on the released version, account eligibility,
+permission under the terms and a working path through the actual client.
+Separate the dependencies that can change the answer. A successful export
+settles whether that client could do it on that occasion, not whether the
+license covers the intended use. A single exclusion can settle a “no”; a
+“yes” needs support for every necessary condition.
+
 What you remember about versions, prices, release states, rules or who holds a
 role is a dated, partial snapshot. Use it to decide what to look up, never as
 evidence of the current state. A fact that one defining source settles needs
@@ -50,17 +57,33 @@ Observation time says when a source or state was checked. An updated page can
 describe an old event; an old instrument can remain governing; a newly fetched
 page can announce a future rollout.
 
-This explains many apparent contradictions. A preview document and a production
-API reference may describe different support. A regulation and an operator's
-implementation may describe obligation and compliance. First align populations,
-regions, versions, plans, definitions and effective dates; disagreement that
-survives alignment is substantive rather than a reason to average incompatible
-statements.
+The date on a cache or search snippet says little about the claim it quotes.
+Read the source in scope and check what superseded or corrected it: an erratum
+can change the answer while the original page still reads exactly as before.
+A conclusion meant for reuse carries the date checked and what would
+invalidate it.
 
-Search snippets and cached indexes are discovery aids. Their freshness cannot
-establish the current content of the underlying owner. A precise citation to
-an inapplicable source creates false confidence more efficiently than an
-uncited guess.
+## When two answers disagree
+
+What would each source predict for the same case on the same date?
+
+- **Scope.** Do they concern the same population, region, account, plan,
+  audience and version? A preview may work for one customer long before
+  general release.
+- **State.** A proposal, an enacted rule, a rule in force and compliance
+  with it are different facts. A forecast isn't a report that the change
+  has happened. For the obligation read the governing text; for compliance
+  examine what the operator actually did.
+- **Definition.** “Supported” might mean allowed by a specification, covered
+  by vendor support or observed working. Two registries might count new
+  applications and completed approvals under the same label. The intended
+  meaning can settle which evidence to use without another search.
+
+If the claims still conflict for the same object and time, look for a
+difference in measurement, incentives, interpretation or access. Where
+neither account settles the point, say what remains in dispute, what would
+distinguish the accounts and what turns on it. Averaging incompatible
+figures doesn't resolve the disagreement.
 
 ## Lead with the verified answer
 
@@ -93,9 +116,3 @@ primary study or the vendor's own page, not the press release, blog post or
 aggregator that restates it, and say whether you read the full text or only
 the abstract. Stop when new searches keep returning sources you already have
 and nothing new would change the conclusion, and say where you stopped.
-
-When sources still disagree after the first alignment, or the question bundles
-several claims, [Reconciling a current claim](references/workflow.md) develops
-decomposition, the functions of evidence and the mechanisms of apparent
-contradiction. A conclusion that will be reused carries the date it was
-checked and the change that would invalidate it.

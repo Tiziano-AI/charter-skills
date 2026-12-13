@@ -105,14 +105,3 @@ a concrete consequence when it helps the reader retain both. A memorable
 phrase can give an idea a handle; it becomes a liability if it replaces the
 qualification the idea needs. Deliver understanding, not an account of how
 many explanatory devices were used.
-
-## Treatment within one artifact
-
-Different parts of one artifact can need different treatment. A persuasive
-opening can be vivid, its evidence precise and its procedure direct. In a
-procedure, put a prerequisite before the action that depends on it and
-distinguish the action from the expected result. In a status note, connect the
-material change to its consequence and current state without dressing a plan
-as an achievement. In a recommendation, make the chosen option intelligible
-alongside the trade-off that could matter to this receiver. A heading should
-identify what follows and never promise a finding the text does not contain.

@@ -114,24 +114,13 @@ self-preference (a model favors text it recognizes as
 its own). The usual case is the most exposed one: the agent drafted one
 candidate and then compares it. When one candidate is plainly better for the
 stated use, say so from the text and name the trial that would reverse it.
-When the call is close, compare both orders in separate fresh contexts that
-have seen neither the other order nor its verdict, and keep a preference only
-if it survives the swap. Compare at similar length or state the difference,
-and use a judge from a different model family than the author when the person
-has configured or named such a collaborator. A fresh context on the same model
-does not remove model self-preference. Rereading in reverse order in the same
-context is another look, not an isolated order check. Without those controls, make the
-text-based assessment and state the limit, including when you also wrote the
-candidate. A flip leaves the preference unresolved; it does not establish that
-the candidates are equally good. If a wrong choice is costly or hard to undo,
-run the cheapest trial that can settle it: both prompts on a handful of real
-inputs, including a hard one, read side by side without labels. A prompt that
-will run on a different model from the one judging it makes a text-only call
-weaker, so reach for the trial sooner.
-[Blinded review](references/review-contract.md) explains when and how to hand
-candidates to separate reviewers and how to read two orders;
-[build_blind_packet.py](scripts/build_blind_packet.py) builds the packets in
-both orders with a private label mapping.
+For a close call, use [blinded review](references/review-contract.md) to
+separate the case for a prompt from the way it was presented. If a wrong
+choice is costly or hard to undo, run the cheapest trial that can settle it:
+try both prompts on the same real inputs, including a hard one, and read
+the outputs side by side without labels. A prompt that will run on a different
+model from the one judging it makes a text-only call weaker, so reach for
+the trial sooner.
 
 For writing or rewriting, return the complete text and the few choices that
 matter with their reasons. For a choice, return one recommendation or

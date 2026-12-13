@@ -3,7 +3,10 @@
 Load this reference when the investigation needs concrete Activity Monitor,
 CPU, GPU, memory, stack, log, volume, thermal, or privilege-aware probes. These
 are patterns, not a fixed battery. Run only the probes that can separate the live
-explanations.
+explanations. Start with names, IDs, start times and selected metrics. For a
+specific candidate, extract only needed non-secret fields locally before
+displaying anything: launch records, file paths, arguments, logs and samples
+can contain private data.
 
 ## Machine and memory model
 
@@ -12,8 +15,11 @@ Establish the hardware branch before interpreting GPU memory:
 ```zsh
 uname -m
 sysctl -n hw.model
-system_profiler SPHardwareDataType SPDisplaysDataType
 ```
+
+For display or GPU identification, select only the relevant model fields
+locally from the display section of `system_profiler`; the hardware report
+can include device identifiers.
 
 Apple-silicon CPUs and GPUs share unified physical memory. Treat process
 footprint, loaded-model state, system GPU activity, memory pressure, compression,
@@ -50,7 +56,7 @@ Read system consequence before blaming one large process:
 memory_pressure
 vm_stat
 sysctl vm.swapusage
-top -l 1 -stats pid,command,cpu,mem,threads,time,state
+top -l 1 -n 10 -stats pid,cpu,mem,threads,time,state
 ```
 
 Interpret the series, not one number:
@@ -84,7 +90,8 @@ process table is TUI-only, not part of this JSON stream.
 Activity Monitor GPU History is a useful system-level occurrence record, not
 automatic per-process attribution. Check the installed `powermetrics --help`
 for available samplers and process flags; hardware and macOS releases differ.
-A bounded example, where supported, is:
+`sudo` is a credentialed boundary. Only with authorization and where
+supported, a bounded sample is:
 
 ```zsh
 sudo powermetrics \
@@ -94,7 +101,6 @@ sudo powermetrics \
   --sample-count 3
 ```
 
-`sudo` is a credentialed boundary: obtain authorization before running it.
 GPU/ANE power and utilization establish active accelerator work. Per-process GPU
 time helps attribution but does not establish a process's unified-memory
 allocation. `ioreg` accelerator statistics are a fallback discovery surface;
@@ -111,8 +117,8 @@ probe.
 proc_name=fseventsd
 pgrep -x "$proc_name"
 pid=533  # replace with the observed literal PID
-ps -ww -p "$pid" -o pid=,ppid=,user=,%cpu=,%mem=,rss=,etime=,state=,command=
-top -l 3 -s 2 -pid "$pid" -stats pid,command,cpu,mem,threads,time,state
+ps -p "$pid" -o pid=,ppid=,uid=,lstart=,%cpu=,%mem=,rss=,etime=,state=,ucomm=
+top -l 3 -s 2 -pid "$pid" -stats pid,cpu,mem,threads,time,state
 ```
 
 If `pgrep` returns several PIDs, inspect each rather than choosing the first.
@@ -126,26 +132,32 @@ parent, launchd label, or another persisted identity surface.
 
 ## Process relationships and owned objects
 
+For a candidate from the samples, show only that process, its parent and
+its immediate children. macOS `ucomm` gives a short name without arguments.
+
 ```zsh
-ps -axo pid=,ppid=,user=,lstart=,etime=,command=
-lsof -nP -p "$pid"
-launchctl print system/com.apple.fseventsd
+ps -axo pid=,ppid=,uid=,lstart=,%cpu=,rss=,ucomm= \
+  | awk -v p="$pid" '{row[$1]=$0; if ($1==p) parent=$2; if ($2==p) child[$1]=1}
+    END {for (i in row) if (i==p || i==parent || i in child) print row[i]}'
 ```
 
-Use the exact launchd domain and label for the target; do not guess a label from
-the executable name. `lsof` may be partial for root-owned processes. Open files
-show what the process has open, not necessarily what is consuming CPU.
-
-Inspect child and client processes only when the daemon's protocol makes them a
-plausible work owner. Record executable paths before short-lived processes exit.
+Check the candidate's start time again before following a relationship.
+For a short-lived worker, match its executable path locally before it exits.
+If a launcher matters, use the exact launchd domain and label, not a guess
+from the executable name. Select only the PID or program field locally
+from `launchctl print`; the whole record can expose the environment. With `lsof`,
+scope the read to the candidate PID and the file or socket in question.
+Results may be partial for root-owned processes. An open file does not
+identify the CPU consumer. Follow a child or client only when the daemon's
+protocol makes it a plausible source of work.
 
 ## Stack and memory surfaces
 
 A short sample is useful when the daemon is actively burning CPU:
 
 ```zsh
-out_dir=$(mktemp -d /tmp/mac-resource-triage.XXXXXX)
-sample "$pid" 5 1 -file "$out_dir/sample.txt"
+out_dir=$(mktemp -d /tmp/mac-resource-triage.XXXXXX) &&
+  sample "$pid" 5 1 -file "$out_dir/sample.txt"
 ```
 
 This writes a temporary diagnostic file but does not modify the target process.
@@ -162,14 +174,17 @@ ownership unknown; it does not weaken measurements established elsewhere.
 ## Unified logs
 
 Prefer the narrowest window that contains onset, sustained work, and recovery.
-Use literal process names in predicates rather than interpolating untrusted text.
+Use literal process names in predicates rather than interpolating untrusted
+text. For example, with `jq` available, compare timestamps and IDs first;
+then match a specific event locally without printing raw messages:
 
 ```zsh
 /usr/bin/log show \
   --start '2026-08-19 12:18:00' \
   --end   '2026-08-19 12:24:00' \
-  --style compact \
-  --predicate 'process == "fseventsd"'
+  --style ndjson \
+  --predicate 'process == "fseventsd"' \
+  | jq -c '{timestamp, processID, threadID}'
 ```
 
 Use `--last 10m` only for a genuinely current incident whose onset is inside that
@@ -191,13 +206,11 @@ connects it to the burn.
 Load these surfaces only for storage-related daemons or evidence pointing to a
 volume, snapshot, backup, cache, or journal:
 
-```zsh
-df -h
-mount
-diskutil info '/Volumes/Example'
-tmutil status
-tmutil destinationinfo
-```
+For a known volume, use `df -h '/Volumes/Example'`. Select only the
+relevant mount options or volume characteristics locally from `mount`
+or `diskutil info`. For Time Machine, check the running state in
+`tmutil status`; when destination identity matters, compare it locally
+in `tmutil destinationinfo` rather than exposing backup URLs.
 
 Near-full volumes, mounted snapshots, a running backup, or purgeable-space scans
 are conditions, not causal conclusions. Connect them to the onset through logs,

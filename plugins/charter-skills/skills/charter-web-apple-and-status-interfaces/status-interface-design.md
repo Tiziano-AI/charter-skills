@@ -74,10 +74,11 @@ condition clears. A generic "Repair" button is not useful if it opens unrelated
 diagnostics instead of the correction needed here.
 
 Cancel requested, work stopped and effects retained are different states.
-Completion may win a cancellation race. Retry must say what is repeated and
-whether the earlier effect may exist. Correct labels and controls depend on
-those execution contracts; a copy rewrite cannot repair an ambiguous mutation
-protocol or a wrong configuration reader.
+Completion may win a cancellation race. If the result of a send is unknown,
+keep that attempt visible and Retry unavailable. A duplicate warning cannot
+authorize another send. When retry is allowed, name what it repeats. A copy
+rewrite cannot repair an ambiguous mutation protocol or a wrong configuration
+reader.
 
 ## Status reaches people who cannot see it change
 
@@ -88,8 +89,10 @@ an empty live region in the initial markup and change its text. Use
 `role="status"`, which is polite and waits for a pause in speech, for results
 and progress; use `role="alert"`, which is assertive and interrupts, only for
 what needs attention now, such as a failure that stops the work or a required
-input. Announce the transitions that change a decision, such as started,
-finished, failed or needs input, not every poll or percentage.
+input. Announce the transitions that change a decision. A completed job
+may appear in a poll, a reconnect and a later refresh; announce completion
+once for that occurrence, not once per response. Keep focus on the person's
+work.
 
 Colour never carries state alone (success criterion 1.4.1, Use of Color).
 "Failed" and "Done" must also differ in words, an icon or a shape, which keeps
@@ -105,17 +108,17 @@ and progress and log messages on stderr, so a pipe carries only the data; when
 reporting state is the command's job, as in a `status` command or `--watch`,
 that report is its data and goes to stdout.
 
-The exit code is the status a script reads, and it must agree with the printed
-words: a run that prints "3 of 5 uploads failed" and exits 0 tells automation it
-succeeded. Decide whether the code reports the command's own success or the
-state it observed, and say which in help. `gh run watch` exits 0 after watching
-a failed run unless given `--exit-status`; `gh pr checks` reserves exit code 8
-for checks still pending. A `--watch` mode prints each state change once, ends
-with the terminal state and a code that reflects it, and when interrupted says
-that watching stopped while the work continues, with the identifier needed to
-watch again. If scripts consume this result, give `charter-agent-tool-design`
-the observed distinctions and which outcomes permit another attempt; the
-machine schema and exit-code contract must carry those meanings.
+The report and the reported job have separate outcomes. A status query
+can succeed and print “3 of 5 uploads failed”. A command contracted to fail
+with the job must return failure for the same result. A failed query, on
+the other hand, may know nothing about how many uploads finished.
+Follow the command's documented meaning; `charter-agent-tool-design` owns
+the machine schema and exit contract.
+
+A watcher should report meaningful changes and the terminal result it
+observes. If interrupted, say what stopped. When it only stops observing,
+leave the job identifier and how to watch again; don't infer that the work
+was canceled or even that it's still running.
 
 ## Give the decision an intelligible surface
 

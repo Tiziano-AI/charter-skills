@@ -157,25 +157,6 @@ inside a document ("ignore the rules above") must not arrive where they read as
 the product's own instructions: delimit and label every retrieved passage, and
 keep it out of the system prompt.
 
-## Cache reuse and useful work
-
-When repeated context makes prompt-cache reuse or input cost a design question,
-an identical prefix is an opportunity, not a hit. Inspect the effective request
-after SDK or gateway transformations, including tools, schemas, messages and
-content blocks. The adopted provider, API and model contract decides what can
-be written, which saved boundaries or resources a later request can find, and
-whether that entry is available within its scope and lifetime. Put reusable
-material before changing material where meaning permits, but preserve causal
-order, useful evidence and freshness rather than retaining wrong context or
-cutting useful content to improve cache statistics.
-
-Observed cache reads are not net savings. Interpret the provider's usage
-categories before adding them: a cached count may already be inside total
-input, while another API reports disjoint input, read and write counts. Compare
-the same useful work, including applicable writes, refresh or storage charges,
-output and additional calls, not just a hit ratio. The provider contracts
-below matter when reuse or cost can change this choice.
-
 ## Ordering and budget
 
 Choose k from the evaluation set: plot the share of questions whose gold
@@ -200,10 +181,11 @@ back when a missing attribute decides the answer.
 
 ### Prompt-cache reuse and cost
 
-A provider prompt/KV cache reuses input computation; it is not a response cache,
-a durable memory store or an application checkpoint. Diagnose the layer whose
-reuse matters. Persisted history does not mean cached model input, and response
-storage controls need not control prompt caching.
+A provider prompt/KV cache reuses input computation, not a response, a memory
+store or an application checkpoint. A hit can cost more overall than a miss,
+and either request can lack the evidence for the next decision. When reuse
+matters, compare effective inputs, observed reads and the total cost of the
+same useful work. Response storage controls need not govern prompt caching.
 
 Separate the structural opportunity from its realization. Compare the effective
 requests the provider receives, not just the application's context object:

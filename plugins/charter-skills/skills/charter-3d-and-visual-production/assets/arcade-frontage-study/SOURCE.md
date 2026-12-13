@@ -60,7 +60,10 @@ Cycles. Cycles' own device report (`--debug-cycles`) for every render read
 "Path tracing on: Apple M4 Max (GPU - 40 cores) (Metal)"; for the two scene
 renders it also read "Denoising on: Apple M4 Max (GPU - 40 cores) (Metal)".
 
-| Setting | Directed | Default |
+The showroom scene (`default.jpg`) uses the factory camera angle and lens.
+The framing, studio lighting, ground and material overrides are deliberate.
+
+| Setting | Directed | Showroom |
 | --- | --- | --- |
 | Resolution | 1920 × 1080 | 1920 × 1080 |
 | Samples | up to 1024, adaptive threshold 0.008 | same |
@@ -100,10 +103,10 @@ a difference at 1:1 or 2×; at 4× the LED dots begin to merge and halos form
 around the sheet's text from 80 down, and 85 is the lowest that shows no more
 than a faint trace there.
 
-The bundled JPEGs were encoded, with the builder's own encoding function, from
-the renders described above; the native file was rebuilt from the current
-builder without rendering. A fresh run renders again, so its images differ from
-these by sampling noise.
+The native file and comparison sheet were rebuilt together to label the
+showroom setup. The individual JPEGs retain the earlier renders measured
+above. The builder's settings are the same; the sheet uses a fresh pair of
+renders, so sampling noise differs.
 
 ## Rebuild
 

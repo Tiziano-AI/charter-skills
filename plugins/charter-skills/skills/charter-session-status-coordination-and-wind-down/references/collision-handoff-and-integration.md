@@ -17,11 +17,10 @@ settle may preserve more than cancelling it. Interrupt through an authorized
 route when continuing itself creates the collision or an unauthorized or
 harmful effect.
 
-Decide separately when the recipient needs the changed direction. Use the
-[session coordination method](../session-coordination.md) to inspect what
-is pending and decide between steering the current turn and deliberately
-queueing for a later one. Possible tool interruption alone does not make a
-message later work, and steering does not grant cancellation authority.
+Use [session coordination](../session-coordination.md) to get the change to
+the decision it affects. If a writer has already submitted the change, a
+message to that writer cannot withdraw it. Find who controls the pending
+operation and keep its identity with the handoff.
 
 Keep produced artifacts and complete failure output whichever you choose. A
 session that loses integration ownership has not lost the value of its
@@ -31,12 +30,16 @@ removing one.
 
 ## A handoff changes who can act
 
-The receiving owner needs enough to integrate correctly:
+Transferring a patch need not transfer the job. A reviewer can return a
+finding while the author keeps the next edit. When a new writer takes over,
+establish where the old writer stops and who can still change the shared
+result, including through a running job. The receiving owner needs:
 
 - the shared outcome and the decisions already settled;
-- exact artifacts, paths, revisions or evidence;
+- exact artifacts, paths, base revisions or evidence;
 - assumptions and unknowns that could change integration;
-- effects already spent and effects still possible;
+- effects already spent, still possible or uncertain, with the identities
+  and owners needed to resolve them;
 - complete relevant errors or failed checks;
 - what the receiver may change, what stays out of scope, and the next action.
 

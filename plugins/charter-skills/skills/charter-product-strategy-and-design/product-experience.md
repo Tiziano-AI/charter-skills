@@ -81,50 +81,14 @@ moment does not replace them.
 
 ## Defaults that arrive whatever the product
 
-A request for onboarding, engagement, retention or an assistant can be
-answered with the same kits whatever the product. The list below is an
-inference about those kits, not a measured ranking, and it shifts with the
-model and the year. Each fits some occasion; it is a default rather than a
-choice when it would come out unchanged for a different practice:
+A checklist helps the organizer of a race see which runners still need a
+number, a start time or a timing chip. Give a runner who has all three a
+checklist with “Add a profile photo” still unticked and they may wonder if
+they can start. Which unfinished item could actually keep them off the line?
 
-- **A tour and checklist first run**: welcome modal, tooltip tour, progress
-  bar, confetti. Each part has its own case: teaching in use fits a genuinely
-  unfamiliar interaction, a checklist fits setup whose parts are all required,
-  a progress bar fits progress that means something, and celebration fits an
-  achievement the person values. As a kit it explains the interface instead of
-  reaching a result, and lists optional work as unfinished.
-- **A mascot empty state** with "Get started". Illustration fits a brand people
-  already enjoy, or an emptiness that is an achievement, such as a rail cleared
-  at the end of service. On first launch the space still has to show what will
-  fill it and the action that fills it.
-- **Streaks, badges and notification nudges.** A streak fits consistency the
-  person chose; a badge fits an achievement the practice already values, such
-  as a climber's first send of a grade; a reminder fits a deadline, result or
-  next step the person wants to hear about. None follows from a retention
-  goal, which adds an obligation the occasion does not have.
-- **A chat box with suggestion chips** as the answer to every assistant. It
-  fits when the conversation is the job, as in open inquiry or spoken practice;
-  when the result is an artifact or a queue of decisions, that belongs at the
-  center.
-- **A setting offered in place of a decision.** It fits a stable preference
-  that genuinely differs among people. A toggle between two conflicting needs
-  usually postpones a decision that a better default, a different place for the
-  control or a design serving both would settle.
-- **A dashboard home** of stat cards and recent activity. It fits when changes
-  across several things decide what the person does next; elsewhere the
-  opening restores the object, the case or the next action.
-- **A persona, a five-stage journey map and findings sorted by heuristic.**
-  They fit a team aligning many touchpoints, and a heuristic report is the
-  answer when a diagnosis is what was asked for; as the answer to a design
-  decision they replace the decision with a catalogue.
-
-When the person or an established product asks for one of these, it is the
-answer. Where the brief leaves the choice open, spend it on what the practice
-calls for. [Default kits](references/default-kits.md) says where each kit
-fits and where it stands in for design, with the evidence there is and
-contrasts written with real content; open it when asked for onboarding,
-engagement, retention or an assistant, or when a design already relies on
-one of these kits.
+Keep a pattern the brief or the product requires. When a familiar design is
+on the table and its fit is open, [Default kits](references/default-kits.md)
+shows where it helps and where it creates unnecessary work.
 
 ## Commit to a direction, then test it
 

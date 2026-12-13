@@ -17,7 +17,8 @@ points. They share `archive_scan.py` (scanning and report paths) and use
 
 Resolve `<skill-root>` below to the absolute directory containing the loaded
 SKILL.md. Use an existing Python 3.9 or newer interpreter. Neither the archive
-root nor the caller's working directory is the package location.
+root nor the caller's working directory is the package location. The parent
+of each new output file or directory must already exist.
 
 ## Observe the collection
 
@@ -55,30 +56,22 @@ dependencies or preservation role.
 Choose taxonomy, naming and bundle decisions before generating destinations.
 `assets/taxonomy-spec-template.json` records those decisions, and
 `assets/move-plan-template.jsonl` shows one row per intended operation with its
-reason. Neither is read by the scripts; they are formats for the plan and its
-review.
+reason. Neither is input to any bundled script. A plan moves nothing.
 
-Select the application's relocation feature, an installed filesystem tool or a
-bounded implementation appropriate to the archive. That path must handle
-destination collisions, link boundaries, cross-volume behavior, current
-preimages and partial completion. Keep the recovery record outside the moved
-material and record intent and observed outcomes incrementally, so an
-interrupted batch does not lose its completed prefix.
+Before applying a batch, use [move state and recovery](state-and-recovery.md)
+to choose a route that can preserve the required relationships, keep a record
+of actual changes and recover after interruption.
 
-Across volumes, a move is a copy and a delete. Hash the source before copying
-and verify the copy against that digest. Required extended attributes, ACLs,
-resource forks and bundle relationships need their own preservation and
-verification; equal file bytes do not cover them. On macOS, `ditto` can preserve
-that metadata, subject to its options and the destination filesystem. Exclude
-writers and recheck source preimages before removal; a changed source stays in
-place for reconciliation rather than being deleted because an older copy
-matched. A preimage read and deletion are not an atomic compare-and-delete.
+- Use the application's relocation feature when it owns links or a library.
+  Keep a project and its media together; for a sync client, prefer a small
+  coherent batch whose result you can inspect before moving another.
+- For loose files, use an installed filesystem tool or a bounded implementation
+  suited to the volumes and links involved. On macOS, `ditto` can perform the
+  copy step with extended metadata, subject to its options and the receiving
+  filesystem. A successful copy alone is not a completed move.
 
-Use smaller coherent batches where sync, application links or recovery cost
-make broad movement inappropriate. Classify an unexpected collision or missing
-source rather than guessing a suffix or replaying the original plan. Duplicate
-removal is a separate survivor-and-recovery decision, best made through a tool
-that moves copies to a recoverable location.
+Resolve [collisions and duplicate decisions](duplicate-and-collision-policy.md)
+separately. No duplicate report selects a path to remove.
 
 ## Inspect the resulting collection
 
@@ -87,9 +80,13 @@ python3 "<skill-root>/scripts/validate_reorg.py" /absolute/archive/root \
   --config /absolute/work/validation-config.json --out /absolute/work/new-validation.json
 ```
 
-Start the config from `assets/validation-config-template.json`. The command
-exits 1 only when a top-level entry is outside `canonical_top_entries`, listed
-in `remaining_noncanonical_top_entries`. Names are compared in Unicode NFC, so
+Start the config from `assets/validation-config-template.json`. In a completed
+report, **`"failed": false` and `"complete": false` can both be true**:
+no unexpected top-level name was found (exit 0), but the scan could not
+cover the whole tree. Check `unreadable` before relying on counts. A validation
+failure (exit 1) lists names outside `canonical_top_entries` in
+`remaining_noncanonical_top_entries`. A command error without a report is
+not a validation result. Names are compared in Unicode NFC, so
 a folder stored in decomposed form matches the composed spelling in the config,
 and the report keeps the exact observed name.
 A regular `.DS_Store` at the root is platform metadata, not a top-level entry;
@@ -99,8 +96,7 @@ configured entries that do not exist yet.
 `check_ds_store` and `check_exact_duplicates` add counts, never failures:
 intentional replicas and platform metadata are acceptable in an archive.
 Duplicate groups leave out `.DS_Store` files, which `check_ds_store` counts. A
-disabled check reports `null`, which means unobserved, not zero. When
-`complete` is false, the counts cover only the readable part of the tree.
+disabled check reports `null`, which means unobserved, not zero.
 
 A clean validation does not show that an application can relink its media or
 that the taxonomy serves retrieval. Repeat the retrieval questions and inspect

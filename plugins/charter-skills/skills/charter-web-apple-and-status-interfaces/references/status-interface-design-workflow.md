@@ -54,14 +54,16 @@ the current target's freshness.
 When sources disagree, derive the state the person's decision needs rather than
 choosing the greenest source:
 
-- service alive, provider unknown: the local service is ready and remote action
-  availability is unknown;
+- service alive, provider unknown: the local process is up, but whether it
+  can perform the remote action is unknown;
 - job says running, heartbeat stale: last-known running, current liveness
   unknown; call it stalled only when the product's liveness contract
   establishes that;
 - deployment complete, routed revision old: deployed but not live on the route;
-- outbox retryable, earlier provider outcome ambiguous: retry blocked, or
-  offered as an explicit choice that names the duplicate risk.
+- outbox marked retryable, provider reply lost: show “Send outcome unknown”
+  with the original attempt, not “Failed” or a warning followed by **Send
+  again**. If the provider can report on that attempt, offer **Check
+  status**. Otherwise preserve its reference for reconciliation.
 
 A product may deliberately choose when to draw attention to stale data. That
 choice should reflect consequence and expected cadence, not an arbitrary
@@ -97,43 +99,36 @@ A cancellation race illustrates the distinction:
 - If the request outcome is unknown, preserve that uncertainty and use the
   occurrence's readback rather than treating another click as harmless.
 
-Retry requires knowing whether it repeats failed units, the whole job or an
-external effect that may already exist. "Try again" without that scope can
-create duplicates. A known missing account should lead to account correction
-with context retained, not a generic retry loop.
+A warning changes what a person knows, not which transitions the executor
+allows. Block resending while the outcome is unknown. Use
+`charter-workflow-recovery` to reconcile the effect. A transport's “retryable”
+flag alone cannot say whether the message went out. If a new attempt is
+permitted, name its scope: **Retry 3 failed uploads** is different from
+restarting all five. A missing account calls for account correction with the
+work preserved, not repeated attempts.
 
 ## When several surfaces share one state
 
-A web row, a CLI command, a notification and a history entry can each derive
-the same job's state on their own and drift apart. To find where, write down
-each underlying source once: its owner, the occurrence it describes, its raw
-states, when it was observed, when it stops supporting a claim, how it becomes
-product state and what happens when it cannot be read. Then each surface: the
-sources it reads, the state it derives, its label, detail, age, and empty, unknown and error
-copy,
-how it refreshes and which actions it offers. Then each action: the states that
-allow it, other prerequisites, its consequence, whether it asks for
-confirmation, whether it is shown, disabled or hidden, its immediate acknowledgement and the resulting state on success,
-failure, cancellation and an unknown outcome, and the recovery it offers. Use the product's own state names
-and keep only the entries where surfaces could disagree.
+Trace the disagreement to the first place the surfaces diverge. Are the web
+row, CLI and notification reading the same attempt, source and observation
+time? When does the source stop supporting the claim? If their inputs agree,
+compare the labels, scope, age, errors and offered actions. Check the
+executor's prerequisites, confirmation and effect against what each action
+promises, including when a reply is lost. Keep the product's own state names
+and definitions; compare only the cases in dispute.
 
-For a single export job it reads like this. The source is the job record in the
-job store, identified by job id, raw state running, with an observation time.
-When the heartbeat is late, the product state becomes last-known running with
-current liveness unknown, and a failed refresh keeps that state with its time.
-The web row reads the record and shows "Processing", "42 of 100 items" and the
-age of the update; when refresh fails it says "Current progress is unavailable.
-Last update: 14:02." and offers Cancel. Cancel is allowed while the job is
-queued or running and the current occurrence is known; remaining items stop and
-completed items remain. Clicking it shows Canceling. The result is Canceled when
-cancellation wins and Completed when the commit already won. A failed request
-leaves the last-known state with the error; an unknown outcome stays Cancel
-requested until the exact occurrence is read again, which also comes before any
-second attempt.
+For example, the job store reported 42 of 100 items processed at 14:02.
+A missed heartbeat and failed refresh leave the row at “42 of 100 at 14:02.
+Current progress unavailable.” The CLI can show more detail about the
+failed poll. Neither can claim that the job stopped.
 
-Surfaces may differ in detail but must not give the same current state
-contradictory meanings. The comparison is a coordination aid: keep the real
-state and copy in their existing owners rather than in a second registry.
+Suppose **Cancel** targets that exact job and the executor accepts requests
+only while it's queued or running. The row can offer a request if the
+executor rechecks that condition, even while the display is stale. Tell
+the person that completed items remain. If the reply is lost, show
+“Cancellation unconfirmed” and check the same job. If it finished first,
+show completion. A notification from before the refresh still describes
+its original event; opening it should lead to the updated result.
 
 ## Accessible status
 
@@ -153,8 +148,10 @@ silent. Choose the role by urgency and shape:
   `aria-valuemax` kept in step with the visible bar; omit `aria-valuenow` while
   the amount is indeterminate.
 
-A change of context, such as moving the person to the finished result, is not a
-status message and needs no announcement.
+Announce a transition once per occurrence. Use the job and attempt identity
+and the state change, not the arrival of another poll, to decide when to
+update the live region. If navigation has already taken the person to the
+result, a second announcement may only repeat what focus conveyed.
 
 On Apple platforms, `AccessibilityNotification.Announcement(_:).post()` from the
 Accessibility framework announces a change without moving focus. Its attributed
@@ -177,11 +174,13 @@ colour when the stream is not a terminal, when `NO_COLOR` is set to a non-empty
 value, when `TERM` is `dumb` or when the user passes `--no-color`; the state
 words must read correctly without it.
 
-Print the state and choose the exit code from the same derivation, so the two
-cannot drift. Distinct non-zero codes help when a script must tell failure,
-partial success and still pending apart. A watcher polls, but its output should
-change only when the state does, and on interruption it should give the command
-that resumes watching the same occurrence.
+For a watcher, distinguish the data it was asked to print from incidental
+progress. Keep complete status records on stdout and progress on stderr.
+Check the [command's exit contract](../status-interface-design.md#status-in-a-cli-serves-a-person-and-a-script)
+with two cases: the query succeeded and the job failed; the query failed
+before it could learn the job's outcome. If distinct codes are promised,
+a script must be able to tell those cases apart. On interruption, give
+the command that resumes watching the same occurrence.
 
 ## Read the surface as a person
 

@@ -2,6 +2,8 @@
 
 Use material to clarify controls and their relation to content. A request for
 richer translucency does not imply that every surface should become glass.
+For a custom instrument's keys, focus and nonvisual actions, start with
+[the interaction](native-identity.md#building-the-custom-moment-so-it-stays-native).
 
 ## Material and sampling
 
@@ -47,12 +49,79 @@ where applicable, but not an identical four-state animation protocol for every
 control. Reduced motion and transparency should preserve meaning rather than
 become a degraded afterthought.
 
+## Three ways to group elevated controls
+
+These [SwiftUI fragments](swiftui.md#custom-liquid-glass) illustrate material
+and placement, not complete controls. The app supplies the views and actions.
+Check availability in the selected SDK.
+
+**A floating cluster.** If the actions apply to the nearby object and no
+standard bar or menu fits, keep them close to it. In this example the
+toggle stays in place as Edit and Share appear above it. The containing
+layout needs to anchor the stack at its bottom edge.
+
+```swift
+@Namespace private var glassNamespace
+@State private var expanded = false
+@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+GlassEffectContainer(spacing: 28) {
+    VStack(spacing: 12) {
+        if expanded {
+            Button("Edit", systemImage: "pencil", action: edit)
+                .buttonStyle(.glass)
+                .glassEffectID("edit", in: glassNamespace)
+                .glassEffectTransition(.materialize)
+
+            Button("Share", systemImage: "square.and.arrow.up", action: share)
+                .buttonStyle(.glass)
+                .glassEffectID("share", in: glassNamespace)
+                .glassEffectTransition(.materialize)
+        }
+
+        Button(
+            expanded ? "Hide actions" : "Show actions",
+            systemImage: expanded ? "xmark" : "plus"
+        ) {
+            withAnimation(reduceMotion ? nil : .bouncy) { expanded.toggle() }
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.glassProminent)
+        .buttonBorderShape(.circle)
+        .glassEffectID("toggle", in: glassNamespace)
+    }
+}
+```
+
+If the expanded cluster covers the work or hides the primary action, move
+secondary choices into a menu. Global actions belong in a toolbar rather
+than beside one object.
+
+**An overlay on media.** For photos, video or maps, keep controls compact.
+Use clear glass only if the labels remain legible across the actual media.
+
+```swift
+ZStack {
+    mediaView
+
+    controls
+        .padding()
+        .glassEffect(.clear, in: .capsule)
+}
+```
+
+**Related controls farther apart.** When spacing prevents controls that
+belong together from reading as one family, consider
+`glassEffectUnion(id:namespace:)`. If they act on different objects, the
+gap may be telling the truth; keep the separation.
+
 ## Reading the result
 
-Inspect the changed material over representative backgrounds and at the
-relevant size and appearance. Look at label contrast, grouping, control
-affordance, content occlusion and perceived stability. Distinguish static
-visual calibration from working interaction.
+Inspect light, dark and colorful frames of moving content. Check whether
+focus, press, selection and disabled states remain distinct, whether opening
+the controls obscures the work, and whether the grouping holds with larger
+text, Reduce Transparency, Increase Contrast and Reduce Motion. A still
+frame can calibrate appearance, not show whether controls stay legible in use.
 
 If the design feels detached, fix placement and grouping. If contrast fails,
 fix foreground/background separation. If motion disorients, simplify the

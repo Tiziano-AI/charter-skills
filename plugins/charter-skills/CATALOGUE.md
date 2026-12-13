@@ -86,7 +86,7 @@ Work Discovery's [seven guides](skills/charter-work-discovery/references/catalog
 
 ### [Web, Apple & Status Interfaces](skills/charter-web-apple-and-status-interfaces/SKILL.md)
 
-`charter-web-apple-and-status-interfaces` — Design a website, web app or native Apple interface, or fix misleading progress, outcomes and controls in a GUI or CLI. Covers editorial pages, working screens, accessible input, responsive layout, Apple windows and commands, and terminal-only status. Reporting a stuck operation is not recovering it.
+`charter-web-apple-and-status-interfaces` — Design or repair a website, web app or native Apple interface, or fix misleading progress, outcomes and controls in a GUI or CLI. Covers browser history, drafts and focus, accessible input, responsive composition, Apple windows and commands, and terminal-only status. Reporting a stuck operation is not recovering it.
 
 ### [Work Discovery](skills/charter-work-discovery/SKILL.md)
 

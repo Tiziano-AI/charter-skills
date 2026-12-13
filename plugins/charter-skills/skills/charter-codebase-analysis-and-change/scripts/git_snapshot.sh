@@ -2,233 +2,146 @@
 
 set -u
 set -o pipefail
-export GIT_OPTIONAL_LOCKS=0
 
 usage() {
   cat <<'EOF'
-Usage: git_snapshot.sh [--repo PATH] [--compare REF]...
+Usage: git_snapshot.sh [--repo ROOT] --compare TARGET --compare CANDIDATE
 
-Print a read-only snapshot of local Git metadata. The command never fetches and
-does not prove that locally recorded remote-tracking refs match the server.
-
-For each pair of --compare refs it reports what each side changed since their
-merge base and whether one side's changes are already present in the other,
-so a branch integrated by squash, rebase or cherry-pick reads as integrated
-rather than diverged. Evidence, strongest first: every commit has an equal
-patch on the other side; one commit there carries the branch's whole change;
-the change still reverse-applies to the other side's tree. A squash with
-hand-resolved conflicts can read as diverged, and one the target later
-reverted still reads as integrated.
+Compare two commits in the local worktree's history (ROOT defaults to .).
+Use HEAD, unambiguous branch, tag or remote-tracking names, or full commit IDs.
+The first ref is the proposed destination. No fetch, status or branch inventory.
+Only for divergent tips with one merge base: look for the candidate's patches
+in target history and check the reverse patch against a temporary target index.
+Neither check establishes integration or the behavior of the current code.
 EOF
 }
 
-tmp_root=""
+fail() {
+  printf 'error: %s\n' "$1" >&2
+  exit 1
+}
+
+repo=.
+refs=()
+while (($#)); do
+  case "$1" in
+    --repo|--compare)
+      if (($# < 2)) || [[ -z "$2" ]]; then usage >&2; exit 2; fi
+      if [[ "$1" == --repo ]]; then repo=$2; else refs+=("$2"); fi
+      shift 2 ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+if ((${#refs[@]} != 2)); then usage >&2; exit 2; fi
+
+# Even a diff can trigger a partial clone's lazy fetch. Keep all transport
+# disabled. Don't forward Git diagnostics containing paths or remote URLs.
+export GIT_ALLOW_PROTOCOL='' GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0
+unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY
+unset GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_SHALLOW_FILE GIT_NAMESPACE
+local_git() {
+  git --no-pager --no-replace-objects -C "$repo" -c core.warnAmbiguousRefs=true \
+    -c core.hooksPath=/dev/null -c core.fsmonitor=false -c core.splitIndex=false \
+    -c log.showSignature=false "$@" 2>/dev/null
+}
+
+# Resolve once. Never put the caller's spelling in a revision range, a
+# format string or a diagnostic. In particular, don't accept revision walks.
+resolve() {
+  local ref=$1 full
+  if [[ "$ref" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]; then
+    full=$ref
+  else
+    [[ "$ref" != -* && "$ref" != @ ]] || return 1
+    local_git check-ref-format "refs/$ref" || return 1
+    full=$(local_git rev-parse --verify --symbolic-full-name --end-of-options "$ref") || return 1
+    case "$full" in
+      HEAD|refs/heads/*|refs/remotes/*|refs/tags/*) ;;
+      *) return 1 ;;
+    esac
+  fi
+  local_git rev-parse --verify --end-of-options "$full^{commit}"
+}
+
+location=$(local_git rev-parse --is-inside-work-tree --show-prefix) || fail 'cannot read local worktree'
+[[ "$location" == true ]] || fail 'pass the worktree root with --repo'
+target=$(resolve "${refs[0]}") || fail 'target must name one unambiguous local commit'
+candidate=$(resolve "${refs[1]}") || fail 'candidate must name one unambiguous local commit'
+[[ $(local_git rev-parse --is-shallow-repository) == false ]] || fail 'need complete local history'
+
+printf 'target=%s\ncandidate=%s\n' "$target" "$candidate"
+if [[ "$target" == "$candidate" ]]; then
+  printf 'relation=same_commit\n'
+  exit 0
+fi
+if ! counts=$(local_git rev-list --left-right --count "$target...$candidate" --); then
+  fail 'cannot count commits in local history'
+fi
+printf 'unique_commits_target_candidate=%s\n' "$counts"
+if base=$(local_git merge-base --all "$target" "$candidate"); then
+  case "$base" in
+    "$candidate") printf 'relation=candidate_is_ancestor_of_target\n'; exit 0 ;;
+    "$target") printf 'relation=target_is_ancestor_of_candidate\n'; exit 0 ;;
+    *$'\n'*) printf 'relation=multiple_merge_bases\n'; exit 0 ;;
+  esac
+else
+  [[ $? == 1 ]] || fail 'cannot establish merge base'
+  printf 'relation=no_common_base\n'
+  exit 0
+fi
+printf 'relation=divergent_history\nmerge_base=%s\n' "$base"
+
+# Compare non-merge patches only. Count merges separately, not as evidence
+# of integration. A later revert need not disturb a historical match.
+marks=$(local_git rev-list --right-only --cherry-mark --count --no-merges \
+  "$target...$candidate" --) || fail 'cannot compare individual patches'
+merges=$(local_git rev-list --count --merges "$target..$candidate" --) || fail 'cannot count merges'
+printf 'candidate_nonmerges_unmatched_matched=%s\ncandidate_merges=%s\n' "$marks" "$merges"
+
+diff_opts=(--no-color --no-ext-diff --no-textconv --no-renames --no-relative
+  --src-prefix=a/ --dst-prefix=b/ --ignore-submodules=none --submodule=short)
+net_patch() {
+  local_git diff --binary "${diff_opts[@]}" "$base" "$candidate" --
+}
+
+candidate_tree=$(local_git rev-parse --verify "$candidate^{tree}") || fail 'cannot read candidate tree'
+target_tree=$(local_git rev-parse --verify "$target^{tree}") || fail 'cannot read target tree'
+base_tree=$(local_git rev-parse --verify "$base^{tree}") || fail 'cannot read base tree'
+if [[ "$candidate_tree" == "$target_tree" ]]; then
+  printf 'same_tip_tree=yes\n'
+else
+  printf 'same_tip_tree=no\n'
+fi
+if [[ "$candidate_tree" == "$base_tree" ]]; then
+  printf 'candidate_net_change=none\n'
+  exit 0
+fi
+
+patch_id=$(net_patch | local_git patch-id --stable | awk '{print $1}') || fail 'cannot read candidate patch'
+[[ -n "$patch_id" ]] || fail 'no patch ID for changed tree'
+match=$(local_git log --no-merges --no-notes --format='commit %H' -p --binary \
+  "${diff_opts[@]}" "$base..$target" -- | local_git patch-id --stable |
+  awk -v id="$patch_id" '$1 == id && !found { print $2; found = 1 }') ||
+  fail 'cannot compare net patch with target history'
+printf 'target_commit_matching_net_patch=%s\n' "${match:-none}"
+
+# Read the target tree into a private, disposable index; no patch file or
+# worktree changes. A failed check is not evidence that the work is absent.
+tmp=${TMPDIR:-/tmp}
+[[ "$tmp" == /* ]] || fail 'temporary directory must be absolute'
+scratch=$(mktemp -d "$tmp/git_snapshot.XXXXXXXX" 2>/dev/null) || fail 'cannot create temporary index directory'
 cleanup() {
-  if [[ -n "$tmp_root" ]]; then
-    rm -rf "$tmp_root"
+  if ! rm -f -- "$scratch/index" "$scratch/index.lock" || ! rmdir -- "$scratch"; then
+    fail 'cannot remove temporary index directory'
   fi
 }
 trap cleanup EXIT
-
-# Count "+" lines (commits without a patch-equivalent) in `git cherry` output.
-cherry_summary() {
-  local lines="$1" total=0 plus=0
-  if [[ -n "$lines" ]]; then
-    total="$(printf '%s\n' "$lines" | wc -l | tr -d ' ')"
-    plus="$(printf '%s\n' "$lines" | grep -c '^+' || true)"
-  fi
-  printf '%s of %s' "$plus" "$total"
-}
-
-# Diff options that keep patch text independent of user configuration.
-diff_opts=(--no-color --no-ext-diff --no-textconv --no-renames --no-relative
-  --src-prefix=a/ --dst-prefix=b/)
-
-# Print whether SOURCE's changes since BASE are already contained in TARGET:
-#   no_net_change             SOURCE changed nothing since BASE
-#   patch_equivalent_commits  every SOURCE commit has an equal patch in TARGET
-#                             (rebase or cherry-pick)
-#   squash_commit <oid>       one TARGET commit carries SOURCE's whole change
-#   changes_present           SOURCE's change reverse-applies to TARGET's tree
-#   not_present | unknown
-# CHERRY is `git cherry TARGET SOURCE` output. Only objects are read; the
-# scratch index for the reverse-apply check lives under $tmp_root.
-changes_present_in() {
-  local target="$1" source="$2" base="$3" cherry="$4" work source_id squash
-  if git -C "$root" diff --quiet --no-ext-diff "$base" "$source" --; then
-    printf '%s' 'no_net_change'
-    return
-  fi
-  if [[ -n "$cherry" && $'\n'"$cherry" != *$'\n+'* ]]; then
-    printf '%s' 'patch_equivalent_commits'
-    return
-  fi
-  source_id="$(git -C "$root" diff "${diff_opts[@]}" "$base" "$source" -- 2>/dev/null |
-    git -C "$root" patch-id --stable 2>/dev/null | cut -d ' ' -f 1)"
-  if [[ -n "$source_id" ]]; then
-    squash="$(git -C "$root" log -p "${diff_opts[@]}" --format='commit %H' "$base..$target" -- 2>/dev/null |
-      git -C "$root" patch-id --stable 2>/dev/null |
-      awk -v id="$source_id" '$1 == id && !found { print $2; found = 1 }')"
-    if [[ -n "$squash" ]]; then
-      printf 'squash_commit %s' "$squash"
-      return
-    fi
-  fi
-  if [[ -z "$tmp_root" ]] || ! work="$(mktemp -d "$tmp_root/pair.XXXXXX")"; then
-    printf '%s' 'unknown'
-    return
-  fi
-  if ! git -C "$root" diff --binary "${diff_opts[@]}" "$base" "$source" -- >"$work/patch" 2>/dev/null ||
-    ! GIT_INDEX_FILE="$work/index" git -C "$root" read-tree "$target" 2>/dev/null; then
-    printf '%s' 'unknown'
-    return
-  fi
-  if GIT_INDEX_FILE="$work/index" git -C "$root" apply --cached --check --reverse -C1 \
-    --whitespace=nowarn "$work/patch" >/dev/null 2>&1; then
-    printf '%s' 'changes_present'
-  else
-    printf '%s' 'not_present'
-  fi
-}
-
-repo="."
-compare_refs=()
-
-while (($#)); do
-  case "$1" in
-    --repo)
-      if (($# < 2)); then
-        printf '%s\n' 'error: --repo requires a path' >&2
-        exit 2
-      fi
-      repo="$2"
-      shift 2
-      ;;
-    --compare)
-      if (($# < 2)); then
-        printf '%s\n' 'error: --compare requires a ref' >&2
-        exit 2
-      fi
-      compare_refs+=("$2")
-      shift 2
-      ;;
-    -h|--help)
-      usage
-      exit 0
-      ;;
-    *)
-      printf 'error: unknown argument: %s\n' "$1" >&2
-      usage >&2
-      exit 2
-      ;;
-  esac
-done
-
-if ! root="$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null)"; then
-  printf 'error: not a Git worktree: %s\n' "$repo" >&2
-  exit 1
-fi
-
-branch="$(git -C "$root" symbolic-ref --quiet --short HEAD 2>/dev/null || printf '%s' '(detached)')"
-head_oid="$(git -C "$root" rev-parse HEAD)"
-upstream="$(git -C "$root" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null || true)"
-
-printf '%s\n' '--- snapshot_scope ---'
-printf 'observed_at_utc=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-printf 'scope=%s\n' 'local_git_metadata_only'
-printf 'network_refresh=%s\n' 'not_performed'
-printf 'server_ref_currentness=%s\n' 'unproven'
-
-printf '%s\n' '--- identity ---'
-printf 'root=%s\n' "$root"
-printf 'branch=%s\n' "$branch"
-printf 'head=%s\n' "$head_oid"
-printf 'upstream=%s\n' "${upstream:-(none)}"
-if [[ -n "$upstream" ]]; then
-  divergence="$(git -C "$root" rev-list --left-right --count "HEAD...$upstream" 2>/dev/null || true)"
-  printf 'head_vs_upstream_left_right=%s\n' "${divergence:-(unavailable)}"
-fi
-
-printf '%s\n' '--- status_porcelain_v2 ---'
-git -C "$root" status --porcelain=v2 --branch --untracked-files=all
-
-printf '%s\n' '--- worktrees ---'
-git -C "$root" worktree list --porcelain
-
-printf '%s\n' '--- remotes ---'
-git -C "$root" remote --verbose
-
-printf '%s\n' '--- local_branches ---'
-git -C "$root" branch --verbose --verbose --no-abbrev
-
-printf '%s\n' '--- local_and_remote_tracking_refs ---'
-git -C "$root" for-each-ref \
-  --sort=refname \
-  --format='%(refname)%09%(objectname)%09%(upstream:short)%09%(upstream:track)%09%(committerdate:iso8601-strict)%09%(subject)' \
-  refs/heads refs/remotes
-
-if [[ -f "$root/.gitmodules" ]]; then
-  printf '%s\n' '--- submodules ---'
-  git -C "$root" submodule status --recursive || true
-fi
-
-if ((${#compare_refs[@]})); then
-  printf '%s\n' '--- requested_refs ---'
-  valid_refs=()
-  for ref in "${compare_refs[@]}"; do
-    if oid="$(git -C "$root" rev-parse --verify "${ref}^{commit}" 2>/dev/null)"; then
-      valid_refs+=("$ref")
-      git -C "$root" show -s \
-        --format="ref=$ref%noid=%H%ncommitted_at=%cI%nsubject=%s" \
-        "$oid"
-    else
-      printf 'ref=%s\nstatus=unresolved\n' "$ref"
-    fi
-  done
-
-  if ((${#valid_refs[@]} >= 2)); then
-    printf '%s\n' '--- pairwise_topology ---'
-    tmp_root="$(mktemp -d "${TMPDIR:-/tmp}/git_snapshot.XXXXXX" 2>/dev/null || true)"
-    for ((i = 0; i < ${#valid_refs[@]}; i++)); do
-      for ((j = i + 1; j < ${#valid_refs[@]}; j++)); do
-        a="${valid_refs[$i]}"
-        b="${valid_refs[$j]}"
-        counts="$(git -C "$root" rev-list --left-right --count "$a...$b")"
-        merge_base="$(git -C "$root" merge-base "$a" "$b" 2>/dev/null || true)"
-        printf 'a=%s\nb=%s\nleft_right_unique=%s\nmerge_base=%s\n' \
-          "$a" "$b" "$counts" "${merge_base:-(none)}"
-        if [[ -z "$merge_base" ]]; then
-          printf 'relation=%s\n\n' 'unrelated_histories'
-          continue
-        fi
-        a_delta="$(git -C "$root" diff --shortstat --no-ext-diff "$merge_base" "$a" -- 2>/dev/null || true)"
-        b_delta="$(git -C "$root" diff --shortstat --no-ext-diff "$merge_base" "$b" -- 2>/dev/null || true)"
-        printf 'a_since_merge_base=%s\nb_since_merge_base=%s\n' \
-          "${a_delta:-(no file delta)}" "${b_delta:-(no file delta)}"
-        if [[ "$(git -C "$root" rev-parse "$a^{commit}")" == "$(git -C "$root" rev-parse "$b^{commit}")" ]]; then
-          relation="same_commit"
-        elif git -C "$root" merge-base --is-ancestor "$a" "$b"; then
-          relation="a_is_ancestor_of_b"
-        elif git -C "$root" merge-base --is-ancestor "$b" "$a"; then
-          relation="b_is_ancestor_of_a"
-        else
-          b_cherry="$(git -C "$root" cherry "$a" "$b" 2>/dev/null || true)"
-          a_cherry="$(git -C "$root" cherry "$b" "$a" 2>/dev/null || true)"
-          b_in_a="$(changes_present_in "$a" "$b" "$merge_base" "$b_cherry")"
-          a_in_b="$(changes_present_in "$b" "$a" "$merge_base" "$a_cherry")"
-          printf 'b_commits_without_patch_equivalent_in_a=%s\n' "$(cherry_summary "$b_cherry")"
-          printf 'a_commits_without_patch_equivalent_in_b=%s\n' "$(cherry_summary "$a_cherry")"
-          printf 'b_changes_in_a=%s\na_changes_in_b=%s\n' "$b_in_a" "$a_in_b"
-          case "$b_in_a:$a_in_b" in
-            unknown:* | *:unknown) relation="undetermined" ;;
-            not_present:not_present) relation="diverged" ;;
-            not_present:*) relation="a_integrated_into_b" ;;
-            *:not_present) relation="b_integrated_into_a" ;;
-            *) relation="equivalent_changes" ;;
-          esac
-        fi
-        printf 'relation=%s\n\n' "$relation"
-      done
-    done
-  fi
+export GIT_INDEX_FILE="$scratch/index"
+local_git read-tree --no-sparse-checkout "$target" || fail 'cannot prepare temporary target index'
+if net_patch | local_git apply --cached --check --reverse -C1 --whitespace=nowarn >/dev/null; then
+  printf 'reverse_patch_check=passed\n'
+else
+  [[ "${PIPESTATUS[*]}" == '0 1' ]] || fail 'cannot check reverse patch'
+  printf 'reverse_patch_check=failed\n'
 fi

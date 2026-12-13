@@ -4,7 +4,7 @@ description: 'Make document properties survive export, import and editing in the
   application: Word pagination, slide masters, spreadsheet formulas, PDF reading order
   or extraction. Routine single-format authoring uses its format tool.'
 metadata:
-  content_version: charter-document-fidelity@2026.11.20.0
+  content_version: charter-document-fidelity@2026.12.12.0
 ---
 # Charter · Document Fidelity
 
@@ -111,14 +111,15 @@ values, missing content and unusable
 interaction first, then make the surviving structure look deliberate rather
 than merely unbroken.
 
-Linked charts, embedded files, review history, macros, signatures and metadata
-change both what is shared and what survives conversion; treat them according
-to the actual handoff. A repair to the master does not repair an older export
-still waiting to be sent.
+Keep one master. Deliver the agreed forms to each recipient. Someone who
+needs a chart may not be meant to receive the workbook embedded behind it.
+Check what travels with each copy, including links, review history, macros,
+signatures and metadata. A repair to the master does not repair an older
+export still waiting to be sent.
 
-Return the recipient forms and the editable source. Name material conversion
-losses and any property you could not observe where the recipient will use it,
-such as Word pagination checked only through a substituted font.
+Name material conversion losses and any property you could not observe
+where the recipient will use it, such as Word pagination checked only
+through a substituted font.
 
 ## Depth by subproblem
 

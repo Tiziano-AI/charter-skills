@@ -41,8 +41,7 @@ reference into a contour-matching obligation.
 
 These examples show how evidence changes the choices; none is a look to
 transplant to other subjects. The manifold and the bird are hypothetical
-briefs. The frontage is a bundled study, built twice so the directed render
-and Blender's default arrangement can be compared on the same model.
+briefs. The frontage is a bundled study of two ways to show the same model.
 
 ### An unhandled manifold, not distressed machinery
 
@@ -62,17 +61,17 @@ is instead a standardized catalogue comparison, a shared camera and lighting
 rig can be the correct way to expose those differences. A cutaway explaining
 flow needs a different view and representation from either beauty shot.
 
-### A crowded “SALÓN RECREATIVO” frontage, directed and default
+### A crowded “SALÓN RECREATIVO” frontage, from the street and in the showroom
 
 The frontage is invented and documents no real place: the arcade, its street
 and its history of refits were made up for this study from what seaside
-arcades of this kind accumulate. The same model is rendered twice, once
-directed and once in the arrangement Blender offers before anyone decides.
+arcades of this kind accumulate. Compare what you notice on the walk to the
+door with what you can inspect from above.
 
-![Directed render beside the default render of the same model, with the decisions that differ](../assets/arcade-frontage-study/directed-and-default.jpg)
+![Lit signs reflected in the paving beside a staged showroom view of the same model from above](../assets/arcade-frontage-study/directed-and-default.jpg)
 
-[Directed render](../assets/arcade-frontage-study/directed.jpg) ·
-[default render](../assets/arcade-frontage-study/default.jpg) ·
+[Arriving on foot at dusk](../assets/arcade-frontage-study/directed.jpg) ·
+[staged showroom comparison](../assets/arcade-frontage-study/default.jpg) ·
 [native scenes](../assets/arcade-frontage-study/arcade-frontage-study.blend) ·
 [build script](../scripts/build_arcade_frontage_study.py) and
 [the parts module it imports](../scripts/arcade_frontage_parts.py) ·
@@ -92,7 +91,7 @@ blown, one tube in the lightbox has failed and a few bulbs in every run are
 out. The piers keep their 1970s glass mosaic, and the neighbour's shutter
 carries a SE ALQUILA bill.
 
-Those particulars decided the directed render:
+Those particulars decided the street view:
 
 - **Arriving on foot.** The camera stands at 1.5 m, 15 m from the door and 30°
   to the frontage, with a 35 mm lens (54° across), level, with lens shift
@@ -121,27 +120,25 @@ Those particulars decided the directed render:
 - **Materials that differ.** Glossy mosaic, streaked galvanised shutter, worn
   paint, matte render and a mirror-tiled interior each keep their own response.
 
-The default render keeps the geometry and changes everything the defaults
-decide: Blender's factory camera angle, pulled back along its axis until the
-frontage fits (about 15 m up and 24 m away), a 50 mm lens, one broad warm key
-with a cool fill, a grey sweep, every material at roughness 0.5 and the signs
-unlit. What it shows instead is an inventory. Every balcony, shutter and sign
-face is visible at one even value, and the lettering reads as printed shapes
-on unlit boxes. The approach, the overlap of sign bands in depth, the pooled
-light and the coloured wet ground are gone, and nothing in the arrangement
-belongs to this frontage: any other model would be shown the same way.
+The showroom keeps the frontage geometry. It borrows Blender's factory
+camera angle and 50 mm lens, pulling back until the frontage fits (about
+15 m up and 24 m away). The lighting is staged for the comparison: a broad
+warm key and cool fill against a grey sweep. The signs are off and the
+materials share a roughness of 0.5. The balcony railings and the depth of
+the entrance stand out, but the lettering reads as printed shapes on unlit
+boxes. The pools of coloured light no longer lead you across the paving.
 
-That arrangement is right for inspecting or cataloguing this model, where
-every part should be visible at one even value; a measured elevation of the
-signs would want frontal, even light too. The expressive approach is not a
-fidelity rule. Judge a directed frame by the opposite test: if the same
-scattering of colour and a warm/cool rig could stand in for any night street,
-recover the particulars of this frontage, its spacing, depth, sources and
-failures, instead of adding more small lit objects.
+The showroom view suits a catalogue comparing the shape of several shopfronts.
+To compare their finishes, keep the rig but restore the different surfaces.
+A measured elevation of the signs would want a frontal view and even light.
+For the street view, ask a different question: could the same scattering of
+colour and a warm/cool rig stand in for any night street? If so, recover the
+particulars of this frontage, its spacing, depth, sources and failures,
+instead of adding more small lit objects.
 
 Rebuild from the package directory with
 `blender --background --factory-startup --python-exit-code 1 --python scripts/build_arcade_frontage_study.py -- --output /absolute/path/to/new-frontage --renders`.
-The native file opens on the directed scene; the default scene links the same
+The native file opens on the directed scene; the showroom scene links the same
 mesh and curve data with object-level material copies, and the directed scene's
 `broken` property lists what has failed.
 

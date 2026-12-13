@@ -1,43 +1,17 @@
 # CLI Command Model
 
-Design the CLI from the product's objects, state transitions, and repeated operator jobs. Do not
-start by mapping every API endpoint or internal function to a subcommand.
-
-## Choose the surfaces a caller needs
-
-The same product is often a CLI, an MCP server and a plugin at once. Before
-fixing its name, check that its identity has coherent native spellings across
-the repository, distribution package, installable plugin, executable, tool
-namespace and configuration prefixes it actually exposes. Their naming
-grammars need not accept one identical literal; keep the relationship
-recognizable without unrelated aliases or recurring workarounds. Keep domain
-operations, target resolution, authentication and configuration in one core
-and make each surface a thin exposure of it; two surfaces with their own
-resolvers will disagree about which account or file a call touches. Choose
-surfaces by the caller's host:
-
-- A CLI reaches any agent with a shell, composes in pipes and scripts, and
-  costs context only when the agent reads its help.
-- An MCP server reaches hosts that cannot run commands, and lets the host list
-  each tool, show the inputs and ask the user before a call.
-- A plugin or extension is the unit a host installs, enables, configures and
-  removes; it may bundle commands, skills, hooks or an MCP server.
-
-Add a surface when a real caller cannot use the existing one. When agents with
-a shell already use the CLI, a missing workflow usually needs a better command
-or a companion guide, not a second surface.
+Give the product's operations a grammar that works from a shell. A caller
+should be able to predict the next command, get an identifier without
+scraping a table and use it in a script that won't stop at a prompt.
+Often a missing workflow needs a better command or guide, not another
+interface.
 
 ## Derive the grammar
 
-Take the words from the people who work with those objects, not from the
-implementation, and use the same verb for the same operation: a caller who
-knows `invoice show` can predict `subscription show`; `fetch`, `get` and
-`show` for one kind of read send it back to help. Different lifecycle
-transitions need distinct verbs: an invoice may be voided while a subscription
-is canceled. A term callers already know from an established protocol or a
-neighboring tool is the right word when its meaning fits, even when it is
-plain. Combine internal methods that enact a single transition rather than
-having callers sequence them.
+A caller who knows `invoice show` can predict `subscription show`; `fetch`,
+`get` and `show` for one kind of read send it back to help. A term callers
+already know from a protocol or a neighboring tool is the right word when
+its meaning fits.
 
 Start with the shortest first success. Add a recovery or neighboring job when it reveals a
 different object or transition. Identify the nouns that persist and the verbs that change or
@@ -128,6 +102,7 @@ not from a separate "agent mode" the caller has to know about:
 
 Under a machine mode such as `--json`:
 
+- never prompt or open a pager; return a structured error for a missing choice;
 - reserve stdout for one documented JSON value or a declared stream format;
 - send interactive progress to stderr or suppress it;
 - keep field names and types stable within a versioned contract;

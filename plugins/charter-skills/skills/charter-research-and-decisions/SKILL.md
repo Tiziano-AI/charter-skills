@@ -5,7 +5,7 @@ description: Verify a current or disputed fact, review the evidence in a field, 
   matter. A factual lookup ends with the answer; a routine implementation choice needs
   no decision study.
 metadata:
-  content_version: charter-research-and-decisions@2026.11.27.0
+  content_version: charter-research-and-decisions@2026.12.13.0
 ---
 # Charter · Research & Decisions
 
@@ -19,16 +19,15 @@ doesn't establish what a better instrument is worth to the performers.
 ## What can a source settle?
 
 State the claim precisely enough that the wrong subject, version, region or
-date would change the answer. Before weighing conflicting reports or surveying
-a field, read [Current fact research](current-fact-research.md) to choose
-evidence suited to the claim. The organizer's rules define who is eligible;
+date would change the answer. When a question bundles several claims, reports
+conflict or a review needs to cover a field, use [Current fact research](current-fact-research.md)
+to match each claim to evidence and resolve apparent contradictions.
+The organizer's rules define who is eligible;
 someone turned away at the door has evidence about how the rule was applied
 on that occasion. Neither source establishes both facts. An announcement's
 publication date need not be the date its terms take effect, and ten articles
 tracing back to that announcement are still one origin.
 
-For [claims that still conflict](references/workflow.md), align definitions,
-scope and effective dates before treating the disagreement as substantive.
 For a review, look for evidence the first search would miss, including studies
 that used a different term for the same outcome. Say which population or part
 of the field the evidence covers. Give the supported answer, its direct

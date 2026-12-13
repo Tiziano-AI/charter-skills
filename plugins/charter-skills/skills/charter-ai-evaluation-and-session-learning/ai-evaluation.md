@@ -22,7 +22,10 @@ has checked whether the product's final output got better. Optimizing a stage
 that is easy to measure, such as retrieval nDCG, OCR character error rate or a
 field match rate, can raise the number while the answer the user reads stays
 wrong. Measure the end-to-end result first, and use stage metrics only to
-locate the first upstream stage where a failing case goes wrong.
+locate the first upstream stage where a failing case goes wrong. If even the
+end-to-end measure can rise while the person is worse off, reconsider the
+objective. A clearer briefing, better recall and a better decision are three
+different results.
 
 Before spending runs, write in a few lines which outcome leads to which
 action: "if the new extractor loses any table the incumbent kept on the hard
@@ -35,6 +38,20 @@ can stay at their authorized source behind usable pointers rather than being
 copied into a code repository. The evaluation leaves a decision. Retain reusable
 cases or a regression suite when later changes need the same check, rather than
 building an evaluation service for a one-off choice.
+
+## When versions are easier to make than to judge
+
+Fix plain defects directly. Judge a one-off on its merits. For repeated work,
+inspect what lost as well as what won. If no draft works, change how you make
+them. If a good one keeps losing, find what the judge can't see. If the judge
+can tell but needs an afternoon each time, look for a cheaper observation.
+
+Instead of convening the whole panel for each edit, give a new reader the
+briefing. What would they decide, and which fact tipped it? Try a polished
+version that hides a crucial exception. If the quick check distinguishes that
+from a usable briefing as the panel does, use it between rounds. A miss tells
+you where to look, not what caused it. Check again against real decisions
+after a few revisions: the work may now be good at passing just that check.
 
 ## Read outputs before choosing metrics
 
@@ -114,6 +131,12 @@ self-preference and limit the claim. A different family can reduce
 self-preference without removing shared-instruction assumptions. Read the
 transcripts of failed cases: a grader that rejects a valid answer is a grader
 defect, not a model defect.
+
+Judges can agree on the winner and disagree about why it won. If you only need
+to choose, that difference does not matter. If the reason will shape the next
+version, compare what each judge credited. Where one credits an answer's
+sources and another its plain wording, add a case whose better-sourced answer
+is harder to read before building either lesson into the prompt.
 
 The written result is itself a reading of the records, and its author's reading
 drifts, for example crediting a plan in a run's log as an action in its answer.

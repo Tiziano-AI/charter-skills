@@ -32,16 +32,12 @@ in different places. A replica keeps its identifying relationships; an invented
 world chooses which making, spatial or performance rules it follows. Age and
 wear need evidence or an intended history, not an obligation to look realistic.
 
-Defaults change with the model, tools and year. One to recognize in current 3D
-work is the unchosen showroom: a studio sweep, the hero centred at eye level or
-an elevated three-quarter view, an unexamined normal lens, a broad warm key
-with cool fill, uniformly clean materials and identical rounded edges. A scene
-scripted from Blender's factory file starts close to it: a 50 mm lens on a
-36 mm sensor looking down from an elevated three-quarter position, one point
-light, every new Principled BSDF at roughness 0.5, and new keys whose automatic
-Bézier handles ease every start and stop. When such a scene still looks
-unfinished, the next reach is for bloom, shallow focus, fog and grime over
-everything. A stable centred view and sweep help inspection or catalogue
+An easy starting arrangement to mistake for a direction is the showroom:
+a studio sweep, the hero centred at eye level or in an elevated three-quarter
+view, a normal lens, a broad warm key with cool fill, uniformly clean materials
+and identical rounded edges. Before adding bloom, shallow focus, fog or grime
+to make it feel finished, ask what that arrangement lets the viewer see.
+A stable centred view and sweep help inspection or catalogue
 consistency; clean uniform finishes can be exactly right for an as-made
 product; warm/cool light can belong to a selected palette or contrasting
 sources; atmosphere is right where what it hides or separates is the subject.
@@ -66,7 +62,7 @@ prop's silhouette, role and wear; a catalogue may rightly hold camera and light
 constant. A local repair keeps the existing direction rather than reopening it.
 The [art-direction reference](references/art-direction-and-diagnosis.md) works
 through evidence-to-choice translations across different kinds of scene, and
-renders one invented frontage twice, directed and in that default arrangement.
+shows one invented frontage from the street and in a staged showroom view.
 
 Then show the chosen direction as an early fragment in the target renderer, at
 the actual viewing size, and put the same question to what is visible, not
@@ -272,29 +268,19 @@ fast hero-object scene establish the budget of its populated environment.
 
 ## Rendered stills and films
 
-Render time is the budget of a rendered piece: it sets how many times you can
-see the whole of it before the final render. Before the first render in the
-kind of process the final will use, open the
-[rendered-piece protocol](references/rendered-stills-and-films.md). Confirm
-the device for every stage, denoising included, from the renderer's own
-report: a default log may name no device, and saved preferences or shell
-success do not establish what ran. In Blender's Cycles on Metal, a headless
-render calls `refresh_devices()` on the Cycles add-on preferences itself, sets
-`scene.cycles.device = 'GPU'` and `scene.cycles.denoising_use_gpu = True`,
-and runs with `--debug-cycles` and `--python-exit-code 1`; a first render that
-goes quiet may be compiling its kernels, so sample it before killing it.
-
+Render time determines how often you can see the whole piece while you can
+still change it. Before the first render in the final production environment,
+open [Rendered stills and films](references/rendered-stills-and-films.md)
+for timing, restartable output and mastering. Confirm which device actually
+ran each stage, including denoising: a silent fallback can change the budget.
 Measure the hardest shot at intended samples and resolution before committing
-the render settings or the piece's frame rate and length. Carry a short,
-difficult span through render, master, grade and encode before the long run.
-Judge noise and repeated moving detail in motion, not from a clean still; when
-playback cannot be watched, the protocol gives the evaluated-motion checks.
+the render settings or the piece's frame rate and length.
 
-Render to durable, restartable units whose completeness can be established.
-If exposure or grade remains open, retain a scene-linear floating-point master
-and the view transform used to judge the look. The protocol keeps the device
-setup, timing method, failure signals, master encodings, noise and strobing
-details together.
+A clean still can hide shimmering noise or spokes that seem to turn
+backwards. Carry a short, difficult span through render, master, grade and
+encode before the long run. Judge the result in motion. When you cannot watch
+playback, the reference shows how to measure the motion the renderer actually
+evaluates and what that leaves open.
 
 ## Find the first wrong relationship
 
@@ -334,9 +320,6 @@ substitutes for delivering it.
 - [Light, motion and runtime cost](references/light-motion-and-runtime.md):
   open when lighting obscures the subject, detail fails in movement, or
   appearance and performance seem to demand incompatible choices.
-- [Rendered stills and films](references/rendered-stills-and-films.md): open
-  before the first render in the final kind of process, before committing
-  samples, frame rate or length, and when motion cannot be watched.
 
 For a rendered still or film, carry the scene, motion, render, master and
 grade into the [finished asset](visual-asset-production.md): a mastering

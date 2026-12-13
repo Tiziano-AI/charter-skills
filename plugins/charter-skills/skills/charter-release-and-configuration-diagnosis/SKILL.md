@@ -4,7 +4,7 @@ description: Ship a release to the consumer that should run it, or find why a co
   change has no effect. Trace the selected build or effective setting in the actual
   app, service, command or request. Diagnosing selection does not require a deploy.
 metadata:
-  content_version: charter-release-and-configuration-diagnosis@2026.11.28.0
+  content_version: charter-release-and-configuration-diagnosis@2026.12.13.0
 ---
 # Charter · Release Engineering & Configuration Diagnosis
 
@@ -18,24 +18,25 @@ answer the question without changing anything.
 
 ## When a setting did not take effect
 
-Read [Configuration diagnosis](configuration-diagnosis.md) before choosing
-which input to change. Work backwards from the disputed request or running
-process, not forwards from the file you edited. Compare what each launcher
-supplies, how the reader combines or normalizes those inputs, and whether
-it captures the value at build, startup or request time. Use readback for
-the setting in question, not a dump of the environment. A status command
-that rereads today's file cannot establish what yesterday's process holds.
+Read [Configuration diagnosis](configuration-diagnosis.md) before deciding
+what, if anything, to change. Work back from the disputed request or process.
+A status command that rereads today's file cannot establish what yesterday's
+process holds. Look for the setting in that reader, not an environment dump.
+Use the contrast between the two paths to locate the difference: what
+reaches the reader, how it interprets those inputs, or when it captures them.
+An explicit zero lost to a fallback can be a resolver defect; a documented
+alias displayed under its canonical name is not.
 
-Use the [reader and precedence contrasts](references/configuration-diagnosis-workflow.md)
-when two plausible sources predict different outcomes. An explicit zero
-lost to a fallback is a resolver defect; a documented alias displayed under
-its canonical name is not. If the launcher sets the wrong value, restarting
-will capture the wrong value again. If the input is right but the process
-retains an older value, identify the reload that consumer needs. Give a
-diagnosis as the winning source, capture point and observation that showed
-it; when a fix is requested, change the responsible input through its owner
-and repeat the original contrast. Deliberate differences between profiles
-are not defects.
+If two explanations fit but call for different repairs, recommend only
+what makes sense under both. Name the observation that would decide the
+rest. Restarting can clear a stale value or just capture the same bad
+override again. A fresh test can show what works now without settling
+what happened then.
+
+When the evidence ties the action to the reader and the input it captured,
+explain what happened and give the fix. If asked to make it, change the
+responsible input or reader through its owner and repeat the original
+contrast.
 
 ## When the change must reach a consumer
 

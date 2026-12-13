@@ -81,11 +81,12 @@ Keep page numbers in the output names. Look at full pages for composition, then 
 type, line art, images, tables and charts. Use a second renderer, or the recipient's viewer, when a
 defect may be renderer-specific or that viewer is known to differ.
 
-Run `pdffonts` before trusting line breaks. It lists each font with its type and whether it is
-embedded (`emb`) and subset (`sub`). Subsets are normal when every used glyph is present; a
-non-embedded font becomes consequential when another viewer, printer or later edit picks different
-metrics or glyphs. A listed font can still lack a glyph, so look at symbols, currency signs,
-diacritics and equations on the page.
+Before trusting line breaks, inspect the PDF's fonts with `pdffonts` or an equivalent tool.
+Check names, types, embedding (`emb`) and subsetting (`sub`); compare with the fonts requested
+in the source if available. Subsets are normal when every used glyph is present. If a non-embedded font
+matters to the layout, check which face the receiving viewer or printer actually uses.
+The PDF's font list alone cannot show that. Look at symbols, currency signs, diacritics and
+equations on the page: a listed font can still lack a glyph.
 
 What to look for:
 

@@ -26,42 +26,49 @@ separately; do not search for a separate VRAM pool.
 
 ## No-wake discovery first
 
-Start from operating-system state so observation does not launch a runtime:
+Start from operating-system state so observation does not launch a runtime.
+Use short executable names (`ucomm`), not argument strings: a command line
+can contain a prompt, a credential or the search expression itself.
 
 ```zsh
-ps -axo pid=,ppid=,user=,%cpu=,rss=,etime=,state=,command= \
-  | rg -i 'ollama|lm studio|llmster|mlx|llama|gguf|safetensors|metal'
-lsof -nP -iTCP -sTCP:LISTEN \
-  | rg -i 'ollama|lm studio|llmster|python|llama'
+ps -axo pid=,ppid=,uid=,lstart=,%cpu=,rss=,state=,ucomm= \
+  | rg -i 'ollama|lm studio|llmster|mlx|llama|python|metal'
 ```
 
-For a candidate PID, inspect its full command, children, listening ports, and
-open model files:
+Names can be truncated and hosts can be generic. Include candidates from
+the resource samples and known controller tree. For an observed PID,
+confirm start time and parent, then look for children, listeners or weight
+file types. The last probe reports extensions, not private paths:
 
 ```zsh
 pid=1234  # replace with the observed literal PID
-ps -ww -p "$pid" -o pid=,ppid=,user=,%cpu=,%mem=,rss=,etime=,state=,command=
-pgrep -P "$pid" -fl .
-lsof -nP -p "$pid" | rg -i 'models|\.gguf|\.safetensors|\.mlx|tokenizer|config\.json'
+ps -p "$pid" -o pid=,ppid=,uid=,lstart=,%cpu=,%mem=,rss=,etime=,state=,ucomm=
+pgrep -P "$pid"
+lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN -Fpn
+lsof -nP -p "$pid" -Fn | awk -F. '/^n/ && tolower($NF) ~ /^(gguf|safetensors|mlx)$/ {print tolower($NF)}'
 ```
 
-Open weights support model identity but do not prove all mapped bytes are
-resident or that inference is active. Use footprint, pressure, GPU time, request
-logs, or the runtime's already-running status surface for those claims.
+An extension suggests a file type, not a particular model. If identity
+matters, match an expected weight path locally or read the specific model
+identifier from the running service. Open weights do not prove all mapped
+bytes are resident or that inference is active. Use footprint, pressure,
+GPU time and request activity for those claims.
 
 ## Ollama
 
-An Ollama app/service or listener on port `11434` is not evidence of an active
-model. When the service is already reachable, use independent surfaces:
+An app or listener on port `11434` is not evidence of an active model.
+Verify that the intended Ollama service is already running and owns the
+local endpoint before querying it. For the default loopback endpoint,
+with `jq` available, a count can settle whether the registry is empty:
 
 ```zsh
-ollama ps
-curl --silent --show-error http://127.0.0.1:11434/api/ps
-ollama_serve_pid=2011  # replace with the observed literal service PID
-pgrep -P "$ollama_serve_pid" -fl .
+curl -q --noproxy '*' --fail --silent --show-error --max-time 5 \
+  http://127.0.0.1:11434/api/ps | jq -e '.models | arrays | length'
 ```
 
-`ollama ps` and `/api/ps` identify models retained by the current runtime;
+Check both command results; a failed probe is not an empty registry.
+`ollama ps` (when configured for that same service) and `/api/ps` are
+views of models retained by the current runtime, not independent evidence;
 process CPU/GPU series and request activity distinguish residency from
 inference. Do not kill `ollama serve` merely because the port is listening. If
 the user wants memory released, unload or stop the exact model through Ollama's
@@ -93,9 +100,10 @@ interchangeable cleanup commands.
 ## MLX and Python-hosted inference
 
 MLX may appear as `python`, `uv`, a product CLI, `python -m mlx_lm.server`, or an
-application-owned worker rather than a process named `mlx`. Use the full command
-line, parent process, current directory when available, open model files,
-listening ports, and product logs to identify the owner.
+application-owned worker rather than a process named `mlx`. Correlate the
+parent process, working directory, open weights and ports. When two Python
+workers still look alike, check the candidate's launch record locally for
+the expected module and return just the match, not its arguments or log.
 
 Distinguish:
 
@@ -107,8 +115,8 @@ Distinguish:
 
 GPU History or `powermetrics --show-process-gpu` can establish active GPU time;
 process footprint and system pressure establish memory consequence. Neither
-surface alone establishes the model name, so join them through PID, command,
-open weights, runtime logs, or product-owned state.
+surface alone establishes the model name, so join them through PID and start
+time, open weights, runtime events or product-owned state.
 
 ## Intervention and verification
 

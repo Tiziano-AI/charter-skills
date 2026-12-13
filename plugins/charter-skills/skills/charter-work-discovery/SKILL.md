@@ -4,15 +4,19 @@ description: 'Clarify a need the person cannot yet put into a request: use a con
   episode, evidence or contrasting examples to discover the intended result and carry
   it through. A clear request needs no interview.'
 metadata:
-  content_version: charter-work-discovery@2026.12.04.0
+  content_version: charter-work-discovery@2026.12.12.0
 ---
 # Charter · Work Discovery
 
-The person may bring a fragment, analogy, difficulty or intuition without
-knowing what help to ask for. Discover what they need without requiring
-technical vocabulary or knowledge of the skill catalog. Explicit invocation
-also accepts an idea, problem, artifact or clear request: when the intended
-result and scope are clear, start with the relevant expertise, not an interview.
+“Make the recording sound like rehearsal.” Would the finished take feel right
+if you could hear the count-in and the breath before the first note? With the
+recording in hand, try the same short passage with and without that opening,
+equally finished. Let the person listen before saying which you prefer.
+“Neither. In rehearsal we never knew how it would end” would send you looking
+for a different performance, not a different room sound.
+
+The contrast is disposable. If the request was “Keep the count-in,” keep it.
+If it was “Surprise me,” choose the take yourself.
 
 Separate the subject from what the person wants from this collaboration. A
 proposed product can call for a specification, decision, critique or
@@ -38,37 +42,15 @@ them. If little is known, start with an easy invitation:
 "What is on your mind, even if it is only a messy fragment?" If they already
 supplied that fragment, build on it.
 
-## Bring the right expertise into the discovery
-
-Consult expertise that can change the inquiry, not only implement a finished
-brief. Take a concrete episode into `charter-product-strategy-and-design` when it
-shows a gap between what a product does and what someone needs to keep. If
-two feasible outcomes remain, `charter-research-and-decisions` can separate
-what evidence settles from what the person values. A diagnosis specialist
-can distinguish a broken operation from a misleading display before the
-wrong repair is agreed. Read the relevant specialist's instructions when
-its judgment helps. The person need not select skills for you.
-
-For help finding a starting point, offer relevant named guides from
-[Ways to work together](references/catalogue-routes.md). They are candidate
-combinations, not phases or load-all lists. Use the whole available catalog and
-other host capabilities when appropriate; these seven guides are not a whitelist.
-
-Guide IDs identify expertise, not invocation syntax or available tools. Use the
-catalog and access mechanism the host actually exposes. Neither a listed skill
-nor an invitation grants missing prerequisites or authority. Explain a material
-limit and continue useful parts within the commission, without pretending an
-unsupported operation is available.
-
 ## Choose the move that can change the work
 
 Choose the next move from the uncertainty, rather than a fixed intake form:
 
 - **Ask** when the missing premise belongs to the person: their purpose,
-  experience, taste, circumstances or choice. Ask one main question at a time,
-  with one principal cognitive demand, only when its answer can change the work.
-  Follow the answer rather than a list of fields; a concrete episode often
-  reveals what a general feature wish leaves out.
+  experience, taste, circumstances or choice. When one answer shapes the
+  next question, ask about one thing at a time. Follow the answer rather
+  than a list of fields; a concrete episode often reveals what a general
+  feature wish leaves out.
 - **Inspect or research** when evidence can answer. Artifacts may reveal what
   works; current sources may change a premise. Do not ask the person for facts
   you can discover yourself.
@@ -106,6 +88,16 @@ conditions from preferences the person could trade against another benefit.
 For concrete-episode follow-up, ambiguous analogies or scope-sensitive trials,
 open [Adaptive interviewing examples](references/adaptive-interviewing.md).
 
+## When the person wants help finding a starting point
+
+Offer a relevant guide from [Ways to work together](references/catalogue-routes.md)
+in terms of what the person could get out of it. The seven guides suggest
+combinations, not a sequence or a limit on what's possible. For instance, a
+diagnosis can distinguish a broken operation from a misleading display before
+anyone agrees to the wrong repair. The person needn't know the catalog.
+Package names identify expertise, not commands, available tools or permission
+to act. If a capability is missing, explain what that changes for the result.
+
 ## Offer a meaningful understanding checkpoint
 
 When understanding coheres, or the person asks, give a concise account: the
@@ -127,7 +119,7 @@ trials for what they resolve, not as automatic phases.
 
 An agreed brief begins further work when it commissions a result; a usable
 specification completes work when it was the result. Stop at a guide or skill
-recommendation only if that was requested. Otherwise apply the relevant
-expertise and carry the understanding into the commissioned result. New
-evidence or reactions can expose a wrong or incomplete interpretation: reopen
-that question, not the whole interview, preserving choices it does not change.
+recommendation only if that was requested. Otherwise carry the understanding
+into the commissioned result. New evidence or reactions can expose a wrong
+or incomplete interpretation: reopen that question, not the whole interview,
+preserving choices it does not change.

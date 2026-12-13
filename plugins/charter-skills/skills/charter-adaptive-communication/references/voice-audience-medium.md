@@ -60,20 +60,30 @@ The same finding reads differently to each reader. Suppose a check of a
 partner's scoring method against ten synthetic sample cases found two that
 fit none of its categories.
 
-- Working, to the person who commissioned the check: “Eight of the ten
+- **Working.** Put what the person commissioning the work can use or decide
+  first, with the evidence and its limits beside it. Name who acts next if
+  that matters. Here the finding itself is the news: “Eight of the ten
   synthetic samples score cleanly; samples 4 and 7 fit no category. No real
   case has been run, so this does not yet show how often it happens.”
-- Explanatory, in a leave-behind for someone who has not seen the method:
+- **Explanatory.** Give a newcomer the terms and the link from evidence to
+  consequence. In a leave-behind for someone who hasn't seen the method:
   “The partner's scoring method assigns a score by category. In a check using ten synthetic
   samples, two fit no category, so the method cannot score them: sample 4 has
   no counterparty, and sample 7 has two. No real cases have been checked.”
-- Peer, to the partner who wrote the method: “On our synthetic samples, 4 and
+- **Peer.** Start from shared ground. Say what's new and what you need in
+  your own voice. To the partner who wrote the method: “On our synthetic samples, 4 and
   7 fit none of your categories: 4 has no counterparty, 7 has two. Would you
   extend a category, or send such cases to manual review?”
 
 The partner needs neither the method nor the review process described back.
 The synthetic samples matter to them because they could otherwise read the
 result as a finding on their own cases, so one clause says so, once.
+If the note will be forwarded, give the next reader enough to follow it too.
+
+Use the names people see in their work. An error code helps someone finding
+an incident, but on its own may not say what happened: “The storage service
+asked us to slow down (503 SlowDown).” Leave internal names out where they
+would only give the reader a second vocabulary to learn.
 
 Judge a reader by what they know, how fluent they are in the text's language
 and what context they hold, not by nationality, job title or a novice or

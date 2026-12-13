@@ -28,25 +28,26 @@ forcing a model directly bypasses the default router whose behavior may be
 wrong. Keep the request and effective path together so a successful substitute
 cannot be mistaken for support on the requested path.
 
-Classify the useful behavior:
-- native support implements the promise directly;
-- adaptation preserves it through a known transformation;
-- degradation offers a narrower result;
-- unsupported means the capability is absent;
-- unavailable means a supported path cannot run now;
-- unknown means evidence has not settled it.
+An offline image model may only need starting. Starting a text-only model
+won't give it vision. Judge each capability on the selected path:
 
-These states predict different interventions. An unavailable local model may
-need startup, not a new adapter; an unsupported modality needs another path or
-a narrower promise, not retry. Unknown is an evidence gap, not a failure or
-automatic prohibition. Source inspection or a bounded admitted probe can settle
-it where consequences permit. Read bundled or local provider documentation
-before proposing a paid probe, keeping documented contracts distinct from
-observed runtime behavior. Preliminary auxiliary endpoints (such as token-count
-calls) can still transmit content or incur cost, so distinguish them from
-inference calls when bounding admission or call budgets. Catalog presence alone does not settle it. If
-two exposed paths would be advertised alike but behave differently, compare
-them with the [worked support patterns](references/lane-example-patterns.md).
+| State | Meaning | Product behavior |
+| --- | --- | --- |
+| `native` | implements the promise directly | expose normally |
+| `adapted` | a known transformation preserves the promise | expose and document material differences |
+| `degraded` | only a narrower result is possible | narrow the promise or offer a choice |
+| `unsupported` | the path cannot perform this capability | deny it before execution |
+| `unavailable` | support exists but this path cannot run now | show recovery or an eligible fallback |
+| `unknown` | evidence has not settled the question | investigate before claiming support |
+
+Unknown is neither failure nor automatic prohibition. Catalog presence alone
+can't settle it. Inspect the source or use a bounded, authorized probe where
+the consequences permit. Read bundled or local provider documentation before
+proposing a paid probe; keep documented contracts distinct from observed
+runtime behavior. Even a preliminary token count can transmit content or
+incur cost; account for those calls separately from inference. If two paths
+would be advertised alike but behave differently, compare them with the
+[worked support patterns](references/lane-example-patterns.md).
 
 ## Distinguish client guarantees from provider premises
 

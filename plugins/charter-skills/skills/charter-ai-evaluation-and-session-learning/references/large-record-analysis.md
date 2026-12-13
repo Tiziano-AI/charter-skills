@@ -96,13 +96,18 @@ copies of the record the analysis made, such as exports, dumps and slices,
 unless the assessment cites them or work still owed reads them; the original
 stays with its owner, and a later analysis extracts again.
 
-A study across many sessions reads every session's dialogue in full, then reads
-the remaining activity in rounds. When two consecutive rounds change no
-conclusion, report that the reading has saturated, what remains unread and what
-reading it would cost, and hand back. Saturation supports which patterns
-exist, not how often they occur or that one never does. An exact count or
-claim of absence across the named records, like a request to read them all,
-needs complete coverage of the relevant evidence. A rate estimate instead
+For a study across many sessions, read each session's dialogue in full.
+When the assignment calls for a complete reading, finish the activity too.
+An exact count or a claim that something never happened needs complete
+coverage of the relevant evidence. Report any gaps and narrow the claim;
+repeated searches that turned up nothing don't fill them.
+
+For exploration, read the remaining activity in rounds chosen to expose
+different kinds of work. Two rounds that change no conclusion might be
+enough if further reading is unlikely to change the answer. Two rounds of
+successful local edits say little if every interrupted remote job is still
+unread. Say where you stopped, what remains and what it would take to read
+it. Finding a pattern doesn't establish how often it occurs. A rate estimate
 needs a defined population and representative sampling; use the
 [evaluation method](../ai-evaluation.md) and keep deliberately chosen
 failure cases separate from that sample.

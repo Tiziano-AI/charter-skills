@@ -1,12 +1,10 @@
 # Visual character in detail
 
-Open this when a new product or page needs a direction of its own, or when an
-existing look reads as generic and the complaint is about identity rather
-than arrangement. It shows how a subject's particulars become type, colour
-and layout, then carries the craft detail for each. The worked subjects are
-for open directions; the sections on type, colour, imagery and motion also
-serve a local repair that turns on that craft. Work inside an established
-system keeps that system's direction.
+What does the subject give you that an unrelated brief would not? A pool's
+booking sheet can give the layout its columns. A record's printed label can
+give the artwork its shape. Start there when the direction is open. Inside
+an established system, keep its direction and go straight to the affected
+[type](#type), [colour](#colour), [imagery](#imagery) or [motion](#motion).
 
 ## From the subject's world to decisions
 
@@ -237,12 +235,12 @@ motion was revealing, and make sure nothing is reachable only through an
 animation. Movement that starts by itself, runs for more than five seconds
 and sits beside other content needs a way to pause, stop or hide it.
 
-## The familiar looks, in more detail
+## When a familiar treatment fits
 
-The familiar looks in the [web design chapter](../web-interface-design.md)
-can recur when no direction has been chosen. The looks themselves will date;
-the question that distinguishes a default from a good choice will not:
-would an unrelated subject have received the same treatment?
+Use these contrasts to question a draft, not to pick a look from a list.
+Would an unrelated subject have received the same treatment? If so, which
+part of the work justifies it here? The answer can be a convention the
+two audiences share, or the direction the person or brand already chose.
 
 - **Warm editorial.** Cream or off-white ground, a high-contrast serif for
   display with one phrase in italic, a terracotta, burgundy or forest accent,
@@ -272,15 +270,31 @@ would an unrelated subject have received the same treatment?
   by attribute, aligned rows serve better, and an argument cut into cards
   loses its order.
 
-The faces that arrive with them change faster than the looks. At present they
-include Inter and its close relatives (Manrope, DM Sans) for everything;
+The same question applies to type. Picture Inter, Manrope or DM Sans for everything;
 Fraunces, Playfair Display, Instrument Serif, Newsreader or Source Serif,
 often with an italic line, for a literary page; Bricolage Grotesque, Archivo
 or Barlow Condensed when a page should have character; IBM Plex Mono or Space
 Mono for a technical label; Atkinson Hyperlegible for a friendly public page.
-Each is a good face for some job; the question is the same as for the looks.
+What do its actual letters and figures do for this text at this size?
 
-The same holds one level down, for copy: the headline made of two short
-sentences with a full stop each, the three benefits with an icon apiece, the
-closing section that repeats the opening. Each is a structure that fits any
-subject, which is the reason to look twice before using it for this one.
+**Whole pages can arrive ready-made.** A small label above two clipped
+sentences, the last in italic or another colour, two buttons below, a flat
+illustration or floating product view opposite. Then three benefits with
+icons, big numbers, logos, quotes and a closing invitation. A product whose
+visitors need a claim, evidence and a price can warrant that sequence. An
+edition of photographs may need the first picture and room to look.
+
+In an application, a rail of icons can keep destinations close, panels can
+group independently manipulated units and a badge can carry a compact
+status. Four number tiles deserve the first view when those four readings
+decide what to do next. When the job is working through a queue, consider
+what would be visible if the first four items occupied that space instead.
+
+**Small marks make claims too.** A tracked capital label over a heading can
+tell a category, or merely repeat the heading. Numbering items 01, 02, 03
+suggests sequence; a coloured strip along a card or node suggests a class;
+an arrow implies direction or disclosure. Dots and slashes can group short
+details, but aligned columns suit values compared down a list. A monospace
+label helps if people read it character by character. An icon or emoji can
+stand for a known action, not show the actual product. A fade or rise can
+explain a reveal; repeating it at every section makes the reader wait.

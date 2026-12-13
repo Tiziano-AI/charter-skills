@@ -4,7 +4,7 @@ description: 'Design or improve how a game plays: rules, player choices, informa
   controls, pacing and progression. Use it for a paper game or an interactive scene,
   not for engine setup, visual polish or technical QA alone.'
 metadata:
-  content_version: charter-game-design@2026.11.25.0
+  content_version: charter-game-design@2026.12.12.0
 ---
 # Charter · Game Design
 
@@ -47,16 +47,11 @@ Would the same choice work unchanged in a forklift that stops dead? In an
 existing game, a new level asks a new question of a familiar rule; a local
 repair needs no new premise.
 
-Common first answers on an open brief—each right in its case, generic outside
-it: a **reskinned arcade loop** of collecting and dodging (fits a requested
-arcade variation); **score, hearts and power-ups** (fits performance and
-survivable mistakes, not interpretation); **XP and rarity tiers** (fits
-loadout or advancement play, not changed possibilities); **screen shake on
-every hit** (fits a readable barrage, not tiered feedback); and
-**kind/neutral/selfish replies** on a relationship meter (fits stance-picking,
-not enacted character expression). Before committing an open premise to rules,
-read [Creating from a subject](references/creating-from-a-subject.md) for the
-full contrasts and a worked fireworks encore.
+Before committing an open premise to rules, read
+[Creating from a subject](references/creating-from-a-subject.md) for when
+a familiar mechanic delivers the brief and when it displaces it. If a
+puzzle needs a second level, see how the fireworks encore makes two actions
+compete for the same hand by changing just the phrase the audience asks for.
 
 ## Make the mechanism fit the experience
 
