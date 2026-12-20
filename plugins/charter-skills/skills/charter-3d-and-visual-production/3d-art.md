@@ -47,11 +47,12 @@ on every part: useful for inspection or coordinated machinery, not evidence
 that an action is chosen. Keep a default because it serves the idea, not
 because it escaped a decision.
 
-When the look is open, put a few genuinely different directions before the
-person before building the expensive parts. Use [image direction](visual-asset-production.md)
-for generated takes, or rough renders in the target renderer when its light
-or materials decide the look. Make
-each direction a set of decisions concrete enough to be wrong: the defining
+When the look is open, test the choices with the most consequence before
+building the expensive parts. Show comparable directions to someone who
+wants to choose. If they asked you to direct, choose. Use
+[image direction](visual-asset-production.md) for generated takes, or rough
+renders in the target renderer when its light or materials decide the look.
+Make each direction concrete enough to be wrong: the defining
 silhouette or interval, camera distance and height, field of view and crop,
 light/dark grouping, material family and the movement that matters. Would the
 same direction serve the same kind of commission for an unrelated subject? If
@@ -60,11 +61,10 @@ person, a brand or an established visual language already sets the look, work
 within it and put that question only to what it leaves free, such as a new
 prop's silhouette, role and wear; a catalogue may rightly hold camera and light
 constant. A local repair keeps the existing direction rather than reopening it.
-The [art-direction reference](references/art-direction-and-diagnosis.md) works
-through evidence-to-choice translations across different kinds of scene, and
-shows one invented frontage from the street and in a staged showroom view.
+For a worked comparison of what two views reveal about the same model, see
+[worked scenes](references/worked-scenes.md).
 
-Then show the chosen direction as an early fragment in the target renderer, at
+Test the chosen direction as an early fragment in the target renderer, at
 the actual viewing size, and put the same question to what is visible, not
 just to what the plan says. A concept settles a direction without proving its
 realization. A representative fragment can settle the defining relationship;
@@ -306,9 +306,10 @@ substitutes for delivering it.
 ## Depth and neighbouring work
 
 - [Art direction and visual diagnosis](references/art-direction-and-diagnosis.md):
-  open when finding a subject-specific direction, translating a reference into
-  a different medium, or diagnosing a scene that is generic, incoherent, noisy
-  or merely technically correct.
+  open when translating a reference into a different medium or diagnosing
+  a scene that is generic, incoherent, noisy or merely technically correct.
+  For a direction that is still open, [directing a look](references/directing-a-look.md)
+  connects choices of viewpoint, light and pacing to what the viewer perceives.
 - [Construction, materials and interchange](references/construction-and-materials.md):
   open when choosing geometry versus surface treatment, turning a CAD
   solid into render meshes, authoring texture channels, preparing moving

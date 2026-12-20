@@ -15,7 +15,8 @@ candidates; they do not choose among those that pass. Choose those for character
 - The subject, action, mood, and visual hierarchy serve the product role.
 - Composition and negative space accommodate crop, text, controls, or neighboring content.
 - Palette, material, lighting, texture, and detail level match the intended register.
-- The image has a deliberate focal point rather than uniform generated detail.
+- The eye settles, travels or searches as the work intends. Even detail throughout
+  serves a purpose rather than drowning the subject.
 - The medium and manner suit the role: a capture where the viewer must trust that the thing
   exists, a diagram where the point is a mechanism, a manner whose behaviour carries the subject.
 - The strongest choice (light, viewpoint, moment, manner or palette) serves the subject and role
@@ -78,7 +79,8 @@ marketing decoration.
 - **select:** visually and technically fit for the intended role;
 - **repair:** one bounded defect can be corrected without redesigning the source;
 - **reject:** the creative source, identity, or composition is wrong enough that repair is wasteful;
-- **uninspected:** no suitable target-size or playback inspection occurred.
+- **uninspected:** name what no one could assess, such as movement when only stills
+  arrived. Distinguish your own inspection from a player check or a person's review.
 
 Name concrete defects by location and consequence. Reinspect repaired assets and adjacent variants;
 a local fix can drift the family.

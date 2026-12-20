@@ -5,7 +5,7 @@ description: 'Mac disk cleanup and housekeeping: reclaim space from package and 
   rebuildable build outputs without breaking active or lazy consumers. Not duplicates,
   models, histories, volumes, installed tools, or data retirement.'
 metadata:
-  content_version: charter-macos-cleanup@2026.12.12.0
+  content_version: charter-macos-cleanup@2026.12.20.1
 ---
 # Charter · macOS Cleanup
 
@@ -64,11 +64,14 @@ Leave source, repositories and worktrees, documents and correspondence,
 databases, agent histories, retained test or release evidence, recovery
 material, volumes, VMs, downloaded model weights, installed apps, tools
 and runtimes, duplicate collections and unknown owners out of housekeeping.
-For an older pinned runtime, identify the consumer. Recommend upgrading a
-live outdated client or retiring an abandoned one, not breaking the client or
-keeping parallel copies indefinitely. Keep a genuine compatibility exception
-explicit. Data retirement and changes to other projects need their own
-authority.
+
+Before recommending a pin change, distinguish what keeps a copy installed
+from what still needs it. A store can discard a browser when its last
+registration goes, even if an unregistered project launches it on demand.
+Recommend that the project's owner secure continued access or switch to
+a tested replacement before the registration goes. Keep parallel versions
+for a real compatibility requirement and say what it is. Data retirement
+and changes to other projects need their own authority.
 
 Local Time Machine snapshots need specific approval or an applicable
 standing disk-pressure rule. Never touch external backups or a snapshot in
@@ -77,7 +80,18 @@ for swap, heat or memory pressure use `charter-system-and-mac-diagnosis`.
 
 ## Report actual recovery
 
-Compare physical free space on the same volume before and after. Keep
-directory sizes, engine totals and host change separate. Say what you
-cleaned, how to rebuild removed outputs, what you skipped and why. Surface
-only the large remaining decisions the owner needs to make.
+For a mixed folder, name what would go and what stays. Size the proposed
+removal from the inventory or a simple measurement where practical. If
+only the whole folder was measured, say the removable amount is unknown.
+The size of the files isn't a prediction of space recovered.
+
+After cleanup, compare physical free space on the same volume before and
+after. Keep that net change separate from file, folder and tool totals.
+Say what you cleaned, how to rebuild removed outputs, what you skipped
+and why.
+
+Surface large remaining decisions. Also report confirmed, avoidable pins
+you find, even for a small copy. Name the project, the upgrade or
+retirement that would release its pin and who owns that change. Group
+related pins. Another registration can keep a copy installed after its
+last user moves on.

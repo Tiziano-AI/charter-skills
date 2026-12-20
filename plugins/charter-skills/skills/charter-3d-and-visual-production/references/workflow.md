@@ -17,8 +17,8 @@ editorial portrait can depend on expression and lighting. An illustration under
 text needs a deliberate quiet region. Translate the role into a medium and
 manner, then into decisions drawn from the subject's own world: the moment, the
 viewpoint, the light by its source and hour, the palette by its matter and the
-material with its wear. [Directing a look](directing-a-look.md) works this
-through for very different briefs. Mention unwanted lettering, logos, props or
+material with its wear. [Directing a look](directing-a-look.md) shows how
+to test those choices. Mention unwanted lettering, logos, props or
 extra subjects when they would be plausible but wrong additions, not as a
 universal negative-prompt incantation.
 

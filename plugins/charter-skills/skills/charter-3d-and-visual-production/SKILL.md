@@ -5,15 +5,32 @@ description: Build or repair a 3D model or scene, produce an image or texture, o
   cost, crops, transparent assets, and playback. Not engine setup, gameplay rules,
   or designing the interface around the art.
 metadata:
-  content_version: charter-3d-and-visual-production@2026.12.12.0
+  content_version: charter-3d-and-visual-production@2026.12.16.0
 ---
 # Charter · 3D Art & Visual Production
 
-A museum pump that visitors can turn, a diagram of how it works and a film
-of its first stroke owe different things. Look at the existing work at the
-distance, size and speed at which it will be seen. What must the viewer be
-able to discover by moving, what must read in a single frame, and what must
-unfold over time? Build the part that carries that relationship.
+Look at the material at the distance, size and speed at which it will be
+seen. What must the viewer be able to discover by moving, what must read in
+a single frame, and what must unfold over time? Build the part that carries
+that relationship.
+
+**An open direction.** Start with what you notice in the subject, the
+brief or the medium. Use [directing a look](references/directing-a-look.md)
+to turn it into choices you can test in the frame and, for motion, in time
+and sound. If the person kept the choice, show genuinely different
+possibilities at delivery framing before building expensively on one.
+If they entrusted you with it, try what will distinguish the possibilities
+and choose. Three grades of one shot show one picture idea; if the grade
+alone is open, holding the shot constant is exactly right. A local repair
+keeps the settled direction.
+
+**A result that could belong to any brief.** Was the decisive relationship
+missing in the plan or lost on the way to the viewer? Use
+[scene diagnosis](references/art-direction-and-diagnosis.md) to isolate the
+cause or the [defaults table](references/recognising-defaults.md) to
+recognise choices a generator may have filled in. A concept can settle a
+direction; a fragment in the target renderer shows whether it survives
+construction.
 
 **A model or scene.** Before choosing mesh, material, rig or camera, read the
 [scene craft chapter](3d-art.md). Work from how the subject is made, moves or
@@ -65,31 +82,26 @@ travel with the delivered file.
 scene, use [rendered stills and films](references/rendered-stills-and-films.md)
 before the first render in the final type of process. For motion, stage the
 action with stand-ins: what leads, what holds, what follows, and from where
-can the viewer see the change? A planted camera may reveal the play of a
-linkage better than an orbit. Carry a short, difficult span through render,
-master, grade and encode before committing to the long render. Keep a
-scene-linear floating-point master when the grade still needs its range.
+can the viewer see or hear the change? Carry a short, difficult span through
+render, master, grade and encode before committing to the long render. Keep
+a scene-linear floating-point master when the grade still needs its range.
 For a supplied film that only needs a new delivery, start instead at its
-master. Inspect the decoded asset in its receiving player at its intended
-pace; consecutive-frame measurements can locate jumps, but a contact sheet
-cannot establish freedom from flicker or that anyone watched it.
+master. [Watch and listen](visual-asset-production.md#motion-is-composition-through-time)
+to the decoded work at its intended pace. Check the receiving player too.
+Frame measurements can locate a jump; successful playback by a device
+doesn't tell you what anyone saw or heard.
 
-When the look is open, take direction from the subject's making, use or
-performance. Use [directing a look](references/directing-a-look.md) before
-turning those particulars into a brief for new images or shots;
-[scene diagnosis](references/art-direction-and-diagnosis.md) helps distinguish
-a direction that was never chosen from one lost in construction. Show
-comparable takes at delivery framing before building
-expensively on a choice the person has yet to make. If the idea is open,
-three grades of the same studio shot show just one idea; if only the grade is
-open, holding the shot constant is what makes the choice intelligible.
-Use the [direction study](references/direction-study.md) to separate those
-cases, or the [reference-to-scene study](references/reference-to-scene-study.md)
-when translating a chosen picture into space. A concept establishes a
-direction; a fragment in the target renderer shows whether it survives
-construction. A local repair keeps the settled look. For generated takes,
-edits or finished media, consult the selected generator's operating guide
-before calling it; supported source controls, transparency and output vary.
+For generated takes, edits or finished media, consult the selected
+generator's operating guide before calling it; supported source controls,
+transparency and output vary.
+
+**When a worked comparison helps.** For the reasoning behind particular
+pictures and shots, see [worked directions](references/worked-directions.md);
+for how construction and staging change the reading of a model,
+[worked scenes](references/worked-scenes.md). To see different pictures
+beside different treatments of one picture, use the [direction study](references/direction-study.md).
+For matching a chosen frame in space, use the
+[reference-to-scene study](references/reference-to-scene-study.md).
 
 When an interface determines where artwork can sit, take the placements and
 occlusion from `charter-web-apple-and-status-interfaces` and return the

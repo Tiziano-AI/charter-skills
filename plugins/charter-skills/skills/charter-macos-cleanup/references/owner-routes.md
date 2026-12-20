@@ -57,9 +57,10 @@ is a cache.
 
 ## Large holders that need a separate decision
 
-Look here when substantial space remains tied up. Report the holder and
-what a decision would affect, not a deletion recommendation based only on
-size or age.
+Look here when substantial space remains tied up or you encounter an older
+shared version. Don't start a separate hunt for duplicates. Report the
+holder and what a decision would affect, not a deletion recommendation
+based only on size or age.
 
 - **Recovery and private state:** Trash, iOS backups
   (`~/Library/Application Support/MobileSync/Backup`), Xcode Archives,
@@ -76,15 +77,21 @@ size or age.
 - **Models:** stores such as `~/.ollama`, `~/.cache/huggingface` and
   LM Studio's model directory need a model-retirement decision.
 - **Shared versions:** resolve actual pins before calling an older browser,
-  SDK, language runtime, dependency or keg spare. For example, inspect
-  installed Playwright clients' browser manifests and registrations for
-  the revisions they require in `~/Library/Caches/ms-playwright`. A newer
-  browser running now says nothing about another client's next launch.
+  SDK, language runtime, dependency or keg spare. Distinguish what keeps a
+  copy installed from what can load it on demand. A Playwright manifest
+  lists possible revisions. A registration can retain a browser the project
+  never launches. Conversely, store cleanup can miss an unregistered user
+  and remove a browser it needs. Match the client to the actual store,
+  platform and launch settings from passive evidence. It may use a
+  project-local browser instead. A newer browser running now says nothing
+  about another client's next launch. Protect unresolved copies; don't
+  report possible users as confirmed blockers.
 
-For each real pin, identify the consumer. Recommend retiring an abandoned
-or scratch installation first, or upgrading a live outdated client to
-converge on the shared version. If it truly cannot upgrade, describe the
-compatibility requirement that still justifies parallel versions. Leave
-unresolved pins intact. Upgrading a consumer, rewriting its lockfile or
-removing a runtime is not cache housekeeping. Once the pins are cleared,
-prefer the owner's native stale-version cleanup under the relevant grant.
+Recommend upgrading a live outdated client or retiring an abandoned
+installation only in an order that keeps remaining consumers working.
+If a client cannot upgrade, describe the compatibility requirement that
+still justifies parallel versions.
+Upgrading a consumer, rewriting its lockfile or removing a runtime is
+not cache housekeeping. Before recommending the owner's native cleanup,
+account for both remaining consumers and what the store would keep or
+remove. Run it only under the relevant grant.

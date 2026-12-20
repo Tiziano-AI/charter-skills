@@ -17,9 +17,20 @@ Compare like with like before and after a cleanup. Never sum these readings:
 | Directory size and allocation | Logical file lengths differ from allocated blocks. `du -sk` or `stat` blocks can help; even a single traversal counting hard links once cannot predict recovery from APFS clones, links elsewhere or blocks retained by snapshots. |
 | Engine-reported usage and prune totals | Internal accounting. The host allocation of a sparse disk image can change separately. Measure through the relevant local engine route below. |
 
+When a choice turns on the gain from removing one copy, use passive
+evidence of sharing or private size where supported. Identical contents
+and distinct inodes don't establish independent storage. On APFS,
+`getattrlist(2)`'s `ATTR_CMNEXT_PRIVATESIZE` reports what deleting the file
+alone would free now, excluding blocks held by clones or snapshots. Moving
+it to Trash on the same volume or removing just one of several hard links
+doesn't free those bytes. Without sharing or private-size evidence, leave
+the gain unknown rather than substituting allocation.
+Don't sum private sizes for a batch: two clones with zero private bytes
+each can release shared blocks together if nothing else retains them.
+
 If a large directory disappears but host free space barely moves, check for
-shared blocks and retained snapshots. That explains a possible difference;
-it does not authorize snapshot removal.
+shared blocks and retained snapshots. A snapshot list doesn't show which
+blocks they hold, predict a later gain or authorize snapshot removal.
 
 ## Verify active writers and lazy consumers
 
@@ -252,6 +263,6 @@ external backup age as unverified, not as evidence of a backup.
 Give timestamped physical readings and snapshot counts, each cleaned
 target's separate change and exact project rebuild commands. Identify
 partial work, unresolved consumers, unsupported operations and skips with
-their reasons. Name remaining large holders that genuinely need a decision,
-their approximate sizes and what would be lost if known. Concurrent work
-can change the host reading too; do not claim exclusive attribution.
+their reasons. For each decision you surface, give the approximate size
+at stake and what would be lost, where known. Concurrent work can change
+the host reading too; do not claim exclusive attribution.

@@ -7,21 +7,19 @@ whether it becomes a compelling asset for the intended use, and whether it
 belongs to its subject rather than to whatever a generator returns for any
 subject.
 
-When a look is still open, settle it with the person before building anything
-expensive that depends on it, so that the first look that came to mind does not
-become the direction by default. This holds for a 3D scene or film, a website
-or an app screen as much as for an image asset. Put a few genuinely different
-directions before the person, made at the delivery framing. What makes them
-different depends on what is open. When the picture's idea is open, directions
-differ in what the picture is: its idea or moment, where the viewer stands, its
-medium and manner, or the logic of its light. Three palettes or grades on one
-composition are then one direction, and so are three style words added to one
-scene, because a style word restyles the picture without changing what it
-shows; if two takes can be described by the same sentence with only colour or
-style words swapped, replace one. When the idea is settled and only its
-treatment is open (palette, light, type or material), hold the idea and show
-treatments that differ as plainly. Including the expected treatment, named as
-such, lets the person see what the others offer instead.
+A look can be open even when the person has decided **who chooses it**.
+Test what matters before expensive work depends on a guess. If the person
+kept the choice, put a few genuinely different directions before them at
+delivery framing. If they gave it to you, explore as far as the work needs,
+choose and carry it through. An early look at the work can invite a useful
+response without making that response a prerequisite.
+
+Vary what is open. If it is the picture's idea, try a different moment,
+viewpoint, medium or logic of light. If the same sentence describes both
+pictures with only colour or style words swapped, is there a real choice
+of idea? When the idea is settled and only its treatment is open (palette,
+light, type or material), keep the idea and make those differences plain.
+The expected treatment can be a revealing point of comparison.
 
 Quick generated takes are often the cheapest way to make directions. When
 another route settles the look better, take it, such as rough directions made
@@ -39,8 +37,8 @@ chosen take or direction. A reference for what the subject is or how it is
 built does not set its look, and a broad adjective or genre such as real,
 premium, clean or product photography leaves the look open, because several
 looks satisfy it. For a single image with no placement constraints the takes
-are simply its candidates: choose the one whose choices belong to its subject,
-and deliver.
+are simply its candidates; when the choice is yours, deliver the one that
+best serves the subject.
 
 Art direction and production do not replace a generator's operating guidance.
 For image or video generation, concept takes included, and for generative
@@ -118,18 +116,12 @@ category: the materials it is made of, the place and hour where it happens,
 the tools, garments, signs and gestures of its people, and the pictures its
 own field already makes. Find them in actual material, looked at before it is
 borrowed from, so that what was seen stays distinct from what was assumed
-about a place or its people. A poster for a lucha libre night in Veracruz can
-take its look from the letterpress posters documented at Imprenta Enlace in
-Xalapa: several wood and metal typefaces on one sheet, colours in gradients, a
-high-contrast linocut image, absorbent paper. A mineral-exploration report
-takes its pictures from the core shed: trays shot straight down from a fixed
-distance under even light, beside a scale bar and a colour chart, because its
-readers compare grain and colour between holes. Neither look would have come
-from "loud" or "technical". A category's stock sign is not its world: a
-padlock for security, a glowing network for AI or a leaf for sustainability
-fits every brief in the category. At icon size the conventional sign is often
-the clearest choice; an editorial image about one particular relationship
-needs that relationship shown, not its category.
+about a place or its people. A working convention may embody considerable
+knowledge. Two records meant to be compared may need exactly the same
+light, scale and viewpoint. A category's stock sign can be the clearest
+choice at icon size, but says little in an editorial picture about one
+particular relationship. For [worked briefs](references/worked-directions.md)
+compare what changes when the picture is evidence, an invitation or a sign.
 
 Turn adjectives into something visible before they reach a prompt. Premium,
 cosy, clean, cinematic and real each leave the look open, because many looks
@@ -140,43 +132,26 @@ blue); the camera by where it stands and how far away; the material by name
 and by its wear. An adjective that will not turn into something visible is not
 yet a direction.
 
-Spend the image's strongest choice in one place, such as a hard low light, an
-extreme viewpoint, a two-colour palette or one gesture caught mid-move, and
-keep the rest quiet and exact so that it reads. Hierarchy comes from grouping
-large light and dark shapes, with edge contrast and fine detail kept for what
-the viewer should notice. In a family the strong choice belongs to the system,
-such as one light logic or one viewpoint rule, and members vary within it. A
-crowd scene, a maximalist collage or a comic page spends emphasis in several
-related places and organises its richness by rhythm, so the eye learns where to
-go.
+To draw the eye to one gesture, try grouping the large light and dark
+shapes and reserving the sharpest contrast for its edge. Where attention
+should travel, look at the rhythm of contrasts and intervals across the
+frame. A dense image can depend on several centres or on the difficulty
+of finding one. In a family, a shared light or viewpoint rule can make the
+differences between members easier to see.
 
-When a brand, design system or established family has set the look, follow it;
-the room that remains (moment, viewpoint, casting, props, detail) is where the
-subject's world still shows. [Directing a look](references/directing-a-look.md)
-works briefs from very different worlds into visible decisions and gives the
-craft particulars of light, viewpoint, palette, surface and movement; open it
-when writing a direction for new imagery or motion, or when first results look
-interchangeable.
+Work within an established look or brand. For what remains open, use
+[directing a look](references/directing-a-look.md) to decide how light,
+viewpoint, palette, surface, movement and sound carry the work.
 
 ## Recognise what an open choice returns
 
-A generator fills a choice the direction leaves open with a likely answer, and
-tends to fill it in similar ways for unrelated briefs; vague prompts and
-unfamiliar words make this more likely, and the pattern changes with the tool,
-its version and the sample. The following are answers worth checking for at
-present; they are examples from published studies of default images and from
-inference, not a measured ranking: a centred subject at eye level in a medium
-shot; shallow focus against a soft blur or gradient; warm golden or
-teal-and-orange light with a rim and haze; glossy, evenly sharp detail and
-poreless skin; a product floating above a reflective plinth; friendly
-illustration as pastel clay-like 3D or flat figures with oversized limbs;
-requested roughness smoothed into conventional beauty; and in video a slow
-push-in or orbit with everything drifting. Each is right for some brief:
-eye-level alignment serves a product grid, shallow focus isolates an
-expression, a warm grade belongs to a scene that happens at dusk, and a launch
-image of an object whose form is the news can float on a plinth. They are
-defaults rather than faults, and the question is whether this brief chose the
-one in front of you.
+A generator can fill gaps the same way for unrelated briefs. Look for a
+pattern in the results, not just in the request. Shallow focus could be
+isolating the expression you need or obscuring the place that gives it
+meaning. A polished finish can be a convincing account of a new surface
+or a loss of the very roughness you chose. The [defaults table](references/recognising-defaults.md)
+pairs other likely choices with the work they displace and the work they
+suit. These are possibilities, not a measured ranking.
 
 Unstated place and unstated writing are open choices too: some generators fill
 them with signage in a guessed local language and with made-up names, dates, or
@@ -320,17 +295,14 @@ Direct a shot before generating or animating it. Decide what the viewer should
 understand by its end; the principal action or relationship that carries it;
 how that moves, in its path, timing and spacing; at what pace against the
 length of the shot; and what holds still or moves in support so that it reads.
-A hold sets up an expectation, the action changes it and a reaction lets the
-change register; anticipation before a move and follow-through after it give
-it weight. An exchange, a piece of choreography or a crowd carries one idea
-through coordinated movement, so the test is that the eye knows where to go,
-not that only one thing moves. Move the camera for a reason, to follow an
-action or to reveal a relationship or scale the opening frame could not show;
-often a still camera is what makes a small action legible. A slow push-in or
-orbit with everything drifting, swaying or breathing is a likely return when
-nothing directs the shot. It suits an ambient loop whose purpose is
-atmosphere, where adding an event would be the wrong edit. The directing
-reference covers pace, holds, shutter and screen direction across cuts.
+A hold can set up an expectation or drain the energy from a move. Try
+the same action at different points in the shot to see which. A moving
+camera can reveal relationships a fixed view hides; when the frame moves
+with the action it can also cancel the movement you mean to show. Drift
+that would compete with a gesture can be the whole attraction of an
+ambient loop. For timing and spacing, anticipation and follow-through,
+shutter, screen direction and the relation of sound to the cut, see
+[directing motion](references/directing-a-look.md#directing-motion).
 
 A still can look convincing while neighboring frames drift in identity or
 geometry. A loop needs a coherent seam, not matching filenames or duration.
@@ -347,21 +319,30 @@ each shot in those terms: framing, subject, the principal action or
 relationship and its pace, setting, light, and the camera's movement or
 stillness.
 
-Watch the clip at its intended pace in its receiving context. If you cannot
-play it yourself, you have not watched it: stills and contact sheets hide
-stutter, flicker and rhythm. Measure what playback would show from the decoded
-file: jumps, duplicated or dropped frames, and frame-to-frame change where the
-image should hold still. Read its frames at their own timestamps, without rate
-conversion, and compare their count and timing with the source sequence,
-because extraction at a fixed rate can turn a dropped frame into a duplicate
-or add duplicates the file lacks. Look at consecutive frames around the
-fastest moments. Playback, frame measurements and human review are separate
-observations. Report who actually watched the clip and which timing checks were
-performed; under this inspection standard, keep motion uninspected until a
-person has watched it. Put a short playable clip before them as soon as one
-exists. A repair to
-one frame can create a new discontinuity. Choose regeneration or a bounded
-edit according to how much of the temporal relationship is wrong.
+Watch and listen at the intended pace. Use the actual moving picture and
+sound together where available. Notice what the viewer can follow through
+the join and where the sound places them. Distinguish what reached you:
+a reader may sample frames, drop channels or omit the track. Say what you
+saw and heard, together or separately, and what you could not assess.
+Stills can reveal drifting identity but miss a hitch or a change of rhythm.
+A waveform can't tell you whether the mix disguises a cut.
+
+Check the decoded file in the receiving player. Playing every frame on
+time establishes transport on that run, not the quality of the movement
+encoded in those frames. A muted run cannot test the mix or its sync
+in that player. Neither a model's inspection nor a player check establishes
+that a person watched or approved the film. Put
+a playable passage before them while it can change the work. Preserve
+any required human review or sign-off.
+
+To investigate a miss or when you cannot play the file, read decoded
+frames at their own timestamps. Check jumps, duplicates, gaps and changes
+where the picture should hold. Compare count and timing with the source:
+fixed-rate extraction can disguise a drop as a duplicate or add repeats.
+Look at consecutive frames around fast changes. Compare a suspect sound
+in the mix with its source at that event. A bounded repair can create a
+new discontinuity; check across both edges in context. If the timing of
+the whole action is wrong, revise the action rather than patching frames.
 
 ## Provenance and disclosure travel with the file
 
@@ -398,16 +379,12 @@ from a manifest, because relationships otherwise become hard to retain.
 Rejected candidates, contact sheets and intermediates stay out of runtime paths
 unless the product uses them.
 
-- [Directing a look](references/directing-a-look.md): open when writing the
-  direction for new imagery or motion, when concept takes look alike, or when
-  first results could belong to any brief. It works briefs from very different
-  worlds into decisions, pairs each likely default with the brief it suits,
-  and gives craft particulars of light, viewpoint, palette, surface and
-  movement.
-- [Direction study](references/direction-study.md): open when putting
-  directions before a person, or when takes differ only in colour. One
-  commission is shown as three different pictures beside one picture in three
-  grades, with a direction sheet for each.
+- [Directing a look](references/directing-a-look.md): choices of light,
+  viewpoint, palette, surface, type, motion and sound. For complete
+  examples see [worked directions](references/worked-directions.md).
+- [Direction study](references/direction-study.md): use when you want to
+  see the difference between competing picture ideas and competing grades.
+  One commission is shown both ways with a direction sheet for each.
 - [Production reasoning](references/workflow.md): open when briefing a set of
   assets, assigning references, deciding between crop, repair and a new source,
   or checking what each transformation can damage.
