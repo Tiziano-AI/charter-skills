@@ -81,9 +81,16 @@ confirm the effect before presenting it as settled.
 Client abort stops the corresponding browser operation; it is not proof that a
 server-side effect was canceled. The browser contract is described by
 [AbortController.abort](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort).
-For uncertain writes, use a status lookup for the original operation ID
-or idempotency key if the server provides one. Don't submit another write
-to find out whether the first one worked.
+After a lost reply, repeat a write that carries a key the server still honours,
+or a `PUT` of the same whole record that nobody has edited since.
+[Idempotent](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) means
+that repeating it alone adds nothing. It doesn't stop a delayed original from
+landing after a newer version, even when the repeat got a reply. Send a
+revision or [`If-Match`](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+so the server can refuse the older one. A 412 after a lost reply can mean your
+own first write landed: read the record before reporting a conflict. For a
+write that would take effect again, look up the original by its operation ID
+instead of sending another to find out whether the first one worked.
 Use [status design](../status-interface-design.md) to decide what a pending,
 lost or confirmed receipt lets the person do, independent of whether the
 starting page is still open.

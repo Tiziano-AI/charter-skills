@@ -100,12 +100,14 @@ A cancellation race illustrates the distinction:
   occurrence's readback rather than treating another click as harmless.
 
 A warning changes what a person knows, not which transitions the executor
-allows. Block resending while the outcome is unknown. Use
-`charter-workflow-recovery` to reconcile the effect. A transport's “retryable”
-flag alone cannot say whether the message went out. If a new attempt is
-permitted, name its scope: **Retry 3 failed uploads** is different from
-restarting all five. A missing account calls for account correction with the
-work preserved, not repeated attempts.
+allows. Where a repeat would take effect twice, block resending while the
+outcome is unknown and use `charter-workflow-recovery` to reconcile it. Where
+a repeat can't act twice or undo a later edit, just repeat it. A transport's
+“retryable” flag alone cannot say whether the message went out. If a new
+attempt is permitted, name
+its scope: **Retry 3 failed uploads** is different from restarting all five. A
+missing account calls for account correction with the work preserved, not
+repeated attempts.
 
 ## When several surfaces share one state
 

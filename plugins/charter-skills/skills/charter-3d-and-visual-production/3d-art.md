@@ -14,7 +14,7 @@ survive. For existing work, look at the actual scene at its ordinary viewing
 size before selecting a repair. A beautiful close-up can conceal a confused
 composition, unreadable mechanism or lifeless character in use.
 
-## Choose from the subject's world
+## Find the causes of a form
 
 For a new model or scene, look beyond the category to real examples and supplied
 content: how the thing is made, what it is used for, where and when it belongs,
@@ -32,20 +32,12 @@ in different places. A replica keeps its identifying relationships; an invented
 world chooses which making, spatial or performance rules it follows. Age and
 wear need evidence or an intended history, not an obligation to look realistic.
 
-An easy starting arrangement to mistake for a direction is the showroom:
-a studio sweep, the hero centred at eye level or in an elevated three-quarter
-view, a normal lens, a broad warm key with cool fill, uniformly clean materials
-and identical rounded edges. Before adding bloom, shallow focus, fog or grime
-to make it feel finished, ask what that arrangement lets the viewer see.
-A stable centred view and sweep help inspection or catalogue
-consistency; clean uniform finishes can be exactly right for an as-made
-product; warm/cool light can belong to a selected palette or contrasting
-sources; atmosphere is right where what it hides or separates is the subject.
-A place, encounter or performance needs its own reasons for borrowing that
-whole arrangement. The same applies to the automatic orbit or identical easing
-on every part: useful for inspection or coordinated machinery, not evidence
-that an action is chosen. Keep a default because it serves the idea, not
-because it escaped a decision.
+Every tool also starts somewhere: a studio sweep, the subject centred, a normal
+lens, a warm key with cool fill, clean uniform materials, one rounded edge
+repeated, an orbit, the same easing on every part. Each is right for some work.
+A stable centred view helps comparison, clean finishes suit an as-made product,
+an orbit suits inspection. Ask what the arrangement lets the viewer see, and
+keep it for that.
 
 When the look is open, test the choices with the most consequence before
 building the expensive parts. Show comparable directions to someone who
@@ -54,25 +46,21 @@ wants to choose. If they asked you to direct, choose. Use
 renders in the target renderer when its light or materials decide the look.
 Make each direction concrete enough to be wrong: the defining
 silhouette or interval, camera distance and height, field of view and crop,
-light/dark grouping, material family and the movement that matters. Would the
-same direction serve the same kind of commission for an unrelated subject? If
-so, find the choice that ignores what makes this subject particular. Where the
+light/dark grouping, material family and the movement that matters. Where the
 person, a brand or an established visual language already sets the look, work
-within it and put that question only to what it leaves free, such as a new
-prop's silhouette, role and wear; a catalogue may rightly hold camera and light
-constant. A local repair keeps the existing direction rather than reopening it.
+within it and direct what it leaves free, such as a new prop's silhouette or
+role; a catalogue may rightly hold camera and light constant. A local repair keeps the existing direction rather than reopening it.
 For a worked comparison of what two views reveal about the same model, see
 [worked scenes](references/worked-scenes.md).
 
 Test the chosen direction as an early fragment in the target renderer, at
-the actual viewing size, and put the same question to what is visible, not
-just to what the plan says. A concept settles a direction without proving its
+the actual viewing size, and judge what is visible, not what the plan says.
+A concept settles a direction without proving its
 realization. A representative fragment can settle the defining relationship;
 it cannot establish the quality of an unseen whole. For an animated piece that
-whole includes timing and camera movement, which need not wait for the look:
-put the complete sequence in motion with stand-in parts and a rough camera path
-while the direction is being chosen, then reframe the shots to the chosen
-direction and swap detail in as it lands.
+whole includes timing and camera movement, which need not wait for the look.
+Stand-in parts and a rough camera path can show the complete sequence moving
+while the direction is still being chosen.
 
 ## Direct the eye before adding detail
 
@@ -101,12 +89,11 @@ single-view construction. A mood reference does not bind every contour, and
 interactive work needs the relationship to survive its permitted views, not
 just match one picture.
 
-Give the scene a hierarchy of large forms, supporting forms and accents: the
-defining relationship at full strength, supporting forms exact without
-competing for the same emphasis. Proportion, silhouette, negative space and
-grouped light/dark areas establish the reading that texture elaborates. If
-every edge is bright and every surface is busy, attention has nowhere to
-settle. Repair an undistinguished primary shape in the model or composition
+A hierarchy of large forms, supporting forms and accents makes a scene quick
+to read. Proportion, silhouette, negative space and grouped light/dark areas
+establish the reading that texture elaborates. If every edge is bright and
+every surface is busy, attention has nowhere to settle, which suits a carnival
+and defeats a clue. Repair an undistinguished primary shape in the model or composition
 rather than covering it with scratches, bloom or expensive materials.
 Conversely, ornament can be the subject: its density and rhythm can carry the
 identity, with quieter intervals making that richness legible. A film can have

@@ -63,6 +63,12 @@ final class OrderStore {
 
     func order(_ id: Int?) -> Order? { orders.first { $0.id == id } }
 
+    /// What the button and the menu command do.
+    func toggleReady(_ id: Int, undoManager: UndoManager?) {
+        guard let order = order(id) else { return }
+        setReady(!order.isReady, for: id, undoManager: undoManager)
+    }
+
     /// Sets readiness and registers the reverse change. Undo and Redo keep
     /// the name of the command that made the change, as in Undo Mark as Ready.
     func setReady(_ ready: Bool, for id: Int, undoManager: UndoManager?, actionName: String? = nil) {
@@ -80,7 +86,8 @@ final class OrderStore {
 @MainActor @Observable
 final class CounterNavigation {
     var selection: Int?
-    var path: [Int] = []
+    /// A compact row pushes its order here; the ticket it opens is the selection.
+    var path: [Int] = [] { didSet { if let shown = path.last { selection = shown } } }
 
     func select(_ id: Int?, compact: Bool) {
         selection = id

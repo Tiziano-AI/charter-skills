@@ -4,7 +4,7 @@ description: Ship a release to the consumer that should run it, or find why a co
   change has no effect. Trace the selected build or effective setting in the actual
   app, service, command or request. Diagnosing selection does not require a deploy.
 metadata:
-  content_version: charter-release-and-configuration-diagnosis@2026.12.13.0
+  content_version: charter-release-and-configuration-diagnosis@2026.12.22.0
 ---
 # Charter · Release Engineering & Configuration Diagnosis
 
@@ -63,9 +63,19 @@ the readers and writers that cannot move together. If an old worker or
 rollback binary cannot read what the new writer emits, take that fact to
 `charter-codebase-analysis-and-change` for a compatible transition. Where
 all consumers move together and state is disposable, an old path need not
-survive. If a rollout fails, limit exposure within the release mandate;
-reverse it only if the previous version still works with today's state and
-clients and does not reopen the defect that made it unsafe.
+survive.
+
+If a rollout is hurting people, stop the harm first with the fastest safe
+move the release mandate allows. When only code changed and the previous
+release still fits, that move is going back: do it now and explain the bug
+afterwards. General unease about the old version is no reason to wait. The
+harm is certain, and a rollback that doesn't help tells you to look elsewhere.
+A specific danger is a reason, even before you know the answer: the release
+changed how data is stored and nobody knows whether the old version can read
+it, or going back could repeat an effect, break clients that have moved or
+reopen a hole. Then contain the failing path now, by flag or by taking it out
+of service, and settle that question before reversing. If nothing can contain
+it, weigh the two harms with whoever owns the risk.
 
 A missing deployment acknowledgement is not a reason to deploy again.
 Give `charter-workflow-recovery` the operation and target identities to

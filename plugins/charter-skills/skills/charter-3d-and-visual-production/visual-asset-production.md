@@ -82,55 +82,55 @@ The most detailed candidate may be the weakest at the actual display size.
 
 ## Choose the medium and manner before the picture
 
-The role and the subject choose the medium before any picture is made; a later
-prompt works inside that choice and cannot undo it. Use a capture where the
-viewer must trust that the thing exists as shown: a product, a place, a person,
-a screen, the damage in an insurance claim. Presented as real, a generated
-photograph of a real product or place claims a fidelity it cannot have and can
-become the kind of deepfake the disclosure section describes. Use a diagram
-where the point is a mechanism or a sequence, type alone where the words are
-the image, and illustration or generated imagery where invention is the point.
-When the result depends on exact structure or continued editability, construct
-that structure in an editable source; generated imagery can be a component of
-it.
+The medium is part of the idea, and a later prompt can't undo it. One limit
+is not a matter of taste. Where the viewer must trust that the thing exists as
+shown (a product, a place, a person, a screen, the damage in an insurance
+claim), use a capture. Presented as real, a generated photograph of it
+claims a fidelity it cannot have and can become the kind of deepfake the
+disclosure section describes.
 
-Within a medium the manner is a decision of its own, chosen by the behaviour
-that carries the subject: the economical marks and gaps of ink, the cuts and
-jumps of scale of collage, the few flat colours and carved edge of a linocut,
-the credible moment of a photograph. A paper texture over an unchanged render
-wears a manner's costume without its behaviour. Left unnamed, the manner is one
-more open choice, and a polished, semi-photographic render is a likely answer
-to it. A brand, series or family that already has a manner keeps it.
+Elsewhere, each medium gives something for nothing and makes something else
+hard. A diagram gives a mechanism or a sequence. Type gives the words
+themselves. Drawing leaves out whatever you don't draw. A photograph brings
+the accidents of a real moment. Crossing them can be the idea, as in a drawn
+documentary or a photographed joke. When the result depends on exact structure
+or continued editability, construct that structure in an editable source;
+generated imagery can be a component of it.
+
+Within a medium the manner is a decision of its own, and it shows in behaviour:
+the economical marks and gaps of ink, the cuts and jumps of scale of collage,
+the few flat colours and carved edge of a linocut, the stretch and snap of a
+cartoon, the credible moment of a photograph. A paper texture over an unchanged
+render wears a manner's costume without its behaviour. Left unnamed, the manner
+is one more open choice, and a polished, semi-photographic render is a likely
+answer to it. A brand, series or family that already has a manner keeps it.
 
 ## Where a look comes from
 
 An image can name its subject without saying anything particular about it.
-Decide what the viewer should take away, such as a promise, a tension, a scale
-or a use, then choose the moment, viewpoint and light that make it
-unmistakable. A specimen plate, a catalogue cutout or a parts diagram is the
+Decide what the viewer should take away, such as a promise, a tension, a scale,
+a use or a doubt, then choose the moment, viewpoint and light that carry it. A specimen plate, a catalogue cutout or a parts diagram is the
 case where naming is the job: there the defining features, shown evenly and
 exactly, are the idea.
 
-Distinctive choices come from the subject's own world rather than its
-category: the materials it is made of, the place and hour where it happens,
-the tools, garments, signs and gestures of its people, and the pictures its
-own field already makes. Find them in actual material, looked at before it is
-borrowed from, so that what was seen stays distinct from what was assumed
-about a place or its people. A working convention may embody considerable
-knowledge. Two records meant to be compared may need exactly the same
-light, scale and viewpoint. A category's stock sign can be the clearest
-choice at icon size, but says little in an editorial picture about one
-particular relationship. For [worked briefs](references/worked-directions.md)
-compare what changes when the picture is evidence, an invitation or a sign.
+One source of particular choices is the subject's own world: what it is made
+of, where and when it happens, the tools and gestures of its people, the
+pictures its field already makes. Look at actual material before borrowing
+from it, so that what was seen stays distinct from what was assumed about a
+place or its people. Others are just as good: a world the subject has never
+met, the behaviour of the medium, a rule you invent, a joke, your own way of
+drawing. A category's habits are the weakest source, because they already fit
+everyone in it. That is also their use. A stock sign can be the clearest
+choice at icon size, and two records meant to be compared may need exactly the
+same light, scale and viewpoint.
 
 Turn adjectives into something visible before they reach a prompt. Premium,
 cosy, clean, cinematic and real each leave the look open, because many looks
-satisfy them. Name the light by its source, direction and hour (low winter sun
-through a shop window, a sodium street lamp, overcast noon); the palette by the
-matter it comes from (oxidised copper, kraft paper, a uniform's particular
-blue); the camera by where it stands and how far away; the material by name
-and by its wear. An adjective that will not turn into something visible is not
-yet a direction.
+satisfy them. Say what is in the frame, where we stand, what the light does,
+which colours meet, how an edge or a movement behaves. In a real place that
+may be low winter sun through a shop window; in a cartoon, one flat yellow and
+a shadow that arrives late. An adjective that will not turn into something
+visible is not yet a direction.
 
 To draw the eye to one gesture, try grouping the large light and dark
 shapes and reserving the sharpest contrast for its edge. Where attention
@@ -145,45 +145,34 @@ viewpoint, palette, surface, movement and sound carry the work.
 
 ## Recognise what an open choice returns
 
-A generator can fill gaps the same way for unrelated briefs. Look for a
-pattern in the results, not just in the request. Shallow focus could be
-isolating the expression you need or obscuring the place that gives it
-meaning. A polished finish can be a convincing account of a new surface
-or a loss of the very roughness you chose. The [defaults table](references/recognising-defaults.md)
-pairs other likely choices with the work they displace and the work they
-suit. These are possibilities, not a measured ranking.
-
-Unstated place and unstated writing are open choices too: some generators fill
-them with signage in a guessed local language and with made-up names, dates, or
-schedules, which a viewer can read as fact. Where place or wording matters, say
-where the scene is, and either quote the only short lettering the picture
-should carry or describe the surfaces as they should appear — plain shutters, a
-bare wall, an unmarked awning — leaving exclusion controls to add a no-text
-constraint where supported.
-
-Whoever writes the direction has defaults too: adjectives where decisions
-belong, quality words such as "highly detailed" or "stunning" that decide
-nothing, and a careful description of the subject that leaves viewpoint,
-moment and light to the generator. Describe what should be there before what
-to leave out: "an empty, deserted street" says what the frame holds, where "no
-cars" leaves the generator to fill the street with something else. Where the
-selected capability has its own exclusion or negative controls, they add a
-constraint and do not replace the description.
-
-When the look is open, ask of the plan, and again of the first results,
-whether the same picture would have come back for a neighbouring brief:
-another city's festival, a rival's product, the same subject for another
-audience. If it would, and the job needs the difference, the direction left a
-decisive choice open; change that choice rather than the adjectives, and
-generate again. Sameness is right where the job asks for it: a shared brand, a
-convention the viewer relies on or the neutrality of a record should recur
-across briefs, and a local repair keeps the direction already selected. When
-it is unclear what the generator brings by itself, a generation from the bare
-subject gives a comparison; one sample suggests rather than proves which
-choices were undirected, since a chosen answer can coincide with it. Some
+A generator fills whatever the direction leaves open, often the same way for
+unrelated briefs, and the habits change with each model. Look for the pattern
+in the results, not in a list. Shallow focus could be isolating the expression
+you need or obscuring the place that gives it meaning. A polished finish can
+be a convincing account of a new surface or a loss of the very roughness you
+asked for. When an extra image is worth making, one from the bare subject shows
+what the generator brings by itself; a single sample suggests rather than
+proves it. Some
 capabilities rewrite the prompt before drawing and return the version they
-used; where one does, compare it with the direction, because words added there
-change the picture before it is drawn.
+used; words added there change the picture before it is drawn.
+
+A usual answer is wrong only when it wasn't chosen. Sameness is right where
+the job asks for it: a shared brand, a convention the viewer relies on, the
+neutrality of a record. If the job needed a difference and it didn't arrive,
+change the choice that was left open rather than the adjectives.
+
+Some gaps are read as fact. Unstated place and unstated writing can come back
+as signage in a guessed local language, made-up names, dates or schedules, and
+an unfamiliar word as a familiar fantasy. Where they matter, say where the
+scene is, describe the unfamiliar thing by its material, size and use, and
+either quote the only short lettering the picture should carry or describe the
+surfaces as they should appear: plain shutters, a bare wall, an unmarked awning.
+
+Describe what should be there before what to leave out: "an empty, deserted
+street" says what the frame holds, where "no cars" leaves the generator to
+fill the street with something else. Where the selected capability has its own
+exclusion or negative controls, they add a constraint and do not replace the
+description.
 
 ## Compose in the delivery frame
 
@@ -291,18 +280,26 @@ Correct dimensions reveal none of these.
 
 ## Motion is composition through time
 
-Direct a shot before generating or animating it. Decide what the viewer should
-understand by its end; the principal action or relationship that carries it;
-how that moves, in its path, timing and spacing; at what pace against the
-length of the shot; and what holds still or moves in support so that it reads.
+Before generating or animating a shot, know what you want from it: what the
+viewer should understand, feel or be unsure of by its end, and what carries
+that. Then its path, timing and spacing, its pace against the length of the
+shot, and what holds still can all be tried against something.
 A hold can set up an expectation or drain the energy from a move. Try
 the same action at different points in the shot to see which. A moving
 camera can reveal relationships a fixed view hides; when the frame moves
 with the action it can also cancel the movement you mean to show. Drift
 that would compete with a gesture can be the whole attraction of an
 ambient loop. For timing and spacing, anticipation and follow-through,
-shutter, screen direction and the relation of sound to the cut, see
+shutter, screen direction, cuts and the relation of sound to them, see
 [directing motion](references/directing-a-look.md#directing-motion).
+
+One picture records one side of a thing, under one light. It holds nothing
+about what is behind or beside it. Bend it to turn a head or reach an arm and
+the marks already there stretch, while the gap it opens has to be filled from
+somewhere: another drawing, a model, footage, a generated take. Where the bend
+is the effect, as in cut paper, an elastic portrait or a chosen smear, nothing
+is missing. Play the hardest two seconds at full size and speed before
+building on them.
 
 A still can look convincing while neighboring frames drift in identity or
 geometry. A loop needs a coherent seam, not matching filenames or duration.
@@ -322,7 +319,10 @@ stillness.
 Watch and listen at the intended pace. Use the actual moving picture and
 sound together where available. Notice what the viewer can follow through
 the join and where the sound places them. Distinguish what reached you:
-a reader may sample frames, drop channels or omit the track. Say what you
+a reader may sample frames, drop channels or omit the track. About one frame
+a second shows the pictures, not the movement. Play the passage at its full
+rate and real speed if you can, or step through consecutive frames to find
+smears and pops; ask for them only when you can't get them. Say what you
 saw and heard, together or separately, and what you could not assess.
 Stills can reveal drifting identity but miss a hitch or a change of rhythm.
 A waveform can't tell you whether the mix disguises a cut.
@@ -380,8 +380,7 @@ Rejected candidates, contact sheets and intermediates stay out of runtime paths
 unless the product uses them.
 
 - [Directing a look](references/directing-a-look.md): choices of light,
-  viewpoint, palette, surface, type, motion and sound. For complete
-  examples see [worked directions](references/worked-directions.md).
+  viewpoint, palette, surface, type, motion, cuts and sound.
 - [Direction study](references/direction-study.md): use when you want to
   see the difference between competing picture ideas and competing grades.
   One commission is shown both ways with a direction sheet for each.

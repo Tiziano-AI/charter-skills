@@ -44,7 +44,7 @@ The same labor rate applies to founders: unpaid work still consumes capacity.
 
 B contributes much more per retained customer, but customer count is not the
 scarce unit if the founder must sell, implement and support every account.
-Implementation alone uses thirty times A's labor per customer. Conversely,
+Implementation alone takes thirty times A's onboarding labor per customer. Conversely,
 A's first acquisition cost does not automatically hold for the next ten
 customers: partner reach, referral incentives and lead quality constrain it.
 

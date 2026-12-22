@@ -4,7 +4,7 @@ description: Recover one interrupted job, batch or external operation without du
   a send, charge or other uncertain effect. Reconcile by operation identity, not a
   lost connection; a healthy running job needs no recovery.
 metadata:
-  content_version: charter-workflow-recovery@2026.11.20.0
+  content_version: charter-workflow-recovery@2026.12.22.0
 ---
 # Charter · Interrupted Workflow Recovery
 

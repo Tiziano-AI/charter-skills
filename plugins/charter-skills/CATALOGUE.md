@@ -10,7 +10,7 @@ Work Discovery's [seven guides](skills/charter-work-discovery/references/catalog
 
 ### [3D Art & Visual Production](skills/charter-3d-and-visual-production/SKILL.md)
 
-`charter-3d-and-visual-production` — Build or repair a 3D model or scene, produce an image or texture, or finish a still or film for its placement. Includes art direction, animation, render cost, crops, transparent assets, and playback. Not engine setup, gameplay rules, or designing the interface around the art.
+`charter-3d-and-visual-production` — Build or repair a 3D model or scene, produce an image or texture, or make and finish a still or film for its placement. Includes art direction, animation, cuts, render cost, crops, transparent assets, and playback. Not engine setup, gameplay rules, or designing the interface around the art.
 
 ### [Adaptive Communication](skills/charter-adaptive-communication/SKILL.md)
 

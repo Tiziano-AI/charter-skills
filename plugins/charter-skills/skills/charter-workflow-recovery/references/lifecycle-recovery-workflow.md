@@ -100,7 +100,9 @@ reservation, lock, lease, or late-event path is reconciled.
 ### Resume
 
 Use when the same occurrence supports a durable checkpoint and remaining units are identifiable.
-Resume from the first uncommitted unit, not merely the last log line.
+Compare the original set with the effects that actually happened, then resume only the confirmed
+gaps that are still due. The last log line is not a boundary: with parallel workers, some later
+units may already be done and an earlier one missing.
 
 ### Retry
 
@@ -111,7 +113,9 @@ eligible.
 ### Restart from a verified boundary
 
 Create a new occurrence when the old one cannot resume but completed effects can be excluded,
-adopted, or safely repeated. Bind the new input set to the current source state.
+adopted, or safely repeated. When somebody approved a particular set, keep it; if the source has
+changed since, say so, because running today's input instead is a new decision. When the mandate is
+to process whatever is current, read the live input.
 
 ### Adopt output
 

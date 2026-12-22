@@ -5,7 +5,7 @@ description: Choose whom a product should serve, design how its inputs become us
   the market bet, substantive work or user journey is open, not for routine implementation
   of a settled design.
 metadata:
-  content_version: charter-product-strategy-and-design@2026.12.12.0
+  content_version: charter-product-strategy-and-design@2026.12.22.0
 ---
 # Charter · Product Strategy & Design
 

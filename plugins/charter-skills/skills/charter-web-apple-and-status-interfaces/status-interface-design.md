@@ -74,11 +74,26 @@ condition clears. A generic "Repair" button is not useful if it opens unrelated
 diagnostics instead of the correction needed here.
 
 Cancel requested, work stopped and effects retained are different states.
-Completion may win a cancellation race. If the result of a send is unknown,
-keep that attempt visible and Retry unavailable. A duplicate warning cannot
-authorize another send. When retry is allowed, name what it repeats. A copy
-rewrite cannot repair an ambiguous mutation protocol or a wrong configuration
-reader.
+Completion may win a cancellation race.
+
+When a result is unknown, keep the attempt visible and ask what a repeat would
+do. If it can neither add a consequence nor overwrite a later edit, repeat it
+automatically: a lost reply shouldn't leave someone stuck. Setting the same
+whole record qualifies while nobody has changed it since. So does a request
+with an operation key the server still honours.
+
+A correction made meanwhile needs more. The first request can still be
+travelling after its repeat succeeds, and then land on top of the correction.
+Have the server refuse an older revision wherever two writes can race. If it
+can't, keep the correction on the device, compare it with the stored record
+before calling it saved, and don't promise that it will stay last.
+
+If a repeat has its own consequence, such as a message or a payment, check what
+happened to the first; a warning about duplicates doesn't make a second one
+safe. If nobody can find out, say what a repeat would do and let the person who
+bears it decide. When retry is offered, name what it repeats.
+A copy rewrite cannot repair an ambiguous mutation protocol or a wrong
+configuration reader.
 
 ## Status reaches people who cannot see it change
 

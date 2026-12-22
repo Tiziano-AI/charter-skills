@@ -95,13 +95,17 @@ environments that uv run or uvx can recreate. Never bypass locks with
 
 ### Homebrew
 
-With no active brew process, preview with `brew cleanup -n`. A full cleanup
-can remove installed kegs that `pyvenv.cfg` or linked binaries still name.
-Keep kegs out of a download cleanup. For a downloads-only pass, match the
-specific archives under `$(brew --cache)/downloads` to intact Cellar or
-Caskroom receipts and establish that each is redownloadable. Keep unmatched
-or uncertain archives. Use [guarded removal](#safe-filesystem-removal)
-only for the verified download files.
+With no active brew process, preview with `brew cleanup -n`. A full
+cleanup can remove installed kegs that `pyvenv.cfg` or linked binaries
+still name. Keep kegs out of a download cleanup. For a downloads-only
+pass, find candidates under `$(brew --cache)/downloads` in two ways: the
+preview lists them, or an intact Cellar or Caskroom receipt matches them.
+Neither settles it. The preview also lists downloads that are merely older
+than 120 days, and it skips the unreferenced ones a real cleanup would
+delete. For each candidate resolve the exact archive, establish that it can
+be downloaded again, and rule out anyone who would need it offline or on
+demand. Keep what stays uncertain. Use [guarded
+removal](#safe-filesystem-removal) only for the verified download files.
 
 ### Other tool caches
 
@@ -196,18 +200,22 @@ to the verified builder:
 
 ## Orphaned scratch
 
-For old scratch discovered in a cleanup, require **all** of the following
+For scratch discovered in a cleanup, require **all** of the following
 before [direct removal](#safe-filesystem-removal):
 
-- The directory belongs to the current user, with positive evidence of
-  a finished test runner, headless browser or ephemeral sandbox. A generic
-  name under `/private/tmp` proves nothing. Leave system and launchd
-  sockets, other users' entries and unknown creators alone.
-- The newest `ctime` **anywhere in the tree** is older than 24 hours.
-  Archives and preserved copies can carry old `mtime` values into a
-  freshly created tree.
-- The creator is no longer running, the fresh handle check is clear and
-  no session or subsequent work still needs the contents.
+- The directory belongs to the current user and you have identified what
+  made it, such as a test runner, a headless browser, a sandbox or a render.
+  A generic name under `/private/tmp` proves nothing. Leave system and
+  launchd sockets, other users' entries and unknown creators alone.
+- That job is over, the fresh handle check is clear and no session or
+  later work needs the contents. After a crash, that includes whatever
+  would be used to resume or explain it.
+- You have direct evidence that it ended, such as its exit, crash report or
+  closed session. If your evidence is only indirect, the newest `ctime`
+  **anywhere in the tree** must also be older than 24 hours. A missing
+  process is indirect: a paused job may come back. Age never replaces
+  knowing the creator. Use `ctime` because archives and preserved copies can
+  carry old `mtime` values into a freshly created tree.
 
 ## Idle project outputs
 

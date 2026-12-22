@@ -55,6 +55,18 @@ import SwiftUI
         navigation.path = []
         settle(window)
         check(navigation.selection == 213, "leaving the ticket keeps the selection")
+        navigation.path = [214]
+        settle(window)
+        check(navigation.selection == 214, "tapping a compact row selects the order it opens")
+        let before = store.orders.map(\.isReady)
+        StatusCommand(store: store, navigation: navigation, compact: true, undoManager: undo)?.perform()
+        let changed = zip(store.orders, before).filter { $0.isReady != $1 }.map(\.0.id)
+        check(changed == [214], "the menu command changes the ticket on screen and no other")
+        undo?.undo()
+        navigation.path = []
+        settle(window)
+        check(StatusCommand(store: store, navigation: navigation, compact: true, undoManager: undo) == nil,
+              "back at the list, with no ticket on screen, the command is unavailable")
         navigation.select(215, compact: true)
         check(navigation.path == [215], "a compact row opens its ticket")
         window.setContentSize(NSSize(width: 1000, height: 700))

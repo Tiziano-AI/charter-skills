@@ -44,9 +44,10 @@ An optional progress event may be safely skipped; an unfamiliar required data
 operation followed by a known terminal event would instead produce silent loss.
 Follow the contract's must-understand, rejection or version-negotiation rule
 where ignoring is not permitted. Recognize termination only from defined
-terminal events, never from an unknown type. An error event that arrives after
-partial output ends the attempt as failed, and the retained partial output
-keeps its own label rather than becoming the result.
+terminal events, never from an unknown type. Check whether the protocol makes
+an error event terminal; some report recoverable errors in the stream. A
+terminal error after partial output ends the attempt as failed, and the
+retained partial output keeps its own label rather than becoming the result.
 
 ## Partial output is an algebra, not just text
 

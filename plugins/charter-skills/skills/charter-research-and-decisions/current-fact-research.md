@@ -88,12 +88,13 @@ figures doesn't resolve the disagreement.
 ## Lead with the verified answer
 
 Give the answer first, in the form the person will use: the recommendation,
-the figure, the draft ready to paste. Then show the few claims that carry it,
-each with its direct support linked near the claim, and any step from evidence
-to inference or recommendation. Attach a caveat only where it changes how the
-answer is used, next to the claim it limits; an unverified detail that would
-not change the use needs no sentence, and contrary evidence earns space only
-when it changes the conclusion or its scope. In a draft that someone else will
+the figure, the draft ready to paste. Then show the few claims that carry
+it, each with its direct support linked near the claim, and any step from
+evidence to inference or recommendation. Attach a caveat only where it
+changes how the answer is used, next to the claim it limits; an unverified
+detail that would not change the use needs no sentence. Serious evidence
+against your conclusion does, even when it didn't change your mind: name it
+and say why, so the reader can disagree. In a draft that someone else will
 send, put author-side confirmation requests above the draft. Keep any
 qualification the recipient needs to understand or act on a claim in the
 draft itself; readiness to paste does not make an unresolved claim certain.

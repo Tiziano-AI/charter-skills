@@ -83,10 +83,13 @@ carries the provider-independent method. When a product must run on several
 models or routes, try the prompt on each admitted route and prefer text that
 states intent and constraints plainly over devices that work on one model.
 To move a working prompt to a new model, carry the same intent over and apply
-the provider's guidance for that model. When you can run the new model, run
-the old prompt unchanged on a few real inputs first and change only what it
-gets wrong, one change at a time where you need to know which change did it;
-when you cannot, deliver the adapted prompt and name the inputs to try first.
+the provider's guidance for that model. When you can run the new model, try the
+old prompt beside a version cut back to intent, limits and output format, on
+the same real inputs. Keep every real obligation in both. A rule written around
+a weaker model's habits can flatten a correct answer, which looking for
+mistakes won't show, or it can still prevent a mistake. Check for both. Put
+rules back one at a time where you need to know which one helped. When you
+cannot run it, deliver the adapted prompt and name the inputs to try first.
 
 ## Choosing between candidates
 

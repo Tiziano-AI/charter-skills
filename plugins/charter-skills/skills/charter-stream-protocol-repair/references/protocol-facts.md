@@ -30,17 +30,27 @@ Source: WHATWG HTML Living Standard, section 9.2 "Server-sent events"
   same URL after the reconnection delay, and if that endpoint starts work, the
   operation runs again. The client should close on the terminal event, and the
   server can answer a reconnect for finished work with 204.
-- **Resume.** An `id:` field sets the last event ID, which persists across later
-  events that carry no `id`; an empty `id:` clears it. On reconnect a nonempty
-  last event ID is sent as the `Last-Event-ID` request header. The server has to
-  map that value to a resume point; the header by itself replays nothing.
+- **Resume.** In EventSource an `id:` field takes effect at the blank line that
+  ends its event, so a stream cut in the middle of an event doesn't move the
+  resume point. Another parser may differ (see `fetch-event-source` below). The
+  last event ID persists across later events that carry no `id`; an empty `id:`
+  clears it. On reconnect a nonempty last event ID is sent as the
+  `Last-Event-ID` request header. The server has to map that value to a resume
+  point; the header by itself replays nothing.
 - **Retry.** A `retry:` field consisting only of ASCII digits sets the
   reconnection delay in milliseconds; any other value is ignored. The initial
   delay is implementation-defined.
 - **EventSource is GET-only.** Its constructor takes a URL and a credentials
   flag, with no method or body. Streams opened by POST, as most LLM APIs are,
-  are read with `fetch` and a stream parser: there is no automatic reconnect,
-  and the parser may or may not follow the rules above.
+  are read with `fetch` and a stream parser, which may or may not follow the
+  rules above. `fetch` itself never reconnects, but a library around it can.
+  [`fetch-event-source`](https://github.com/Azure/fetch-event-source) retries
+  after an error by default. Unless `openWhenHidden` is set, it also closes the
+  stream when the tab is hidden and sends the request again when it returns.
+  Unless the server removes duplicates, reopening a POST that starts work can
+  start it twice. It also [stores an `id:`](https://github.com/Azure/fetch-event-source/blob/main/src/parse.ts)
+  for the next request as soon as it reads the line, before the event is
+  complete, so a cut there can skip that event on resume.
 
 ## WebSocket
 
@@ -126,9 +136,10 @@ and the adopted SDK's event dispatch before relying on a particular mapping.
   `index`, to be parsed after that block's `content_block_stop`; OpenAI sends
   `response.function_call_arguments.delta` for an `output_index` and `item_id`,
   with the complete string in `response.function_call_arguments.done`. The
-  fragments are not valid JSON on their own. Accumulate per index, since
-  one response can carry several calls, and parse at the block's end; a partial-JSON
-  parser is for display, not for acting on the arguments.
+  fragments are not valid JSON on their own. Accumulate per index, since one
+  response can carry several calls, and parse at the block's end. A partial-JSON
+  parser is for display or local preparation. Invoke the tool only with
+  complete, validated arguments.
 - **Cumulative fields.** Anthropic's `usage` counts in `message_delta` are
   cumulative: replace the running value rather than adding to it.
 - **Resumption belongs to an operation mode.** For synchronous OpenAI Responses
@@ -185,4 +196,4 @@ Python's `pty.fork`.
 - **Hangup.** The last close of the master sends SIGHUP to the controlling
   process of the child's session. A child that ignores SIGHUP, or processes it
   moved to another process group or session, keep running; closing the PTY is
-  not a reliable cancellation: signal each process group involved and reap it.
+  not a reliable cancellation: signal each process group you started and reap it.

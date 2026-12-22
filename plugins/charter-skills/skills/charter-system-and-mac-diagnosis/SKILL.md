@@ -5,7 +5,7 @@ description: Diagnose an unexplained slowdown, recurring system failure, or hot,
   process or loaded model before a restart erases the evidence. Not disk cleanup or
   profiling an already localized code path.
 metadata:
-  content_version: charter-system-and-mac-diagnosis@2026.12.12.0
+  content_version: charter-system-and-mac-diagnosis@2026.12.22.0
 ---
 # Charter · System Failures & Mac Resource Diagnosis
 

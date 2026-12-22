@@ -1,6 +1,9 @@
 # Visual Quality Rubric
 
-Use this to select, repair, or reject visual assets in their intended product context.
+Use this to select, repair, or reject visual assets in their intended product context. It finds
+faults; it can't tell you whether an idea is good. A deliberate effect can break a convention
+listed here. It can't break a requirement of the brief or of the place the work is going, such as a
+required disclosure.
 
 When many candidates compete, turn the brief into yes-or-no checks before judging taste: one
 subject, the named action, no logo, the exact wording, the safe area clear. Ask a dependent
@@ -64,14 +67,14 @@ marketing decoration.
 
 ## Motion
 
-- The principal action or relationship reads at the intended pace, and what holds still or moves
-  in support lets it read.
-- Camera movement has a reason in the action or a reveal; screen direction holds across cuts
-  unless a reversal is intended.
-- Movement has coherent timing, continuity, weight, easing, and camera behavior.
+- What the viewer should catch can be caught at the intended pace, and what should slip past does.
+- The camera, moving or still, does what was meant to attention, distance or expectation. A change
+  of screen direction across a cut was chosen.
+- Timing, weight, easing and continuity belong to the thing that moves and the manner chosen.
 - Loops do not pop, drift, or duplicate frames unless intentional.
-- Subject identity and geometry remain stable across frames.
-- Captions, audio, speech, and visual events remain synchronized.
+- Whatever the work needs to stay the same does, such as identity, geometry or scale. A
+  transformation or a line that boils on purpose is not drift.
+- Captions match speech. Sounds and visual events meet, or miss, where the work chose.
 - Poster frames represent the asset honestly and crop well.
 
 ## Decision

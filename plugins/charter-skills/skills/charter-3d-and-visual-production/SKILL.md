@@ -1,11 +1,11 @@
 ---
 name: charter-3d-and-visual-production
 description: Build or repair a 3D model or scene, produce an image or texture, or
-  finish a still or film for its placement. Includes art direction, animation, render
-  cost, crops, transparent assets, and playback. Not engine setup, gameplay rules,
-  or designing the interface around the art.
+  make and finish a still or film for its placement. Includes art direction, animation,
+  cuts, render cost, crops, transparent assets, and playback. Not engine setup, gameplay
+  rules, or designing the interface around the art.
 metadata:
-  content_version: charter-3d-and-visual-production@2026.12.16.0
+  content_version: charter-3d-and-visual-production@2026.12.22.0
 ---
 # Charter · 3D Art & Visual Production
 
@@ -13,6 +13,10 @@ Look at the material at the distance, size and speed at which it will be
 seen. What must the viewer be able to discover by moving, what must read in
 a single frame, and what must unfold over time? Build the part that carries
 that relationship.
+
+None of the pages below is a step, and an idea doesn't need them. Open one
+when the work raises its question. They explain how things look, move and
+sound to a viewer, so you can use an effect, or break it, on purpose.
 
 **An open direction.** Start with what you notice in the subject, the
 brief or the medium. Use [directing a look](references/directing-a-look.md)
@@ -27,10 +31,8 @@ keeps the settled direction.
 **A result that could belong to any brief.** Was the decisive relationship
 missing in the plan or lost on the way to the viewer? Use
 [scene diagnosis](references/art-direction-and-diagnosis.md) to isolate the
-cause or the [defaults table](references/recognising-defaults.md) to
-recognise choices a generator may have filled in. A concept can settle a
-direction; a fragment in the target renderer shows whether it survives
-construction.
+cause. A concept can settle a direction; a fragment in the target renderer
+shows whether it survives construction.
 
 **A model or scene.** Before choosing mesh, material, rig or camera, read the
 [scene craft chapter](3d-art.md). Work from how the subject is made, moves or
@@ -78,18 +80,27 @@ When imagery will be published or reused, consult [provenance and labelling](ref
 before choosing the source and check what rights, disclosures and credentials
 travel with the delivered file.
 
-**A film or a rendered still.** If light, material or movement is made in a
-scene, use [rendered stills and films](references/rendered-stills-and-films.md)
-before the first render in the final type of process. For motion, stage the
-action with stand-ins: what leads, what holds, what follows, and from where
-can the viewer see or hear the change? Carry a short, difficult span through
-render, master, grade and encode before committing to the long render. Keep
-a scene-linear floating-point master when the grade still needs its range.
-For a supplied film that only needs a new delivery, start instead at its
-master. [Watch and listen](visual-asset-production.md#motion-is-composition-through-time)
-to the decoded work at its intended pace. Check the receiving player too.
-Frame measurements can locate a jump; successful playback by a device
-doesn't tell you what anyone saw or heard.
+**A film.** Some doubts need the whole and some need one shot. Stills and grey
+shapes cut to the real length show the order, the pace and whether anyone
+already knows the ending. They can't show a performance, a texture or the
+frame a joke turns on; a finished second can. Start with the doubt that could
+change the film. [Directing motion](references/directing-a-look.md#directing-motion)
+says what a gesture, a camera move and [a cut](references/directing-a-look.md#what-a-cut-changes)
+each do to a viewer.
+
+**It looks fake, and more detail doesn't help.** Ask what light does inside
+the material, what pushes the movement, how big the thing is and what changes
+where it touches something else. [Light and motion](references/light-motion-and-runtime.md)
+gives the reasons.
+
+**A render, still or moving.** Read
+[rendered stills and films](references/rendered-stills-and-films.md) before the
+first render in the final type of process. Carry a short, difficult span
+through render, master, grade and encode before the long one. Keep a
+scene-linear floating-point master while the grade still needs its range.
+For a supplied film that only needs a new delivery, start at its master.
+[Watch and listen](visual-asset-production.md#motion-is-composition-through-time)
+to the decoded work at its intended pace, and in the receiving player.
 
 For generated takes, edits or finished media, consult the selected
 generator's operating guide before calling it; supported source controls,

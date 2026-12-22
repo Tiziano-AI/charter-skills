@@ -68,7 +68,7 @@ with the larger text on.
   live".
 
 Commands: **Order → Mark as Ready / Mark as Preparing** (Command-R) for the
-selected order in the focused window, **Edit → Undo** and **Redo** with the
+ticket on screen in the focused window, **Edit → Undo** and **Redo** with the
 command's name, **View → Larger Text** for a 150 percent content scale, and
 **File → New Pickup Counter Window**. Larger Text is this app's own scale; the
 Mac has no Dynamic Type.

@@ -64,6 +64,27 @@ not physical transmission, and physically richer optics are not automatically
 worth their cost or free of sorting and sampling artifacts. Keep the effects
 that define the subject and name a consequential approximation when judging it.
 
+### Follow the light inside
+
+Metal turns light back at its surface. Most other things let some of it in,
+and three questions decide what comes out:
+
+- **How far does it get before it hits something?** Set that against the
+  thickness. Milk is see-through as a film on the glass and solid white in it.
+  A hand looks solid until a lamp behind it makes the fingers glow.
+- **How much is left after each hit?** If nearly all, the light wanders, comes
+  out somewhere else and fills the shadows from within: snow, marble, wax,
+  paper, cloud. If little, it dies close to where it entered: ink, coal, soot.
+- **Which way does it carry on?** Fine drops, dust and hair pass much of it
+  forward, so they are brightest with the light behind them.
+
+Give such a material only a surface and it reads as plaster or plastic, and
+more surface detail makes a more detailed plastic. If its shaded side looks
+dead, find out how many times the renderer lets light bounce inside before you
+add a lamp. Some stop after one. For a volume in Blender's Cycles (5.2),
+`volume_bounces` starts at 0 and `max_bounces` caps it. A surface alone is
+enough when nobody can see the difference, or when the style is flat on purpose.
+
 ### Place a reflection boundary on the form
 
 For a polished curved housing, fix camera, geometry, roughness and exposure.
@@ -110,6 +131,31 @@ with a reason to flex continue. A tentative character can hold before contact;
 a proud one can attack and hold after it. Offset starts and stops where they
 reveal force or temperament, not simply to make all channels different. Inspect
 the silhouette and contact in the blocked sequence before polishing curves.
+
+### What pushes it, and how big is it?
+
+Speed tells the eye the size of a thing. Where gravity sets the pace, the same
+movement at a larger scale takes longer by the square root of the scale: 100
+times the distance takes 10 times as long. A fall from rest takes
+`sqrt(2 × metres / 9.8)` seconds until air matters. A ship that
+bobs quickly is a toy, and a giant that steps as fast as a person is a person
+in a costume. Muscle, motors, wind and pressure keep other clocks, so what is
+pushing decides the speed. Focus speaks of size too: blur that falls off across
+one large thing makes it look like a model.
+
+Then follow one mark on the material. Detail belongs to the stuff it's in: it
+travels, stretches and tears with it. A pattern pinned to the scene, the camera
+or a moving outline slides across like a projected slide. Highlights and
+reflections do slide, because they belong to the light and the viewer.
+
+Contact changes both sides. The sand gives and the foot slows; the cushion
+dents and the hand flattens; shadow, light, dust and wet pass across. When
+neither side answers, a thing floats however well each part is made.
+
+A drawn or impossible world can break any of these, and the break will be
+felt. That can be the best thing in it.
+
+### Keep detail steady in movement
 
 Temporal quality is more than average frame rate. Subpixel edges, high-frequency
 normal detail, shadow changes, transparency and level-of-detail transitions can
@@ -164,6 +210,11 @@ receives.
   a worked use of negative fill and key position, alongside deliberately flatter
   lighting for another scene. It demonstrates a choice, not a universal demand
   for contrast or backlight.
+- [Wrenninge, Kulla and Lundqvist, *Oz: The Great and Volumetric*](https://fpsunflower.github.io/ckulla/data/oz_volumes.pdf):
+  approximates many bounces inside a volume by adding weaker, softer copies of
+  the light. It suits pale, bright volumes; on dark ones it glows.
+- [Cinematography Mailing List, *Miniature Formula*](https://cinematography.net/edited-pages/MiniatureFormula.htm):
+  the square-root rule as crews use it for scale models. They also say to test it.
 - [Meta, Art Direction for All-in-One VR Performance](https://developers.meta.com/horizon/documentation/unreal/po-art-direction/):
   makes art direction and resource allocation a joined problem. Mobile VR's
   constraints do not set desktop, browser or other devices' budgets.

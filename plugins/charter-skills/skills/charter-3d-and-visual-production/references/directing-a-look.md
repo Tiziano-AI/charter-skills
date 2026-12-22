@@ -24,17 +24,16 @@ the commission were different. If the treatment still fits, is that wanted or
 did the fact never make it into the work? Try the question again on the
 result. A deliberately borrowed convention can be the whole point.
 
-For a concrete precedent, the [worked directions](worked-directions.md)
-compare how different briefs change a picture or a shot. If the tool seems
-to be making the choices, the [defaults table](recognising-defaults.md) pairs
-each with a use that warrants it. The selected tool's own guide says how to
-give it your direction.
+If the tool seems to be making the choices, see
+[what an open choice returns](../visual-asset-production.md#recognise-what-an-open-choice-returns).
+The selected tool's own guide says how to give it your direction.
 
 ## Craft particulars
 
 ### Light
 
-Name light by its source, direction, hour and quality. Hardness follows the
+Light has a size, a direction, a colour and a rhythm, whether or not it has a
+source anyone could name. Hardness follows the
 source's apparent size as seen from the subject: the noon sun is small and
 casts hard shadows, while an overcast sky or a large window close by is broad
 and soft.
@@ -91,9 +90,9 @@ display size and under the colour-vision conditions its audience requires. A
 quiet region can hold rich detail at low contrast without competing.
 
 A festival market or a toy catalogue can carry many saturated hues when a few
-large masses of light and dark hold them together. Colour that already codes a
-meaning in the subject's world, such as safety colours, transit lines or a
-team's kit, stays reserved for that meaning.
+large masses of light and dark hold them together. Where colour already codes
+a meaning, such as safety colours, transit lines or a team's kit, people who
+know the code will read it, wanted or not.
 
 ### Surface and wear
 
@@ -137,25 +136,33 @@ won't read, look at:
 Anticipation before a move, and follow-through and overlapping action after it,
 give the move weight; these come from the principles that Frank Thomas and
 Ollie Johnston set out in *The Illusion of Life* (1981), where staging, arcs,
-slow in and slow out and secondary action also live. Secondary action supports
-the main action or is left out.
+slow in and slow out and secondary action also live. A second action can make
+the first one clearer or steal the scene from it. Both are useful; know which
+one you have.
 
-Move the camera for a reason: to follow an action, or to reveal a relationship
-or scale that the opening frame could not show. Across cuts, keep screen
-direction: a subject that leaves frame right enters the next shot from frame
-left, and two people facing each other stay on the same sides, unless the
-reversal is the point.
+A camera move changes what the viewer knows, how near they feel and what they
+expect next. It can follow an action, uncover something, keep a rhythm of its
+own or turn away. It also tells them what carries it. A body wanders and
+reaches an event late, a dolly takes time to start and stop, and a move that is
+already heading where something will happen feels rehearsed, or fated. A
+weightless glide feels like nobody is there. Software gives you that one free,
+so check whether you chose it.
 
 A 180-degree shutter exposes each frame for half its interval, 1/48 s at 24
 frames per second, and gives the amount of motion blur that cinema convention
 has made familiar. A narrower shutter makes crisper, more staccato frames,
-which can suit impact or unease, depending on the movement. When the
+which can suit impact or unease, depending on the movement. Some renderers,
+Blender's included, start with motion blur off. When the
 capability exposes no shutter, judge the blur in the result and describe the
 one you want. Hand-drawn animation at 24 frames per second often holds each
 drawing for two frames (on twos, twelve drawings a second) and moves fast or
 smooth action to every frame (on ones); the mix belongs to the manner, so
 decide it for a clip that imitates drawn animation rather than leaving every
 frame to move.
+
+A camera's traces, added afterwards, look right in the order a camera makes
+them: light, lens, shutter, sensor, grade. Shake happens while the shutter is
+open, so it blurs. Grain comes later, so it neither shakes nor blurs.
 
 In a composited loop, layers that cycle at different lengths delay the moment
 the whole frame repeats: 3- and 5-second cycles realign only after 15 seconds.
@@ -183,5 +190,27 @@ with the picture back, from far enough before the change to feel the
 rhythm it interrupts. A cut that's accurate on a transient can still
 break a phrase.
 
-For complete staging decisions under different constraints, see the
-[worked motion comparisons](worked-directions.md#motion-and-placement).
+### What a cut changes
+
+A cut replaces everything at once, and the viewer has to find their place
+again. How much they notice depends on what they were following.
+
+- **How different the two views are.** Nearly the same view reads as one
+  picture jumping. A clear change of size or angle reads as another view.
+- **What is moving.** A movement that carries on across the join hides it. A
+  cut in the stillness afterwards shows it.
+- **Where the eye is.** If what matters next is near where they were already
+  looking, they have it at once. If it's across the screen, they arrive late.
+- **Which way things go.** Someone who leaves on the right and enters on the
+  left is still travelling. Reverse that and they seem to have turned back,
+  or the viewer loses the place.
+- **What the sound does.** Sound that starts before the picture or runs on
+  after it ties two shots together. Sound that stops with it separates them.
+- **How long the last shot was.** A length is felt against how much there was
+  to read, and against the shots around it.
+
+So a join can disappear, hit like a drum, get a laugh or take the ground away.
+In [one study of feature films](https://doi.org/10.16910/jemr.2.2.6), viewers
+looking for cuts missed about a quarter of those within a scene, and more
+when the cut came with a sudden movement. One small frame from every shot,
+side by side, shows which shots look as if they come from another film.

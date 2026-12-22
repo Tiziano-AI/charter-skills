@@ -5,7 +5,7 @@ description: 'Mac disk cleanup and housekeeping: reclaim space from package and 
   rebuildable build outputs without breaking active or lazy consumers. Not duplicates,
   models, histories, volumes, installed tools, or data retirement.'
 metadata:
-  content_version: charter-macos-cleanup@2026.12.20.1
+  content_version: charter-macos-cleanup@2026.12.22.0
 ---
 # Charter · macOS Cleanup
 
@@ -48,11 +48,12 @@ reference once its conditions hold:
   Keep pinned images, every running or stopped container and its backing
   images, and the newest local build per repository. Inspect the whole
   affected set; a dangling tag does not make an image disposable.
-- **Orphaned test or temporary scratch** from a known finished creator,
-  owned by the current user, with no live process, handles or retained
-  work. The newest `ctime` across the tree must be older than 24 hours.
-  This is for discovering old orphans, not for disposing of scratch you
-  just created and know is finished.
+- **Orphaned test or temporary scratch** owned by the current user, with no
+  live process or handles. Identify what made it and establish that the job is
+  over, with nothing kept for use, recovery or evidence. With direct evidence
+  that it ended, its age doesn't matter. With only indirect evidence, the newest
+  `ctime` across the tree must also be older than 24 hours. Age alone never
+  proves that a job is over.
 - **Idle project builds and dependencies** with a matching manifest, no
   tracked or authored material, no active or lazy consumer and a verified
   rebuild path. Preserve baselines, results and recovery files even in

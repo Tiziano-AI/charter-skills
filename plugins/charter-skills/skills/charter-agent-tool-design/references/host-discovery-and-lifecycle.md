@@ -84,10 +84,13 @@ stopped; even a stopped worker cannot undo a provider request already accepted.
 
 Use the cancellation mechanism the exposed protocol supports. A fire-and-forget notification,
 such as MCP's `notifications/cancelled`, supplies no acknowledgement by itself.
-For [MCP task-augmented requests](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks#task-cancellation),
-cancellation uses `tasks/cancel`, not `notifications/cancelled`; check the peer's
-advertised `tasks.cancel` capability. A successful response reports `cancelled`,
-but does not establish that execution stopped or external effects were undone.
+MCP tasks use `tasks/cancel`, not `notifications/cancelled`. Check what the peer negotiated, not
+just its protocol version. Since 2026-07-28 tasks are
+[an extension](https://modelcontextprotocol.io/extensions/tasks/overview), and the reply only
+acknowledges the intent: read the outcome with `tasks/get`. On
+[2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks#task-cancellation)
+send it only to a peer that declared the `tasks.cancel` capability; a successful reply reports
+`cancelled`. Neither establishes that execution stopped or external effects were undone.
 Retrieve needed recovery information before cancelling: a receiver may delete
 the cancelled task immediately, even while an external effect survives.
 A caller that must recover

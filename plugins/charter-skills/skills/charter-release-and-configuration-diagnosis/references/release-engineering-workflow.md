@@ -27,10 +27,10 @@ and each cause has its own repair.
   process and confirm the new process identity.
 - **The platform rejects the right bytes.** Signing, notarization, permissions, or ownership changed
   by the installer can block or alter a correct artifact.
-- **The version is already spent.** Registries keep published versions immutable. npm never lets a
-  `package@version` be used again, even after unpublishing, and PyPI rejects a filename it has seen
-  before. Repair by publishing a new version; mark the bad one with `npm deprecate`, or yank it on
-  PyPI so installers ignore it unless a specifier pins exactly that version.
+- **The version is already spent.** Many registries never let a published version be replaced. npm
+  never lets a `package@version` be used again, even after unpublishing, and PyPI rejects a filename
+  it has seen before. Repair by publishing a new version; mark the bad one with `npm deprecate`, or
+  yank it on PyPI so installers ignore it unless a specifier pins exactly that version.
 
 Prefer an already accepted immutable artifact when it has the right source, configuration,
 platform, and channel eligibility; build when the candidate does not exist or a material input

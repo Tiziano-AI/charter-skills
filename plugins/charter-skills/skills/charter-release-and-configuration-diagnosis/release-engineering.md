@@ -24,14 +24,16 @@ read new data), use `charter-codebase-analysis-and-change` to stage the
 transition around which writer each reader can understand. Remove the old
 shape once nothing still needs it.
 
-**Mitigate before you roll back.** When a release misbehaves and restoring
-service is in scope, first stop the harm with the cheapest reversible lever:
-turn the feature flag off, halt the
-rollout, take the failing path out of service. Roll back when the previous
-version still reads current data, serves current clients and does not
-reintroduce a vulnerability the release fixed; diagnose after service is
-restored. When state has moved on, contain the failing path and repair
-forward.
+**Stop the harm, then explain it.** When a release misbehaves and restoring
+service is in scope, pull the fastest safe lever: roll back, turn the feature
+flag off, halt the rollout, take the failing path out of service. When only
+code changed and the previous version still fits, give the rollback command
+first. A compatibility check with no reason behind it only makes the outage
+longer. What the release itself changed can be the reason: new rows the old
+version may not read, an effect it could repeat, clients that have moved, a
+vulnerability it fixed. Contain the failing path at once, then settle that
+question. Reverse if the old version fits; repair forward if it doesn't.
+Diagnose after service is restored.
 
 When the only consumer runs straight from the source tree, such as a
 LaunchAgent that starts `uv run --project <checkout>`, and the change needs no

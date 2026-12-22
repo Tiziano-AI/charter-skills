@@ -113,11 +113,13 @@ route, revision and request evidence where it does not delay restoration.
 A request to explain an already-finished incident calls for reading that
 evidence, not changing today's traffic.
 
-Roll back when the previous artifact or revision is still compatible with current schema, data,
-configuration, caches, clients, and external effects, and would not reintroduce a vulnerability
-the release fixed. Reverse traffic or reinstall the prior artifact through the normal product path,
-then observe that consumers actually select it; control-plane success alone is not route reversal.
-When rollback is unsafe, keep exposure reduced and repair forward from the current state.
+When only code changed and the previous artifact or revision still fits, roll back first. When the
+release also ran a migration, performed external effects, moved clients or closed a vulnerability,
+going back may do new harm. Contain the failing path with the levers above, then find out. Don't
+reverse on a guess, and don't leave people exposed while you look. Reverse traffic or reinstall the
+prior artifact through the normal product path, then observe that consumers actually select it;
+control-plane success alone is not route reversal. When rollback proves unsafe, keep exposure
+reduced and repair forward from the current state.
 
 Restart only when the mechanism is process state, captured configuration, or a transient runtime
 condition. A restart that clears symptoms without explaining recurrence is containment.

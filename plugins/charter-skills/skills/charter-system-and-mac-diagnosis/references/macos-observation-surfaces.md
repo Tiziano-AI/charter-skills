@@ -56,10 +56,11 @@ Read system consequence before blaming one large process:
 memory_pressure
 vm_stat
 sysctl vm.swapusage
-top -l 1 -n 10 -stats pid,cpu,mem,threads,time,state
+top -l 2 -s 2 -n 10 -stats pid,cpu,mem,threads,time,state
 ```
 
-Interpret the series, not one number:
+Read `top`'s second sample. CPU is measured between samples, so the first one
+is invalid. Interpret the series, not one number:
 
 - green/free pressure with a large idle process can be intentional residency;
 - increasing compressed pages, swap use, pageouts, or yellow/red pressure shows

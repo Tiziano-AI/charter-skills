@@ -18,10 +18,10 @@ and the conditions for the linked operation before acting.
 - **uv:** distinguish old cache layouts and ephemeral runs from a
   [linked or centralized environment](safety-and-measurement.md#uv).
   A project environment can depend on cached files even when idle.
-- **Homebrew:** a bottle or cask download with a matching installed
-  receipt can be replaceable. An older Cellar keg may still be the
-  interpreter a virtual environment starts. Use the
-  [downloads-only route](safety-and-measurement.md#homebrew).
+- **Homebrew:** outdated downloads are the first candidates, then those with a
+  matching installed receipt. Either can still be someone's offline copy. An
+  older Cellar keg may still be the interpreter a virtual environment starts.
+  Use the [downloads-only route](safety-and-measurement.md#homebrew).
 - **Other language, IDE and app caches:** distinguish the owner's
   [regenerable subpaths](safety-and-measurement.md#other-tool-caches)
   from binaries, configuration, simulator data, archives and test evidence.

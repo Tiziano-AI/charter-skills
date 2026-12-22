@@ -1,9 +1,16 @@
 // Adapted from Apple's Food Truck sample. See ../LICENSE.txt and README.md.
 import SwiftUI
 
-struct StatusCommand {
+/// The menu acts on the ticket on screen, never on an order that isn't shown.
+@MainActor struct StatusCommand {
     let title: String
     let perform: () -> Void
+
+    init?(store: OrderStore, navigation: CounterNavigation, compact: Bool, undoManager: UndoManager?) {
+        guard let order = store.order(compact ? navigation.path.last : navigation.selection) else { return nil }
+        title = order.statusCommand
+        perform = { store.toggleReady(order.id, undoManager: undoManager) }
+    }
 }
 
 struct StatusCommandKey: FocusedValueKey { typealias Value = StatusCommand }
@@ -48,25 +55,16 @@ struct CounterView: View {
                 }
             }
             .onChange(of: compact) { _, value in navigation.adapt(toCompact: value) }
-            .focusedSceneValue(\.statusCommand, command)
+            .focusedSceneValue(\.statusCommand, StatusCommand(store: store, navigation: navigation,
+                                                              compact: compact, undoManager: undoManager))
         }
         .navigationTitle("Pickup Counter")
         .navigationSubtitle("Sample orders, not live")
     }
 
-    private var command: StatusCommand? {
-        guard let order = store.order(navigation.selection) else { return nil }
-        return StatusCommand(title: order.statusCommand) { toggle(order.id) }
-    }
-
-    private func toggle(_ id: Int) {
-        guard let order = store.order(id) else { return }
-        store.setReady(!order.isReady, for: id, undoManager: undoManager)
-    }
-
     @ViewBuilder private func detail(_ id: Int?) -> some View {
         if let order = store.order(id) {
-            OrderDetail(order: order) { toggle(order.id) }
+            OrderDetail(order: order) { store.toggleReady(order.id, undoManager: undoManager) }
         } else {
             ContentUnavailableView("No Order Selected", systemImage: "ticket",
                                    description: Text("Choose an order in the queue to see its ticket."))

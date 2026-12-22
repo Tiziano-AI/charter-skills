@@ -7,7 +7,7 @@ in the Codex and Claude Code CLIs. Charter is an opinionated, Mac-first library:
 on the expertise a task needs while keeping your agent's native model,
 permissions and settings.
 
-**Version 1.0.0-rc.37**
+**Version 1.0.0-rc.38**
 
 > **Release candidate.**
 
@@ -59,7 +59,7 @@ codex plugin add charter-skills@tiziano-ai
 codex plugin list --marketplace tiziano-ai --json
 ```
 
-Check that `charter-skills` is enabled and shows **1.0.0-rc.37**. An existing
+Check that `charter-skills` is enabled and shows **1.0.0-rc.38**. An existing
 marketplace can still point to an older version. If it does, follow the
 [update instructions](#update-disable-or-remove) before starting a fresh
 conversation. Use the same `CODEX_HOME` for installation and use.
@@ -83,7 +83,7 @@ claude plugin install charter-skills@tiziano-ai --scope user
 claude plugin list
 ```
 
-Check that `charter-skills@tiziano-ai` is enabled and shows **1.0.0-rc.37**.
+Check that `charter-skills@tiziano-ai` is enabled and shows **1.0.0-rc.38**.
 If you see an older version, [update it](#update-disable-or-remove).
 Start a fresh session and invoke the skill:
 

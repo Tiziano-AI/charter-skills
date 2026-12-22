@@ -5,7 +5,7 @@ description: Design or repair a website, web app or native Apple interface, or f
   drafts and focus, accessible input, responsive composition, Apple windows and commands,
   and terminal-only status. Reporting a stuck operation is not recovering it.
 metadata:
-  content_version: charter-web-apple-and-status-interfaces@2026.12.12.0
+  content_version: charter-web-apple-and-status-interfaces@2026.12.22.0
 ---
 # Charter · Web, Apple & Status Interfaces
 
@@ -86,8 +86,11 @@ claiming the press stopped. A percentage also needs a known total.
 For stale results, cancellation races, partial failures and announcements,
 use [state reasoning](references/status-interface-design-workflow.md).
 Announce a completion once, without stealing focus or relying on colour.
-An uncertain send needs reconciliation, not a Retry button. The executor
-must enforce the same limits as the view.
+When a reply is lost, keep the draft and let what a repeat would do decide the
+screen. Repeat without asking when that can neither act twice nor overwrite a
+later edit. A message or payment may already have gone out: find out about the
+first one before sending a second. The executor must enforce the same limits
+as the view.
 
 In a pipe emit complete records without animation or colour. A requested
 status report goes to stdout; incidental progress goes to stderr. The report

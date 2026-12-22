@@ -15,10 +15,9 @@ priorities for every asset.
 A small character sprite must keep identity in silhouette and motion. An
 editorial portrait can depend on expression and lighting. An illustration under
 text needs a deliberate quiet region. Translate the role into a medium and
-manner, then into decisions drawn from the subject's own world: the moment, the
-viewpoint, the light by its source and hour, the palette by its matter and the
-material with its wear. [Directing a look](directing-a-look.md) shows how
-to test those choices. Mention unwanted lettering, logos, props or
+manner, then into decisions someone could draw: the moment, the viewpoint, what
+the light does, which colours meet, how surfaces and edges behave.
+[Directing a look](directing-a-look.md) shows how to test those choices. Mention unwanted lettering, logos, props or
 extra subjects when they would be plausible but wrong additions, not as a
 universal negative-prompt incantation.
 
@@ -32,7 +31,7 @@ when thumbnails or prior derivatives have lost the needed detail.
 
 A candidate's fitness comes from its subject, silhouette, expression,
 perspective, anatomy, focal hierarchy, palette and placement, and its character
-from whether its strongest choice belongs to this subject. A tiny asset may
+from whether its strongest choice does something for this commission. A tiny asset may
 need less detail and stronger shape; a wide crop may need a different camera
 rather than stretching the subject.
 
